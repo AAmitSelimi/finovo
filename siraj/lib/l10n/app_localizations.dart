@@ -385,7 +385,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaHowTo.
   ///
   /// In de, this message translates to:
-  /// **'Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel. Der Live-Kompass mit Sensorkalibrierung folgt in Phase 5.'**
+  /// **'Ohne Kompasssensor: Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel.'**
   String get qiblaHowTo;
 
   /// No description provided for @currentLocation.
@@ -1293,6 +1293,996 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Übersetzungen geben die Bedeutung wieder und ersetzen nicht den arabischen Originaltext. Bei Fragen zu religiösen Urteilen wende dich an qualifizierte Gelehrte.'**
   String get religiousDisclaimer;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu Favoriten'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus Favoriten entfernen'**
+  String get removeFavorite;
+
+  /// No description provided for @favorites.
+  ///
+  /// In de, this message translates to:
+  /// **'Favoriten'**
+  String get favorites;
+
+  /// No description provided for @noFavorites.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Favoriten'**
+  String get noFavorites;
+
+  /// No description provided for @noFavoritesBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf das Herz bei einem Dua, um es hier zu speichern.'**
+  String get noFavoritesBody;
+
+  /// No description provided for @duasTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Duas & Dhikr'**
+  String get duasTitle;
+
+  /// No description provided for @duaCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Dua} other{{count} Duas}}'**
+  String duaCount(int count);
+
+  /// No description provided for @repeatCounter.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} / {total}'**
+  String repeatCounter(int count, int total);
+
+  /// No description provided for @resetCounter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zähler zurücksetzen'**
+  String get resetCounter;
+
+  /// No description provided for @meaningDraft.
+  ///
+  /// In de, this message translates to:
+  /// **'Bedeutung (SIRAJ-Übertragung, Prüfung ausstehend)'**
+  String get meaningDraft;
+
+  /// No description provided for @hadithEnglishSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Hadith-Übersetzung (Englisch, aus der Quelle)'**
+  String get hadithEnglishSource;
+
+  /// No description provided for @hadithBookRef.
+  ///
+  /// In de, this message translates to:
+  /// **'Buch {book}, Hadith {hadith}'**
+  String hadithBookRef(int book, int hadith);
+
+  /// No description provided for @hadithSourceNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Arabischer Text und englische Übersetzung unverändert aus hadith-api (fawazahmed0, gemeinfrei).'**
+  String get hadithSourceNote;
+
+  /// No description provided for @reviewPending.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelehrtenprüfung ausstehend'**
+  String get reviewPending;
+
+  /// No description provided for @reviewPendingBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Erklärungen, Umschriften und Bedeutungsübertragungen stammen vom SIRAJ-Team und werden noch von qualifizierten Gelehrten geprüft. Quran- und Hadithtexte selbst sind unverändert aus den angegebenen Quellen.'**
+  String get reviewPendingBody;
+
+  /// No description provided for @contentFallbackNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Text liegt noch nicht in deiner Sprache vor.'**
+  String get contentFallbackNote;
+
+  /// No description provided for @contentLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Inhalt konnte nicht geladen werden'**
+  String get contentLoadError;
+
+  /// No description provided for @contentReviewFooter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Lerninhalte nennen ihre Quellen. Erklärungen des SIRAJ-Teams sind bis zur Gelehrtenprüfung gekennzeichnet.'**
+  String get contentReviewFooter;
+
+  /// No description provided for @openInQuran.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Quran öffnen'**
+  String get openInQuran;
+
+  /// No description provided for @beginnerMode.
+  ///
+  /// In de, this message translates to:
+  /// **'Anfängermodus'**
+  String get beginnerMode;
+
+  /// No description provided for @beginnerModeDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigt Umschrift und Bedeutung unter dem arabischen Text'**
+  String get beginnerModeDesc;
+
+  /// No description provided for @steps.
+  ///
+  /// In de, this message translates to:
+  /// **'Schritte'**
+  String get steps;
+
+  /// No description provided for @stepsDone.
+  ///
+  /// In de, this message translates to:
+  /// **'{done} von {total}'**
+  String stepsDone(int done, int total);
+
+  /// No description provided for @markStepDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Schritt {n} erledigt'**
+  String markStepDone(int n);
+
+  /// No description provided for @madhabDifferences.
+  ///
+  /// In de, this message translates to:
+  /// **'Unterschiede der Rechtsschulen'**
+  String get madhabDifferences;
+
+  /// No description provided for @madhabNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle genannten Ansichten sind anerkannte Positionen. Folge der Rechtsschule deiner Gemeinde oder frage einen Gelehrten.'**
+  String get madhabNote;
+
+  /// No description provided for @postureIllustration.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbildung der Gebetshaltung'**
+  String get postureIllustration;
+
+  /// No description provided for @sectionSalah.
+  ///
+  /// In de, this message translates to:
+  /// **'Beten lernen'**
+  String get sectionSalah;
+
+  /// No description provided for @sectionBasics.
+  ///
+  /// In de, this message translates to:
+  /// **'Grundlagen des Islam'**
+  String get sectionBasics;
+
+  /// No description provided for @nawawiTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'40 Hadithe an-Nawawi'**
+  String get nawawiTitle;
+
+  /// No description provided for @nawawiIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Die vollständige Sammlung des Imam an-Nawawi – arabischer Text und englische Übersetzung unverändert aus der Quelle.'**
+  String get nawawiIntro;
+
+  /// No description provided for @prophetsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Propheten im Quran'**
+  String get prophetsTitle;
+
+  /// No description provided for @prophetsIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Die 25 im Quran namentlich genannten Propheten. Tippe auf einen Namen, um einen Vers zu lesen, der ihn erwähnt.'**
+  String get prophetsIntro;
+
+  /// No description provided for @ramadanCenter.
+  ///
+  /// In de, this message translates to:
+  /// **'Ramadan-Zentrum'**
+  String get ramadanCenter;
+
+  /// No description provided for @ramadanDayOf.
+  ///
+  /// In de, this message translates to:
+  /// **'Tag {day} von {total}'**
+  String ramadanDayOf(int day, int total);
+
+  /// No description provided for @ramadanStartsIn.
+  ///
+  /// In de, this message translates to:
+  /// **'{days, plural, =0{Beginnt heute Abend} =1{Beginnt in 1 Tag} other{Beginnt in {days} Tagen}}'**
+  String ramadanStartsIn(int days);
+
+  /// No description provided for @eidAlFitrOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Eid al-Fitr: {date}'**
+  String eidAlFitrOn(String date);
+
+  /// No description provided for @ramadanDateNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Berechnet nach Umm al-Qura. Der Beginn nach Mondsichtung kann um einen Tag abweichen – anpassbar unter Gebet → Einstellungen.'**
+  String get ramadanDateNote;
+
+  /// No description provided for @ramadanNeedsLocation.
+  ///
+  /// In de, this message translates to:
+  /// **'Standort festlegen, um Sahur- und Iftar-Zeiten zu sehen'**
+  String get ramadanNeedsLocation;
+
+  /// No description provided for @suhoorEnds.
+  ///
+  /// In de, this message translates to:
+  /// **'Sahur endet (Fajr)'**
+  String get suhoorEnds;
+
+  /// No description provided for @iftar.
+  ///
+  /// In de, this message translates to:
+  /// **'Iftar (Maghrib)'**
+  String get iftar;
+
+  /// No description provided for @suhoorShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Sahur'**
+  String get suhoorShort;
+
+  /// No description provided for @iftarShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Iftar'**
+  String get iftarShort;
+
+  /// No description provided for @fastingTracker.
+  ///
+  /// In de, this message translates to:
+  /// **'Fasten-Tracker'**
+  String get fastingTracker;
+
+  /// No description provided for @fastsKept.
+  ///
+  /// In de, this message translates to:
+  /// **'gefastet'**
+  String get fastsKept;
+
+  /// No description provided for @fastsMissed.
+  ///
+  /// In de, this message translates to:
+  /// **'versäumt'**
+  String get fastsMissed;
+
+  /// No description provided for @qadaOutstanding.
+  ///
+  /// In de, this message translates to:
+  /// **'nachzuholen'**
+  String get qadaOutstanding;
+
+  /// No description provided for @qadaMadeUp.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachgeholt: {count}'**
+  String qadaMadeUp(int count);
+
+  /// No description provided for @qadaAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'+1 nachgeholt'**
+  String get qadaAdd;
+
+  /// No description provided for @undo.
+  ///
+  /// In de, this message translates to:
+  /// **'Rückgängig'**
+  String get undo;
+
+  /// No description provided for @fastStatusFasted.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefastet'**
+  String get fastStatusFasted;
+
+  /// No description provided for @fastStatusMissed.
+  ///
+  /// In de, this message translates to:
+  /// **'Versäumt'**
+  String get fastStatusMissed;
+
+  /// No description provided for @fastStatusExcused.
+  ///
+  /// In de, this message translates to:
+  /// **'Befreit (Krankheit, Reise …)'**
+  String get fastStatusExcused;
+
+  /// No description provided for @quranPlan.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran-Plan: 30 Juz'**
+  String get quranPlan;
+
+  /// No description provided for @quranPlanDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Juz pro Tag – {count} von 30 gelesen'**
+  String quranPlanDesc(int count);
+
+  /// No description provided for @readNextJuz.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächsten Juz lesen'**
+  String get readNextJuz;
+
+  /// No description provided for @dailyGoals.
+  ///
+  /// In de, this message translates to:
+  /// **'Tagesziele'**
+  String get dailyGoals;
+
+  /// No description provided for @addGoal.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel hinzufügen'**
+  String get addGoal;
+
+  /// No description provided for @goalHint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Tarawih beten'**
+  String get goalHint;
+
+  /// No description provided for @noGoals.
+  ///
+  /// In de, this message translates to:
+  /// **'Lege eigene Ziele für jeden Tag an – nur für dich sichtbar.'**
+  String get noGoals;
+
+  /// No description provided for @ramadanDuas.
+  ///
+  /// In de, this message translates to:
+  /// **'Duas im Ramadan'**
+  String get ramadanDuas;
+
+  /// No description provided for @lessonFasting.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Fasten – Grundlagen'**
+  String get lessonFasting;
+
+  /// No description provided for @eidInfo.
+  ///
+  /// In de, this message translates to:
+  /// **'Eid & Zakat al-Fitr'**
+  String get eidInfo;
+
+  /// No description provided for @privateDataNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Fasten- und Zieldaten bleiben privat auf diesem Gerät.'**
+  String get privateDataNote;
+
+  /// No description provided for @zakatCalculator.
+  ///
+  /// In de, this message translates to:
+  /// **'Zakat-Rechner'**
+  String get zakatCalculator;
+
+  /// No description provided for @zakatIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Berechnet 2,5 % auf zakatpflichtiges Vermögen, das ein Mondjahr lang den Nisab erreicht hat. Eingaben werden nicht gespeichert.'**
+  String get zakatIntro;
+
+  /// No description provided for @zakatPrices.
+  ///
+  /// In de, this message translates to:
+  /// **'Tagespreise (deine Währung)'**
+  String get zakatPrices;
+
+  /// No description provided for @zakatGoldPrice.
+  ///
+  /// In de, this message translates to:
+  /// **'Goldpreis pro Gramm'**
+  String get zakatGoldPrice;
+
+  /// No description provided for @zakatSilverPrice.
+  ///
+  /// In de, this message translates to:
+  /// **'Silberpreis pro Gramm'**
+  String get zakatSilverPrice;
+
+  /// No description provided for @zakatAssets.
+  ///
+  /// In de, this message translates to:
+  /// **'Vermögen'**
+  String get zakatAssets;
+
+  /// No description provided for @zakatCash.
+  ///
+  /// In de, this message translates to:
+  /// **'Bargeld & Guthaben'**
+  String get zakatCash;
+
+  /// No description provided for @zakatGoldGrams.
+  ///
+  /// In de, this message translates to:
+  /// **'Gold'**
+  String get zakatGoldGrams;
+
+  /// No description provided for @zakatSilverGrams.
+  ///
+  /// In de, this message translates to:
+  /// **'Silber'**
+  String get zakatSilverGrams;
+
+  /// No description provided for @zakatTrade.
+  ///
+  /// In de, this message translates to:
+  /// **'Handelsware'**
+  String get zakatTrade;
+
+  /// No description provided for @zakatReceivables.
+  ///
+  /// In de, this message translates to:
+  /// **'Sichere Forderungen'**
+  String get zakatReceivables;
+
+  /// No description provided for @zakatDebts.
+  ///
+  /// In de, this message translates to:
+  /// **'Fällige Schulden'**
+  String get zakatDebts;
+
+  /// No description provided for @nisabGold.
+  ///
+  /// In de, this message translates to:
+  /// **'Nisab Gold (85 g)'**
+  String get nisabGold;
+
+  /// No description provided for @nisabSilver.
+  ///
+  /// In de, this message translates to:
+  /// **'Nisab Silber (595 g)'**
+  String get nisabSilver;
+
+  /// No description provided for @nisabGoldValue.
+  ///
+  /// In de, this message translates to:
+  /// **'Nisab (Gold)'**
+  String get nisabGoldValue;
+
+  /// No description provided for @nisabSilverValue.
+  ///
+  /// In de, this message translates to:
+  /// **'Nisab (Silber)'**
+  String get nisabSilverValue;
+
+  /// No description provided for @zakatNetAssets.
+  ///
+  /// In de, this message translates to:
+  /// **'Zakatpflichtiges Nettovermögen'**
+  String get zakatNetAssets;
+
+  /// No description provided for @zakatDue.
+  ///
+  /// In de, this message translates to:
+  /// **'Zakat (2,5 %)'**
+  String get zakatDue;
+
+  /// No description provided for @zakatNotDue.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nisab ist nicht erreicht – keine Zakat fällig.'**
+  String get zakatNotDue;
+
+  /// No description provided for @zakatEnterPrice.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte den aktuellen Preis des gewählten Metalls eingeben.'**
+  String get zakatEnterPrice;
+
+  /// No description provided for @zakatDisclaimer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hilfsmittel zur Orientierung. Für Sonderfälle (Unternehmen, Renten, Immobilien) frage einen Gelehrten.'**
+  String get zakatDisclaimer;
+
+  /// No description provided for @zakatLearnMore.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr zur Zakat'**
+  String get zakatLearnMore;
+
+  /// No description provided for @kidsAlphabet.
+  ///
+  /// In de, this message translates to:
+  /// **'Arabisches Alphabet'**
+  String get kidsAlphabet;
+
+  /// No description provided for @kidsSurahs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurze Suren'**
+  String get kidsSurahs;
+
+  /// No description provided for @kidsDuas.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleine Duas'**
+  String get kidsDuas;
+
+  /// No description provided for @kidsQuiz.
+  ///
+  /// In de, this message translates to:
+  /// **'Quiz'**
+  String get kidsQuiz;
+
+  /// No description provided for @kidsLearnedOf.
+  ///
+  /// In de, this message translates to:
+  /// **'{done} von {total} gelernt'**
+  String kidsLearnedOf(int done, int total);
+
+  /// No description provided for @kidsBestScore.
+  ///
+  /// In de, this message translates to:
+  /// **'Bestes Ergebnis: {score}'**
+  String kidsBestScore(int score);
+
+  /// No description provided for @kidsStars.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast {count} Sterne gesammelt!'**
+  String kidsStars(int count);
+
+  /// No description provided for @kidsEnterDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Kindgerechte Oberfläche mit Eltern-PIN'**
+  String get kidsEnterDesc;
+
+  /// No description provided for @kidsExit.
+  ///
+  /// In de, this message translates to:
+  /// **'Kindermodus verlassen'**
+  String get kidsExit;
+
+  /// No description provided for @kidsLearned.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelernt!'**
+  String get kidsLearned;
+
+  /// No description provided for @kidsMarkLearned.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich kann es!'**
+  String get kidsMarkLearned;
+
+  /// No description provided for @kidsStatsParents.
+  ///
+  /// In de, this message translates to:
+  /// **'Quiz gespielt: {count} · Bestes Ergebnis: {best}'**
+  String kidsStatsParents(int count, int best);
+
+  /// No description provided for @letterForms.
+  ///
+  /// In de, this message translates to:
+  /// **'Formen: allein · Anfang · Mitte · Ende'**
+  String get letterForms;
+
+  /// No description provided for @letterFormsLegend.
+  ///
+  /// In de, this message translates to:
+  /// **'von rechts nach links'**
+  String get letterFormsLegend;
+
+  /// No description provided for @quizWhichLetter.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie heißt dieser Buchstabe?'**
+  String get quizWhichLetter;
+
+  /// No description provided for @quizWhichProphet.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Prophet ist das?'**
+  String get quizWhichProphet;
+
+  /// No description provided for @quizAyahCount.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Verse hat die Sure {surah}?'**
+  String quizAyahCount(String surah);
+
+  /// No description provided for @quizResult.
+  ///
+  /// In de, this message translates to:
+  /// **'{score} von {total} richtig!'**
+  String quizResult(int score, int total);
+
+  /// No description provided for @quizAgain.
+  ///
+  /// In de, this message translates to:
+  /// **'Nochmal spielen'**
+  String get quizAgain;
+
+  /// No description provided for @next.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get next;
+
+  /// No description provided for @ok.
+  ///
+  /// In de, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @parentControls.
+  ///
+  /// In de, this message translates to:
+  /// **'Eltern-Bereich'**
+  String get parentControls;
+
+  /// No description provided for @parentControlsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit einer PIN kann der Kindermodus nur von Eltern verlassen werden. Die PIN wird nur verschlüsselt (gehasht) auf diesem Gerät gespeichert.'**
+  String get parentControlsDesc;
+
+  /// No description provided for @parentPin.
+  ///
+  /// In de, this message translates to:
+  /// **'Eltern-PIN'**
+  String get parentPin;
+
+  /// No description provided for @pinHint.
+  ///
+  /// In de, this message translates to:
+  /// **'4–6 Ziffern'**
+  String get pinHint;
+
+  /// No description provided for @newPin.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue PIN'**
+  String get newPin;
+
+  /// No description provided for @setPin.
+  ///
+  /// In de, this message translates to:
+  /// **'PIN festlegen'**
+  String get setPin;
+
+  /// No description provided for @changePin.
+  ///
+  /// In de, this message translates to:
+  /// **'PIN ändern'**
+  String get changePin;
+
+  /// No description provided for @removePin.
+  ///
+  /// In de, this message translates to:
+  /// **'PIN entfernen'**
+  String get removePin;
+
+  /// No description provided for @pinInvalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Die PIN muss aus 4–6 Ziffern bestehen.'**
+  String get pinInvalid;
+
+  /// No description provided for @pinSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'PIN gespeichert'**
+  String get pinSaved;
+
+  /// No description provided for @wrongPin.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsche PIN'**
+  String get wrongPin;
+
+  /// No description provided for @resetKidsProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'Fortschritt des Kindes zurücksetzen'**
+  String get resetKidsProgress;
+
+  /// No description provided for @aiIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ KI antwortet ausschließlich mit Stellen aus der geprüften SIRAJ-Wissensbasis (Quran, Hadith, Lektionen) und nennt immer die Quelle. Sie erzeugt keine eigenen religiösen Aussagen und ersetzt keine Fatwa. Deine Fragen werden nicht gespeichert.'**
+  String get aiIntro;
+
+  /// No description provided for @aiHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Frage stellen, z. B. „Wie mache ich Wudu?“'**
+  String get aiHint;
+
+  /// No description provided for @aiLoading.
+  ///
+  /// In de, this message translates to:
+  /// **'Wissensbasis wird geladen …'**
+  String get aiLoading;
+
+  /// No description provided for @aiAsk.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen'**
+  String get aiAsk;
+
+  /// No description provided for @aiSample1.
+  ///
+  /// In de, this message translates to:
+  /// **'Wudu'**
+  String get aiSample1;
+
+  /// No description provided for @aiSample2.
+  ///
+  /// In de, this message translates to:
+  /// **'Fasten Ramadan'**
+  String get aiSample2;
+
+  /// No description provided for @aiSample3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dua vor dem Schlafen'**
+  String get aiSample3;
+
+  /// No description provided for @aiNoAnswer.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu finde ich keine verlässliche Stelle in der SIRAJ-Wissensbasis. Ich möchte nichts erfinden – bitte frage einen qualifizierten Gelehrten oder formuliere die Frage anders.'**
+  String get aiNoAnswer;
+
+  /// No description provided for @aiFoundSources.
+  ///
+  /// In de, this message translates to:
+  /// **'Passende Stellen aus geprüften Quellen:'**
+  String get aiFoundSources;
+
+  /// No description provided for @aiDifferences.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu diesem Thema gibt es unterschiedliche Ansichten der Rechtsschulen – siehe die Lektion.'**
+  String get aiDifferences;
+
+  /// No description provided for @aiDisclaimer.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Fatwa. Bei persönlichen Fragen wende dich an einen Gelehrten.'**
+  String get aiDisclaimer;
+
+  /// No description provided for @qiblaAligned.
+  ///
+  /// In de, this message translates to:
+  /// **'Du schaust zur Qibla'**
+  String get qiblaAligned;
+
+  /// No description provided for @qiblaTurn.
+  ///
+  /// In de, this message translates to:
+  /// **'{degrees}° nach {direction} drehen'**
+  String qiblaTurn(int degrees, String direction);
+
+  /// No description provided for @directionLeft.
+  ///
+  /// In de, this message translates to:
+  /// **'links'**
+  String get directionLeft;
+
+  /// No description provided for @directionRight.
+  ///
+  /// In de, this message translates to:
+  /// **'rechts'**
+  String get directionRight;
+
+  /// No description provided for @compassUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Gerät ist kein Kompasssensor verfügbar. Die Richtung wird als Winkel von Norden angezeigt.'**
+  String get compassUnavailable;
+
+  /// No description provided for @compassCalibrate.
+  ///
+  /// In de, this message translates to:
+  /// **'Kompass ungenau: Bewege dein Gerät einige Male in Form einer Acht und halte Abstand zu Metall und Magneten.'**
+  String get compassCalibrate;
+
+  /// No description provided for @compassHowTo.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte das Gerät flach. Drehe dich, bis die Nadel oben auf die Markierung zeigt. Kompasssensoren zeigen magnetisch Nord; die Abweichung beträgt in Mitteleuropa nur wenige Grad.'**
+  String get compassHowTo;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gebetserinnerungen'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEnable.
+  ///
+  /// In de, this message translates to:
+  /// **'Erinnerungen aktivieren'**
+  String get notificationsEnable;
+
+  /// No description provided for @notificationsEnableDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Werden auf dem Gerät für die nächsten 7 Tage geplant – ohne Server.'**
+  String get notificationsEnableDesc;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In de, this message translates to:
+  /// **'Benachrichtigungen wurden nicht erlaubt. Du kannst sie in den Systemeinstellungen freigeben.'**
+  String get notificationsDenied;
+
+  /// No description provided for @notificationsUnsupported.
+  ///
+  /// In de, this message translates to:
+  /// **'Gebetserinnerungen sind in der Android- und iOS-App verfügbar, nicht im Browser.'**
+  String get notificationsUnsupported;
+
+  /// No description provided for @notificationsNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Es wird der Systemton verwendet. Ein Adhan-Ton wird ergänzt, sobald eine lizenzierte Aufnahme vorliegt. Die Zeiten folgen deinen Berechnungseinstellungen.'**
+  String get notificationsNote;
+
+  /// No description provided for @reminderNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur zur Gebetszeit'**
+  String get reminderNone;
+
+  /// No description provided for @reminderBefore.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusätzlich {minutes} Min. vorher'**
+  String reminderBefore(int minutes);
+
+  /// No description provided for @soundOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Ton an'**
+  String get soundOn;
+
+  /// No description provided for @soundOff.
+  ///
+  /// In de, this message translates to:
+  /// **'Lautlos'**
+  String get soundOff;
+
+  /// No description provided for @notifPrayerBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit für {prayer} in {place}'**
+  String notifPrayerBody(String prayer, String place);
+
+  /// No description provided for @notifReminderBody.
+  ///
+  /// In de, this message translates to:
+  /// **'{prayer} in {minutes} Minuten'**
+  String notifReminderBody(String prayer, int minutes);
+
+  /// No description provided for @playSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Rezitation abspielen'**
+  String get playSurah;
+
+  /// No description provided for @playFromHere.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab hier abspielen'**
+  String get playFromHere;
+
+  /// No description provided for @recitation.
+  ///
+  /// In de, this message translates to:
+  /// **'Rezitation (Audio)'**
+  String get recitation;
+
+  /// No description provided for @playbackSpeed.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschwindigkeit'**
+  String get playbackSpeed;
+
+  /// No description provided for @repeatAyah.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Vers wiederholen'**
+  String get repeatAyah;
+
+  /// No description provided for @audioSourceNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Audio wird von EveryAyah.com gestreamt (Internet nötig) und läuft im Hintergrund weiter.'**
+  String get audioSourceNote;
+
+  /// No description provided for @audioError.
+  ///
+  /// In de, this message translates to:
+  /// **'Audio konnte nicht geladen werden – Internetverbindung prüfen.'**
+  String get audioError;
+
+  /// No description provided for @play.
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In de, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @stop.
+  ///
+  /// In de, this message translates to:
+  /// **'Stopp'**
+  String get stop;
+
+  /// No description provided for @saved.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt'**
+  String get saved;
+
+  /// No description provided for @fullTextSearch.
+  ///
+  /// In de, this message translates to:
+  /// **'Volltextsuche'**
+  String get fullTextSearch;
+
+  /// No description provided for @fullTextSearchHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Wort, Arabisch oder z. B. 2:255'**
+  String get fullTextSearchHint;
+
+  /// No description provided for @fullTextSearchDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchsucht arabischen Text (ohne Vokalzeichen), Übersetzung und Umschrift. Mindestens 3 Zeichen.'**
+  String get fullTextSearchDesc;
+
+  /// No description provided for @searchResults.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Keine Treffer} =1{1 Treffer} other{{count} Treffer}}'**
+  String searchResults(int count);
+
+  /// No description provided for @noFavoriteAyahs.
+  ///
+  /// In de, this message translates to:
+  /// **'Markiere Verse mit dem Herz, um sie hier zu sammeln.'**
+  String get noFavoriteAyahs;
 }
 
 class _AppLocalizationsDelegate

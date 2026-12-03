@@ -49,7 +49,7 @@ S = {
  'qiblaTitle': ['Qibla-Richtung', 'Qibla direction', 'اتجاه القبلة', 'Drejtimi i Kiblës', 'Direzione della Qibla', 'Kıble yönü'],
  'qiblaBearing': ['{degrees}° von Norden im Uhrzeigersinn', '{degrees}° clockwise from north', '{degrees}° من الشمال باتجاه عقارب الساعة', '{degrees}° nga veriu në drejtim të akrepave të orës', '{degrees}° dal nord in senso orario', 'Kuzeyden saat yönünde {degrees}°'],
  'distanceToKaaba': ['{km} km bis zur Kaaba', '{km} km to the Kaaba', '{km} كم إلى الكعبة', '{km} km deri te Qabja', '{km} km dalla Kaaba', 'Kâbe’ye {km} km'],
- 'qiblaHowTo': ['Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel. Der Live-Kompass mit Sensorkalibrierung folgt in Phase 5.', 'Point the top of your device north; the Qibla lies in the direction of the needle. The live sensor compass with calibration follows in phase 5.', 'وجّه أعلى جهازك نحو الشمال؛ القبلة في اتجاه المؤشر. البوصلة الحية مع المعايرة تأتي في المرحلة 5.', 'Drejto pjesën e sipërme të pajisjes nga veriu; Kibla është në drejtim të gjilpërës. Busulla e drejtpërdrejtë me kalibrim vjen në fazën 5.', 'Orienta la parte superiore del dispositivo verso nord; la Qibla è nella direzione dell’ago. La bussola live con calibrazione arriva nella fase 5.', 'Cihazının üst kısmını kuzeye çevir; kıble iğnenin yönündedir. Kalibrasyonlu canlı pusula 5. aşamada gelecek.'],
+ 'qiblaHowTo': ['Ohne Kompasssensor: Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel.', 'Without a compass sensor: point the top of your device north; the Qibla lies in the direction of the needle.', 'بدون مستشعر بوصلة: وجّه أعلى جهازك نحو الشمال؛ القبلة في اتجاه المؤشر.', 'Pa sensor busulle: drejto pjesën e sipërme të pajisjes nga veriu; Kibla është në drejtim të shigjetës.', 'Senza sensore bussola: punta la parte superiore del dispositivo a nord; la Qibla è nella direzione dell’ago.', 'Pusula sensörü yoksa: cihazının üst kısmını kuzeye çevir; kıble iğnenin gösterdiği yöndedir.'],
  'currentLocation': ['Aktueller Standort', 'Current location', 'الموقع الحالي', 'Vendndodhja aktuale', 'Posizione attuale', 'Mevcut konum'],
  'locationErrorService': ['Ortungsdienste sind deaktiviert.', 'Location services are turned off.', 'خدمات الموقع متوقفة.', 'Shërbimet e vendndodhjes janë të çaktivizuara.', 'I servizi di localizzazione sono disattivati.', 'Konum servisleri kapalı.'],
  'locationErrorDenied': ['Standortzugriff wurde nicht erlaubt.', 'Location access was not allowed.', 'لم يُسمح بالوصول إلى الموقع.', 'Qasja në vendndodhje nuk u lejua.', 'Accesso alla posizione non consentito.', 'Konum erişimine izin verilmedi.'],
@@ -210,6 +210,13 @@ PLACEHOLDERS = {
  'startsAt': {'surah': 'String', 'ref': 'String'}, 'ayahCount': {'count': 'int'}, 'targetValue': {'n': 'int'},
  'tasbihTapLabel': {'count': 'int'}, 'phase': {'n': 'int'},
 }
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from l10n_extra import S2, P2
+for _k in S2:
+    assert _k not in S, _k
+S.update(S2)
+PLACEHOLDERS.update(P2)
 out = os.path.join(os.path.dirname(__file__), '..', 'lib', 'l10n')
 os.makedirs(out, exist_ok=True)
 for i, lang in enumerate(LANGS):

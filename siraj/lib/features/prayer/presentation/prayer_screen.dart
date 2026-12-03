@@ -60,6 +60,11 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
       title: l.navPrayer,
       actions: [
         IconButton(
+          tooltip: l.notificationsTitle,
+          onPressed: () => context.go(Routes.notifications),
+          icon: const Icon(Icons.notifications_outlined),
+        ),
+        IconButton(
           tooltip: l.prayerSettingsTitle,
           onPressed: () => context.go(Routes.prayerSettings),
           icon: const Icon(Icons.tune),

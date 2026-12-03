@@ -1,5 +1,8 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show HapticFeedback;
+import 'package:flutter_compass/flutter_compass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,13 +14,50 @@ import '../../../core/widgets/components.dart';
 import '../data/prayer_providers.dart';
 import '../domain/prayer_calculator.dart';
 
-/// Qibla direction as a bearing from true north. The live sensor compass
-/// (with calibration) is part of Phase 5.
-class QiblaScreen extends ConsumerWidget {
+/// One reading of the device compass.
+class CompassReading {
+  const CompassReading(this.heading, this.accuracy);
+
+  /// Degrees clockwise from north (0–360).
+  final double heading;
+
+  /// Estimated error in degrees, if the platform reports it.
+  final double? accuracy;
+
+  bool get needsCalibration => accuracy == null || accuracy! > 25 || accuracy! < 0;
+}
+
+/// Device compass. Emits `null` once if the device has no compass sensor
+/// (e.g. web or devices without magnetometer).
+final compassProvider = StreamProvider<CompassReading?>((ref) {
+  if (kIsWeb) return Stream.value(null);
+  final events = FlutterCompass.events;
+  if (events == null) return Stream.value(null);
+  return events.where((e) => e.heading != null).map((e) => CompassReading((e.heading! + 360) % 360, e.accuracy));
+});
+
+/// Smallest signed angle a → b in degrees (−180 … 180].
+double angleDelta(double a, double b) {
+  var d = (b - a) % 360;
+  if (d > 180) d -= 360;
+  if (d <= -180) d += 360;
+  return d;
+}
+
+/// Qibla direction: live compass when a sensor is available, otherwise the
+/// bearing from true north.
+class QiblaScreen extends ConsumerStatefulWidget {
   const QiblaScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<QiblaScreen> createState() => _QiblaScreenState();
+}
+
+class _QiblaScreenState extends ConsumerState<QiblaScreen> {
+  bool _wasAligned = false;
+
+  @override
+  Widget build(BuildContext context) {
     final t = context.siraj;
     final l = context.l10n;
     final loc = ref.watch(locationProvider);
@@ -36,6 +76,13 @@ class QiblaScreen extends ConsumerWidget {
     }
     final bearing = PrayerCalculator.qibla(loc);
     final km = PrayerCalculator.distanceToKaabaKm(loc);
+    final compass = ref.watch(compassProvider);
+    final reading = compass.value;
+    final hasSensor = compass.hasValue && reading != null;
+    final delta = hasSensor ? angleDelta(reading.heading, bearing) : null;
+    final aligned = delta != null && delta.abs() <= 3;
+    if (aligned && !_wasAligned) HapticFeedback.mediumImpact();
+    _wasAligned = aligned;
     return SirajPage(
       title: l.qiblaTitle,
       showBack: true,
@@ -49,10 +96,15 @@ class QiblaScreen extends ConsumerWidget {
               height: 240,
               child: Semantics(
                 label: l.qiblaBearing(bearing.toStringAsFixed(1)),
-                child: CustomPaint(painter: _DialPainter(t, bearing)),
+                child: CustomPaint(painter: _DialPainter(t, bearing, heading: reading?.heading, aligned: aligned)),
               ),
             ),
             const SizedBox(height: SirajSpace.l),
+            if (delta != null)
+              Text(
+                aligned ? l.qiblaAligned : l.qiblaTurn(delta.abs().round(), delta > 0 ? l.directionRight : l.directionLeft),
+                style: textTheme.titleLarge?.copyWith(color: aligned ? t.primary : t.textPrimary),
+              ),
             Text('${bearing.toStringAsFixed(1)}°', style: textTheme.displayMedium),
             Text(l.qiblaBearing(bearing.toStringAsFixed(1)), textAlign: TextAlign.center, style: textTheme.bodyMedium),
             const SizedBox(height: SirajSpace.s),
@@ -60,20 +112,51 @@ class QiblaScreen extends ConsumerWidget {
           ]),
         ),
         const SizedBox(height: SirajSpace.m),
-        Text(l.qiblaHowTo, style: textTheme.bodySmall),
+        if (compass.isLoading)
+          const LinearProgressIndicator()
+        else if (!hasSensor)
+          SirajCard(child: Text(l.compassUnavailable, style: textTheme.bodySmall))
+        else if (reading.needsCalibration)
+          SirajCard(
+            color: t.accentSoft,
+            child: Row(children: [
+              Icon(Icons.all_inclusive, color: t.accent, size: 32),
+              const SizedBox(width: SirajSpace.m),
+              Expanded(child: Text(l.compassCalibrate, style: textTheme.bodyMedium)),
+            ]),
+          ),
+        const SizedBox(height: SirajSpace.s),
+        Text(hasSensor ? l.compassHowTo : l.qiblaHowTo, style: textTheme.bodySmall),
       ],
     );
   }
 }
 
 class _DialPainter extends CustomPainter {
-  _DialPainter(this.t, this.bearing);
+  _DialPainter(this.t, this.bearing, {this.heading, this.aligned = false});
   final SirajTokens t;
   final double bearing;
+
+  /// Device heading; when set, the dial rotates so N points to north.
+  final double? heading;
+  final bool aligned;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
+    if (heading != null) {
+      // Fixed marker at the top of the phone.
+      final top = Path()
+        ..moveTo(c.dx, 0)
+        ..lineTo(c.dx - 8, 12)
+        ..lineTo(c.dx + 8, 12)
+        ..close();
+      canvas.drawPath(top, Paint()..color = aligned ? t.primary : t.textSecondary);
+      canvas.save();
+      canvas.translate(c.dx, c.dy);
+      canvas.rotate(-heading! * math.pi / 180);
+      canvas.translate(-c.dx, -c.dy);
+    }
     final r = size.shortestSide / 2 - 6;
     canvas.drawCircle(c, r, Paint()..color = t.surfaceAlt);
     canvas.drawCircle(c, r, Paint()
@@ -102,8 +185,9 @@ class _DialPainter extends CustomPainter {
     canvas.drawLine(c, tip, needle);
     canvas.drawCircle(tip, 9, Paint()..color = t.accent);
     canvas.drawCircle(c, 6, Paint()..color = t.primary);
+    if (heading != null) canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_DialPainter old) => old.bearing != bearing || old.t != t;
+  bool shouldRepaint(_DialPainter old) => old.bearing != bearing || old.t != t || old.heading != heading || old.aligned != aligned;
 }

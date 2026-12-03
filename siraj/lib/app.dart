@@ -8,6 +8,7 @@ import 'core/design/siraj_tokens.dart';
 import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/theme_controller.dart';
+import 'features/notifications/notification_scheduler.dart';
 
 class SirajApp extends ConsumerStatefulWidget {
   const SirajApp({super.key});
@@ -40,6 +41,7 @@ class _SirajAppState extends ConsumerState<SirajApp> with WidgetsBindingObserver
     final themeId = ref.watch(effectiveThemeProvider);
     final tokens = SirajTokens.of(themeId);
     final chosenLocale = ref.watch(localeProvider);
+    ref.watch(notificationSchedulerProvider);
     return MaterialApp.router(
       title: 'SIRAJ',
       debugShowCheckedModeBanner: false,

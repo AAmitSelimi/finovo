@@ -2,8 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/ai/ai_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/kids/kids_screens.dart';
+import '../../features/kids/kids_state.dart';
+import '../../features/learn/duas_screen.dart';
+import '../../features/notifications/notification_settings_screen.dart';
 import '../../features/learn/learn_screen.dart';
+import '../../features/learn/lesson_screen.dart';
+import '../../features/learn/library_screens.dart';
+import '../../features/ramadan/ramadan_screen.dart';
+import '../../features/ramadan/zakat_screen.dart';
 import '../../features/prayer/presentation/location_screen.dart';
 import '../../features/prayer/presentation/prayer_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
@@ -27,8 +36,25 @@ abstract final class Routes {
   static const prayerLocation = '/gebet/location';
   static const prayerSettings = '/gebet/settings';
   static const qibla = '/gebet/qibla';
+  static const notifications = '/gebet/notifications';
   static const learn = '/lernen';
   static const tasbih = '/lernen/tasbih';
+  static const duas = '/lernen/duas';
+  static String duaCategory(String id) => '/lernen/duas/$id';
+  static String lesson(String id) => '/lernen/lesson/$id';
+  static const nawawi = '/lernen/nawawi';
+  static const prophets = '/lernen/prophets';
+  static const ramadan = '/lernen/ramadan';
+  static const zakat = '/lernen/zakat';
+  static const ai = '/lernen/ai';
+  static const kids = '/kinder';
+  static const kidsAlphabet = '/kinder/alphabet';
+  static const kidsSurahs = '/kinder/surahs';
+  static String kidsSurah(int n) => '/kinder/surahs/$n';
+  static const kidsDuas = '/kinder/duas';
+  static const kidsProphets = '/kinder/prophets';
+  static const kidsQuiz = '/kinder/quiz';
+  static const kidsParents = '/kinder/parents';
   static const profile = '/profil';
   static const theme = '/profil/theme';
   static const language = '/profil/language';
@@ -43,7 +69,34 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.home,
+    // Children's mode: while active, every route outside /kinder leads back.
+    redirect: (context, state) {
+      final kidsActive = ref.read(kidsProvider).active;
+      final inKids = state.uri.path.startsWith(Routes.kids);
+      if (kidsActive && !inKids) return Routes.kids;
+      return null;
+    },
+    refreshListenable: _KidsListenable(ref),
     routes: [
+      GoRoute(
+        path: Routes.kids,
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const KidsHomeScreen(),
+        routes: [
+          GoRoute(path: 'alphabet', builder: (_, _) => const AlphabetScreen()),
+          GoRoute(
+            path: 'surahs',
+            builder: (_, _) => const KidsSurahsScreen(),
+            routes: [
+              GoRoute(path: ':n', builder: (_, s) => KidsSurahScreen(surah: (int.tryParse(s.pathParameters['n'] ?? '') ?? 1).clamp(1, 114))),
+            ],
+          ),
+          GoRoute(path: 'duas', builder: (_, _) => const KidsDuasScreen()),
+          GoRoute(path: 'prophets', builder: (_, _) => const ProphetsScreen()),
+          GoRoute(path: 'quiz', builder: (_, _) => const KidsQuizScreen()),
+          GoRoute(path: 'parents', builder: (_, _) => const ParentControlsScreen()),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => SirajShell(shell: shell),
         branches: [
@@ -75,6 +128,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'location', builder: (_, _) => const LocationScreen()),
                 GoRoute(path: 'settings', builder: (_, _) => const PrayerSettingsScreen()),
                 GoRoute(path: 'qibla', builder: (_, _) => const QiblaScreen()),
+                GoRoute(path: 'notifications', builder: (_, _) => const NotificationSettingsScreen()),
               ],
             ),
           ]),
@@ -84,6 +138,19 @@ final routerProvider = Provider<GoRouter>((ref) {
               builder: (_, _) => const LearnScreen(),
               routes: [
                 GoRoute(path: 'tasbih', builder: (_, _) => const TasbihScreen()),
+                GoRoute(
+                  path: 'duas',
+                  builder: (_, _) => const DuasScreen(),
+                  routes: [
+                    GoRoute(path: ':cat', builder: (_, s) => DuaCategoryScreen(categoryId: s.pathParameters['cat'] ?? 'favorites')),
+                  ],
+                ),
+                GoRoute(path: 'lesson/:id', builder: (_, s) => LessonScreen(lessonId: s.pathParameters['id'] ?? '')),
+                GoRoute(path: 'nawawi', builder: (_, _) => const NawawiScreen()),
+                GoRoute(path: 'prophets', builder: (_, _) => const ProphetsScreen()),
+                GoRoute(path: 'ramadan', builder: (_, _) => const RamadanScreen()),
+                GoRoute(path: 'zakat', builder: (_, _) => const ZakatScreen()),
+                GoRoute(path: 'ai', builder: (_, _) => const AiScreen()),
               ],
             ),
           ]),
@@ -105,3 +172,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+/// Re-evaluates the router redirect when children's mode toggles.
+class _KidsListenable extends ChangeNotifier {
+  _KidsListenable(Ref ref) {
+    ref.listen(kidsProvider.select((k) => k.active), (_, _) => notifyListeners());
+  }
+}

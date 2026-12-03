@@ -1,5 +1,6 @@
 package app.siraj.siraj
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity keeps the Flutter engine alive for background Quran audio.
+class MainActivity : AudioServiceActivity()

@@ -168,7 +168,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Drejto pjesën e sipërme të pajisjes nga veriu; Kibla është në drejtim të gjilpërës. Busulla e drejtpërdrejtë me kalibrim vjen në fazën 5.';
+      'Pa sensor busulle: drejto pjesën e sipërme të pajisjes nga veriu; Kibla është në drejtim të shigjetës.';
 
   @override
   String get currentLocation => 'Vendndodhja aktuale';
@@ -667,4 +667,590 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get religiousDisclaimer =>
       'Përkthimet përcjellin kuptimin dhe nuk zëvendësojnë tekstin origjinal arab. Për çështje dispozitash fetare drejtohu te dijetarët e kualifikuar.';
+
+  @override
+  String get addFavorite => 'Shto te të preferuarat';
+
+  @override
+  String get removeFavorite => 'Hiq nga të preferuarat';
+
+  @override
+  String get favorites => 'Të preferuarat';
+
+  @override
+  String get noFavorites => 'Ende pa të preferuara';
+
+  @override
+  String get noFavoritesBody => 'Prek zemrën te një lutje për ta ruajtur këtu.';
+
+  @override
+  String get duasTitle => 'Lutjet & dhikri';
+
+  @override
+  String duaCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lutje',
+      one: '1 lutje',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatCounter(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String get resetCounter => 'Rivendos numëruesin';
+
+  @override
+  String get meaningDraft =>
+      'Kuptimi (përshtatje e SIRAJ, në pritje të shqyrtimit)';
+
+  @override
+  String get hadithEnglishSource =>
+      'Përkthimi i hadithit (anglisht, nga burimi)';
+
+  @override
+  String hadithBookRef(int book, int hadith) {
+    return 'Libri $book, hadithi $hadith';
+  }
+
+  @override
+  String get hadithSourceNote =>
+      'Teksti arab dhe përkthimi anglisht të pandryshuara nga hadith-api (domen publik).';
+
+  @override
+  String get reviewPending => 'Në pritje të shqyrtimit nga dijetarët';
+
+  @override
+  String get reviewPendingBody =>
+      'Shpjegimet, transliterimet dhe përshtatjet e kuptimit janë nga ekipi SIRAJ dhe po shqyrtohen ende nga dijetarë të kualifikuar. Tekstet e Kuranit dhe të hadithit janë të pandryshuara nga burimet.';
+
+  @override
+  String get contentFallbackNote => 'Ky tekst nuk është ende në gjuhën tënde.';
+
+  @override
+  String get contentLoadError => 'Përmbajtja nuk u ngarkua';
+
+  @override
+  String get contentReviewFooter =>
+      'E gjithë përmbajtja mësimore citon burimet. Shpjegimet e ekipit SIRAJ shënohen deri në shqyrtim.';
+
+  @override
+  String get openInQuran => 'Hape në Kuran';
+
+  @override
+  String get beginnerMode => 'Mënyra për fillestarë';
+
+  @override
+  String get beginnerModeDesc =>
+      'Shfaq transliterimin dhe kuptimin nën tekstin arab';
+
+  @override
+  String get steps => 'Hapat';
+
+  @override
+  String stepsDone(int done, int total) {
+    return '$done nga $total';
+  }
+
+  @override
+  String markStepDone(int n) {
+    return 'Hapi $n u krye';
+  }
+
+  @override
+  String get madhabDifferences => 'Dallimet mes medhhebeve';
+
+  @override
+  String get madhabNote =>
+      'Të gjitha mendimet e përmendura janë qëndrime të pranuara. Ndiq medhhebin e bashkësisë tënde ose pyet një dijetar.';
+
+  @override
+  String get postureIllustration => 'Ilustrim i qëndrimit në namaz';
+
+  @override
+  String get sectionSalah => 'Mëso të falesh';
+
+  @override
+  String get sectionBasics => 'Bazat e Islamit';
+
+  @override
+  String get nawawiTitle => '40 hadithet e Neveviut';
+
+  @override
+  String get nawawiIntro =>
+      'Përmbledhja e plotë e imam Neveviut – teksti arab dhe përkthimi anglisht të pandryshuara.';
+
+  @override
+  String get prophetsTitle => 'Pejgamberët në Kuran';
+
+  @override
+  String get prophetsIntro =>
+      '25 pejgamberët e përmendur me emër në Kuran. Prek një emër për të lexuar një ajet që e përmend.';
+
+  @override
+  String get ramadanCenter => 'Qendra e Ramazanit';
+
+  @override
+  String ramadanDayOf(int day, int total) {
+    return 'Dita $day nga $total';
+  }
+
+  @override
+  String ramadanStartsIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Fillon pas $days ditësh',
+      one: 'Fillon pas 1 dite',
+      zero: 'Fillon sonte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eidAlFitrOn(String date) {
+    return 'Fitër Bajrami: $date';
+  }
+
+  @override
+  String get ramadanDateNote =>
+      'Llogaritur sipas Umm al-Qura. Fillimi sipas shikimit të hënës mund të ndryshojë një ditë – rregullohet te Namazi → Cilësimet.';
+
+  @override
+  String get ramadanNeedsLocation =>
+      'Cakto vendndodhjen për të parë kohët e syfyrit dhe iftarit';
+
+  @override
+  String get suhoorEnds => 'Syfyri mbaron (Sabahu)';
+
+  @override
+  String get iftar => 'Iftari (Akshami)';
+
+  @override
+  String get suhoorShort => 'Syfyri';
+
+  @override
+  String get iftarShort => 'Iftari';
+
+  @override
+  String get fastingTracker => 'Ndjekësi i agjërimit';
+
+  @override
+  String get fastsKept => 'agjëruar';
+
+  @override
+  String get fastsMissed => 'lënë';
+
+  @override
+  String get qadaOutstanding => 'për t’u kompensuar';
+
+  @override
+  String qadaMadeUp(int count) {
+    return 'Kompensuar: $count';
+  }
+
+  @override
+  String get qadaAdd => '+1 kompensuar';
+
+  @override
+  String get undo => 'Zhbëj';
+
+  @override
+  String get fastStatusFasted => 'Agjërova';
+
+  @override
+  String get fastStatusMissed => 'E lashë';
+
+  @override
+  String get fastStatusExcused => 'I përjashtuar (sëmundje, udhëtim …)';
+
+  @override
+  String get quranPlan => 'Plani i Kuranit: 30 xhuze';
+
+  @override
+  String quranPlanDesc(int count) {
+    return 'Një xhuz në ditë – $count nga 30 të lexuara';
+  }
+
+  @override
+  String get readNextJuz => 'Lexo xhuzin e radhës';
+
+  @override
+  String get dailyGoals => 'Qëllimet ditore';
+
+  @override
+  String get addGoal => 'Shto qëllim';
+
+  @override
+  String get goalHint => 'p.sh. falja e teravisë';
+
+  @override
+  String get noGoals =>
+      'Krijo qëllimet e tua ditore – të dukshme vetëm për ty.';
+
+  @override
+  String get ramadanDuas => 'Lutje në Ramazan';
+
+  @override
+  String get lessonFasting => 'Agjërimi – bazat';
+
+  @override
+  String get eidInfo => 'Bajrami & zekati i fitrit';
+
+  @override
+  String get privateDataNote =>
+      'Të dhënat e agjërimit dhe qëllimeve mbeten private në këtë pajisje.';
+
+  @override
+  String get zakatCalculator => 'Llogaritësi i zekatit';
+
+  @override
+  String get zakatIntro =>
+      'Llogarit 2,5% të pasurisë që ka arritur nisabin për një vit hënor. Të dhënat nuk ruhen.';
+
+  @override
+  String get zakatPrices => 'Çmimet aktuale (monedha jote)';
+
+  @override
+  String get zakatGoldPrice => 'Çmimi i arit për gram';
+
+  @override
+  String get zakatSilverPrice => 'Çmimi i argjendit për gram';
+
+  @override
+  String get zakatAssets => 'Pasuria';
+
+  @override
+  String get zakatCash => 'Para në dorë & llogari';
+
+  @override
+  String get zakatGoldGrams => 'Ari';
+
+  @override
+  String get zakatSilverGrams => 'Argjendi';
+
+  @override
+  String get zakatTrade => 'Mallra tregtare';
+
+  @override
+  String get zakatReceivables => 'Borxhe të sigurta për t’u marrë';
+
+  @override
+  String get zakatDebts => 'Borxhe për t’u paguar';
+
+  @override
+  String get nisabGold => 'Nisabi i arit (85 g)';
+
+  @override
+  String get nisabSilver => 'Nisabi i argjendit (595 g)';
+
+  @override
+  String get nisabGoldValue => 'Nisabi (ar)';
+
+  @override
+  String get nisabSilverValue => 'Nisabi (argjend)';
+
+  @override
+  String get zakatNetAssets => 'Pasuria neto e zekatueshme';
+
+  @override
+  String get zakatDue => 'Zekati (2,5%)';
+
+  @override
+  String get zakatNotDue => 'Nisabi nuk është arritur – nuk ka zekat.';
+
+  @override
+  String get zakatEnterPrice => 'Fut çmimin aktual të metalit të zgjedhur.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Mjet orientues. Për raste të veçanta (biznese, pensione, prona) pyet një dijetar.';
+
+  @override
+  String get zakatLearnMore => 'Më shumë për zekatin';
+
+  @override
+  String get kidsAlphabet => 'Alfabeti arab';
+
+  @override
+  String get kidsSurahs => 'Sure të shkurtra';
+
+  @override
+  String get kidsDuas => 'Lutje të vogla';
+
+  @override
+  String get kidsQuiz => 'Kuiz';
+
+  @override
+  String kidsLearnedOf(int done, int total) {
+    return '$done nga $total të mësuara';
+  }
+
+  @override
+  String kidsBestScore(int score) {
+    return 'Rezultati më i mirë: $score';
+  }
+
+  @override
+  String kidsStars(int count) {
+    return 'Ke mbledhur $count yje!';
+  }
+
+  @override
+  String get kidsEnterDesc => 'Ndërfaqe për fëmijë me PIN prindëror';
+
+  @override
+  String get kidsExit => 'Dil nga mënyra për fëmijë';
+
+  @override
+  String get kidsLearned => 'E mësova!';
+
+  @override
+  String get kidsMarkLearned => 'E di!';
+
+  @override
+  String kidsStatsParents(int count, int best) {
+    return 'Kuize të luajtura: $count · Më i miri: $best';
+  }
+
+  @override
+  String get letterForms => 'Format: veçmas · fillim · mes · fund';
+
+  @override
+  String get letterFormsLegend => 'nga e djathta në të majtë';
+
+  @override
+  String get quizWhichLetter => 'Si quhet kjo shkronjë?';
+
+  @override
+  String get quizWhichProphet => 'Cili pejgamber është ky?';
+
+  @override
+  String quizAyahCount(String surah) {
+    return 'Sa ajete ka sureja $surah?';
+  }
+
+  @override
+  String quizResult(int score, int total) {
+    return '$score nga $total të sakta!';
+  }
+
+  @override
+  String get quizAgain => 'Luaj përsëri';
+
+  @override
+  String get next => 'Vazhdo';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get parentControls => 'Kontrolli prindëror';
+
+  @override
+  String get parentControlsDesc =>
+      'Me PIN vetëm prindërit mund të dalin nga mënyra për fëmijë. PIN-i ruhet vetëm i koduar në këtë pajisje.';
+
+  @override
+  String get parentPin => 'PIN prindëror';
+
+  @override
+  String get pinHint => '4–6 shifra';
+
+  @override
+  String get newPin => 'PIN i ri';
+
+  @override
+  String get setPin => 'Vendos PIN';
+
+  @override
+  String get changePin => 'Ndrysho PIN-in';
+
+  @override
+  String get removePin => 'Hiq PIN-in';
+
+  @override
+  String get pinInvalid => 'PIN-i duhet të ketë 4–6 shifra.';
+
+  @override
+  String get pinSaved => 'PIN-i u ruajt';
+
+  @override
+  String get wrongPin => 'PIN i gabuar';
+
+  @override
+  String get resetKidsProgress => 'Rivendos përparimin e fëmijës';
+
+  @override
+  String get aiIntro =>
+      'SIRAJ AI përgjigjet vetëm me pjesë nga baza e miratuar e njohurive (Kuran, hadith, mësime) dhe përmend gjithmonë burimin. Nuk krijon deklarata fetare dhe nuk zëvendëson fetvanë. Pyetjet nuk ruhen.';
+
+  @override
+  String get aiHint => 'Bëj një pyetje, p.sh. “Si merret abdesti?”';
+
+  @override
+  String get aiLoading => 'Po ngarkohet baza e njohurive …';
+
+  @override
+  String get aiAsk => 'Pyet';
+
+  @override
+  String get aiSample1 => 'Abdesti';
+
+  @override
+  String get aiSample2 => 'Agjërimi i Ramazanit';
+
+  @override
+  String get aiSample3 => 'Lutja para gjumit';
+
+  @override
+  String get aiNoAnswer =>
+      'Nuk gjej një pjesë të besueshme për këtë në bazën e njohurive të SIRAJ. Nuk do të shpik asgjë – pyet një dijetar ose riformuloje pyetjen.';
+
+  @override
+  String get aiFoundSources => 'Pjesë përkatëse nga burime të miratuara:';
+
+  @override
+  String get aiDifferences =>
+      'Për këtë temë ka mendime të ndryshme të medhhebeve – shih mësimin.';
+
+  @override
+  String get aiDisclaimer =>
+      'Nuk është fetva. Për pyetje personale drejtohu te një dijetar.';
+
+  @override
+  String get qiblaAligned => 'Je i drejtuar nga Kibla';
+
+  @override
+  String qiblaTurn(int degrees, String direction) {
+    return 'Kthehu $degrees° $direction';
+  }
+
+  @override
+  String get directionLeft => 'majtas';
+
+  @override
+  String get directionRight => 'djathtas';
+
+  @override
+  String get compassUnavailable =>
+      'Kjo pajisje nuk ka sensor busulle. Drejtimi shfaqet si kënd nga veriu.';
+
+  @override
+  String get compassCalibrate =>
+      'Busulla e pasaktë: lëvize pajisjen disa herë në formë tetësheje dhe largoju metaleve dhe magneteve.';
+
+  @override
+  String get compassHowTo =>
+      'Mbaje pajisjen të sheshtë. Kthehu derisa shigjeta të tregojë shenjën lart. Busulla tregon veriun magnetik; ndryshimi në Evropën qendrore është vetëm pak gradë.';
+
+  @override
+  String get notificationsTitle => 'Njoftimet e namazit';
+
+  @override
+  String get notificationsEnable => 'Aktivizo njoftimet';
+
+  @override
+  String get notificationsEnableDesc =>
+      'Planifikohen në pajisje për 7 ditët e ardhshme – pa server.';
+
+  @override
+  String get notificationsDenied =>
+      'Njoftimet nuk u lejuan. Mund t’i aktivizosh te cilësimet e sistemit.';
+
+  @override
+  String get notificationsUnsupported =>
+      'Njoftimet janë të disponueshme në aplikacionin Android dhe iOS, jo në shfletues.';
+
+  @override
+  String get notificationsNote =>
+      'Përdoret tingulli i sistemit. Tingulli i ezanit do të shtohet kur të ketë një regjistrim të licencuar. Kohët ndjekin cilësimet e llogaritjes.';
+
+  @override
+  String get reminderNone => 'Vetëm në kohën e namazit';
+
+  @override
+  String reminderBefore(int minutes) {
+    return 'Edhe $minutes min më parë';
+  }
+
+  @override
+  String get soundOn => 'Tingulli aktiv';
+
+  @override
+  String get soundOff => 'Pa zë';
+
+  @override
+  String notifPrayerBody(String prayer, String place) {
+    return 'Koha për $prayer në $place';
+  }
+
+  @override
+  String notifReminderBody(String prayer, int minutes) {
+    return '$prayer pas $minutes minutash';
+  }
+
+  @override
+  String get playSurah => 'Luaj recitimin';
+
+  @override
+  String get playFromHere => 'Luaj nga këtu';
+
+  @override
+  String get recitation => 'Recitimi (audio)';
+
+  @override
+  String get playbackSpeed => 'Shpejtësia';
+
+  @override
+  String get repeatAyah => 'Përsërit çdo ajet';
+
+  @override
+  String get audioSourceNote =>
+      'Audio transmetohet nga EveryAyah.com (kërkon internet) dhe vazhdon në sfond.';
+
+  @override
+  String get audioError => 'Audio nuk u ngarkua – kontrollo internetin.';
+
+  @override
+  String get play => 'Luaj';
+
+  @override
+  String get pause => 'Pauzë';
+
+  @override
+  String get stop => 'Ndalo';
+
+  @override
+  String get saved => 'Të ruajtura';
+
+  @override
+  String get fullTextSearch => 'Kërkim në tekst';
+
+  @override
+  String get fullTextSearchHint => 'Fjalë, arabisht ose p.sh. 2:255';
+
+  @override
+  String get fullTextSearchDesc =>
+      'Kërkon në tekstin arab (pa zanore), përkthim dhe transliterim. Të paktën 3 shkronja.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rezultate',
+      one: '1 rezultat',
+      zero: 'Asnjë rezultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noFavoriteAyahs => 'Shëno ajetet me zemër për t’i mbledhur këtu.';
 }

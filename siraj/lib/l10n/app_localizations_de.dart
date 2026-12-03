@@ -168,7 +168,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel. Der Live-Kompass mit Sensorkalibrierung folgt in Phase 5.';
+      'Ohne Kompasssensor: Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel.';
 
   @override
   String get currentLocation => 'Aktueller Standort';
@@ -669,4 +669,596 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get religiousDisclaimer =>
       'Übersetzungen geben die Bedeutung wieder und ersetzen nicht den arabischen Originaltext. Bei Fragen zu religiösen Urteilen wende dich an qualifizierte Gelehrte.';
+
+  @override
+  String get addFavorite => 'Zu Favoriten';
+
+  @override
+  String get removeFavorite => 'Aus Favoriten entfernen';
+
+  @override
+  String get favorites => 'Favoriten';
+
+  @override
+  String get noFavorites => 'Noch keine Favoriten';
+
+  @override
+  String get noFavoritesBody =>
+      'Tippe auf das Herz bei einem Dua, um es hier zu speichern.';
+
+  @override
+  String get duasTitle => 'Duas & Dhikr';
+
+  @override
+  String duaCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Duas',
+      one: '1 Dua',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatCounter(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String get resetCounter => 'Zähler zurücksetzen';
+
+  @override
+  String get meaningDraft =>
+      'Bedeutung (SIRAJ-Übertragung, Prüfung ausstehend)';
+
+  @override
+  String get hadithEnglishSource =>
+      'Hadith-Übersetzung (Englisch, aus der Quelle)';
+
+  @override
+  String hadithBookRef(int book, int hadith) {
+    return 'Buch $book, Hadith $hadith';
+  }
+
+  @override
+  String get hadithSourceNote =>
+      'Arabischer Text und englische Übersetzung unverändert aus hadith-api (fawazahmed0, gemeinfrei).';
+
+  @override
+  String get reviewPending => 'Gelehrtenprüfung ausstehend';
+
+  @override
+  String get reviewPendingBody =>
+      'Erklärungen, Umschriften und Bedeutungsübertragungen stammen vom SIRAJ-Team und werden noch von qualifizierten Gelehrten geprüft. Quran- und Hadithtexte selbst sind unverändert aus den angegebenen Quellen.';
+
+  @override
+  String get contentFallbackNote =>
+      'Dieser Text liegt noch nicht in deiner Sprache vor.';
+
+  @override
+  String get contentLoadError => 'Inhalt konnte nicht geladen werden';
+
+  @override
+  String get contentReviewFooter =>
+      'Alle Lerninhalte nennen ihre Quellen. Erklärungen des SIRAJ-Teams sind bis zur Gelehrtenprüfung gekennzeichnet.';
+
+  @override
+  String get openInQuran => 'Im Quran öffnen';
+
+  @override
+  String get beginnerMode => 'Anfängermodus';
+
+  @override
+  String get beginnerModeDesc =>
+      'Zeigt Umschrift und Bedeutung unter dem arabischen Text';
+
+  @override
+  String get steps => 'Schritte';
+
+  @override
+  String stepsDone(int done, int total) {
+    return '$done von $total';
+  }
+
+  @override
+  String markStepDone(int n) {
+    return 'Schritt $n erledigt';
+  }
+
+  @override
+  String get madhabDifferences => 'Unterschiede der Rechtsschulen';
+
+  @override
+  String get madhabNote =>
+      'Alle genannten Ansichten sind anerkannte Positionen. Folge der Rechtsschule deiner Gemeinde oder frage einen Gelehrten.';
+
+  @override
+  String get postureIllustration => 'Abbildung der Gebetshaltung';
+
+  @override
+  String get sectionSalah => 'Beten lernen';
+
+  @override
+  String get sectionBasics => 'Grundlagen des Islam';
+
+  @override
+  String get nawawiTitle => '40 Hadithe an-Nawawi';
+
+  @override
+  String get nawawiIntro =>
+      'Die vollständige Sammlung des Imam an-Nawawi – arabischer Text und englische Übersetzung unverändert aus der Quelle.';
+
+  @override
+  String get prophetsTitle => 'Propheten im Quran';
+
+  @override
+  String get prophetsIntro =>
+      'Die 25 im Quran namentlich genannten Propheten. Tippe auf einen Namen, um einen Vers zu lesen, der ihn erwähnt.';
+
+  @override
+  String get ramadanCenter => 'Ramadan-Zentrum';
+
+  @override
+  String ramadanDayOf(int day, int total) {
+    return 'Tag $day von $total';
+  }
+
+  @override
+  String ramadanStartsIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Beginnt in $days Tagen',
+      one: 'Beginnt in 1 Tag',
+      zero: 'Beginnt heute Abend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eidAlFitrOn(String date) {
+    return 'Eid al-Fitr: $date';
+  }
+
+  @override
+  String get ramadanDateNote =>
+      'Berechnet nach Umm al-Qura. Der Beginn nach Mondsichtung kann um einen Tag abweichen – anpassbar unter Gebet → Einstellungen.';
+
+  @override
+  String get ramadanNeedsLocation =>
+      'Standort festlegen, um Sahur- und Iftar-Zeiten zu sehen';
+
+  @override
+  String get suhoorEnds => 'Sahur endet (Fajr)';
+
+  @override
+  String get iftar => 'Iftar (Maghrib)';
+
+  @override
+  String get suhoorShort => 'Sahur';
+
+  @override
+  String get iftarShort => 'Iftar';
+
+  @override
+  String get fastingTracker => 'Fasten-Tracker';
+
+  @override
+  String get fastsKept => 'gefastet';
+
+  @override
+  String get fastsMissed => 'versäumt';
+
+  @override
+  String get qadaOutstanding => 'nachzuholen';
+
+  @override
+  String qadaMadeUp(int count) {
+    return 'Nachgeholt: $count';
+  }
+
+  @override
+  String get qadaAdd => '+1 nachgeholt';
+
+  @override
+  String get undo => 'Rückgängig';
+
+  @override
+  String get fastStatusFasted => 'Gefastet';
+
+  @override
+  String get fastStatusMissed => 'Versäumt';
+
+  @override
+  String get fastStatusExcused => 'Befreit (Krankheit, Reise …)';
+
+  @override
+  String get quranPlan => 'Quran-Plan: 30 Juz';
+
+  @override
+  String quranPlanDesc(int count) {
+    return 'Ein Juz pro Tag – $count von 30 gelesen';
+  }
+
+  @override
+  String get readNextJuz => 'Nächsten Juz lesen';
+
+  @override
+  String get dailyGoals => 'Tagesziele';
+
+  @override
+  String get addGoal => 'Ziel hinzufügen';
+
+  @override
+  String get goalHint => 'z. B. Tarawih beten';
+
+  @override
+  String get noGoals =>
+      'Lege eigene Ziele für jeden Tag an – nur für dich sichtbar.';
+
+  @override
+  String get ramadanDuas => 'Duas im Ramadan';
+
+  @override
+  String get lessonFasting => 'Das Fasten – Grundlagen';
+
+  @override
+  String get eidInfo => 'Eid & Zakat al-Fitr';
+
+  @override
+  String get privateDataNote =>
+      'Deine Fasten- und Zieldaten bleiben privat auf diesem Gerät.';
+
+  @override
+  String get zakatCalculator => 'Zakat-Rechner';
+
+  @override
+  String get zakatIntro =>
+      'Berechnet 2,5 % auf zakatpflichtiges Vermögen, das ein Mondjahr lang den Nisab erreicht hat. Eingaben werden nicht gespeichert.';
+
+  @override
+  String get zakatPrices => 'Tagespreise (deine Währung)';
+
+  @override
+  String get zakatGoldPrice => 'Goldpreis pro Gramm';
+
+  @override
+  String get zakatSilverPrice => 'Silberpreis pro Gramm';
+
+  @override
+  String get zakatAssets => 'Vermögen';
+
+  @override
+  String get zakatCash => 'Bargeld & Guthaben';
+
+  @override
+  String get zakatGoldGrams => 'Gold';
+
+  @override
+  String get zakatSilverGrams => 'Silber';
+
+  @override
+  String get zakatTrade => 'Handelsware';
+
+  @override
+  String get zakatReceivables => 'Sichere Forderungen';
+
+  @override
+  String get zakatDebts => 'Fällige Schulden';
+
+  @override
+  String get nisabGold => 'Nisab Gold (85 g)';
+
+  @override
+  String get nisabSilver => 'Nisab Silber (595 g)';
+
+  @override
+  String get nisabGoldValue => 'Nisab (Gold)';
+
+  @override
+  String get nisabSilverValue => 'Nisab (Silber)';
+
+  @override
+  String get zakatNetAssets => 'Zakatpflichtiges Nettovermögen';
+
+  @override
+  String get zakatDue => 'Zakat (2,5 %)';
+
+  @override
+  String get zakatNotDue =>
+      'Der Nisab ist nicht erreicht – keine Zakat fällig.';
+
+  @override
+  String get zakatEnterPrice =>
+      'Bitte den aktuellen Preis des gewählten Metalls eingeben.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Hilfsmittel zur Orientierung. Für Sonderfälle (Unternehmen, Renten, Immobilien) frage einen Gelehrten.';
+
+  @override
+  String get zakatLearnMore => 'Mehr zur Zakat';
+
+  @override
+  String get kidsAlphabet => 'Arabisches Alphabet';
+
+  @override
+  String get kidsSurahs => 'Kurze Suren';
+
+  @override
+  String get kidsDuas => 'Kleine Duas';
+
+  @override
+  String get kidsQuiz => 'Quiz';
+
+  @override
+  String kidsLearnedOf(int done, int total) {
+    return '$done von $total gelernt';
+  }
+
+  @override
+  String kidsBestScore(int score) {
+    return 'Bestes Ergebnis: $score';
+  }
+
+  @override
+  String kidsStars(int count) {
+    return 'Du hast $count Sterne gesammelt!';
+  }
+
+  @override
+  String get kidsEnterDesc => 'Kindgerechte Oberfläche mit Eltern-PIN';
+
+  @override
+  String get kidsExit => 'Kindermodus verlassen';
+
+  @override
+  String get kidsLearned => 'Gelernt!';
+
+  @override
+  String get kidsMarkLearned => 'Ich kann es!';
+
+  @override
+  String kidsStatsParents(int count, int best) {
+    return 'Quiz gespielt: $count · Bestes Ergebnis: $best';
+  }
+
+  @override
+  String get letterForms => 'Formen: allein · Anfang · Mitte · Ende';
+
+  @override
+  String get letterFormsLegend => 'von rechts nach links';
+
+  @override
+  String get quizWhichLetter => 'Wie heißt dieser Buchstabe?';
+
+  @override
+  String get quizWhichProphet => 'Welcher Prophet ist das?';
+
+  @override
+  String quizAyahCount(String surah) {
+    return 'Wie viele Verse hat die Sure $surah?';
+  }
+
+  @override
+  String quizResult(int score, int total) {
+    return '$score von $total richtig!';
+  }
+
+  @override
+  String get quizAgain => 'Nochmal spielen';
+
+  @override
+  String get next => 'Weiter';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get parentControls => 'Eltern-Bereich';
+
+  @override
+  String get parentControlsDesc =>
+      'Mit einer PIN kann der Kindermodus nur von Eltern verlassen werden. Die PIN wird nur verschlüsselt (gehasht) auf diesem Gerät gespeichert.';
+
+  @override
+  String get parentPin => 'Eltern-PIN';
+
+  @override
+  String get pinHint => '4–6 Ziffern';
+
+  @override
+  String get newPin => 'Neue PIN';
+
+  @override
+  String get setPin => 'PIN festlegen';
+
+  @override
+  String get changePin => 'PIN ändern';
+
+  @override
+  String get removePin => 'PIN entfernen';
+
+  @override
+  String get pinInvalid => 'Die PIN muss aus 4–6 Ziffern bestehen.';
+
+  @override
+  String get pinSaved => 'PIN gespeichert';
+
+  @override
+  String get wrongPin => 'Falsche PIN';
+
+  @override
+  String get resetKidsProgress => 'Fortschritt des Kindes zurücksetzen';
+
+  @override
+  String get aiIntro =>
+      'SIRAJ KI antwortet ausschließlich mit Stellen aus der geprüften SIRAJ-Wissensbasis (Quran, Hadith, Lektionen) und nennt immer die Quelle. Sie erzeugt keine eigenen religiösen Aussagen und ersetzt keine Fatwa. Deine Fragen werden nicht gespeichert.';
+
+  @override
+  String get aiHint => 'Frage stellen, z. B. „Wie mache ich Wudu?“';
+
+  @override
+  String get aiLoading => 'Wissensbasis wird geladen …';
+
+  @override
+  String get aiAsk => 'Fragen';
+
+  @override
+  String get aiSample1 => 'Wudu';
+
+  @override
+  String get aiSample2 => 'Fasten Ramadan';
+
+  @override
+  String get aiSample3 => 'Dua vor dem Schlafen';
+
+  @override
+  String get aiNoAnswer =>
+      'Dazu finde ich keine verlässliche Stelle in der SIRAJ-Wissensbasis. Ich möchte nichts erfinden – bitte frage einen qualifizierten Gelehrten oder formuliere die Frage anders.';
+
+  @override
+  String get aiFoundSources => 'Passende Stellen aus geprüften Quellen:';
+
+  @override
+  String get aiDifferences =>
+      'Zu diesem Thema gibt es unterschiedliche Ansichten der Rechtsschulen – siehe die Lektion.';
+
+  @override
+  String get aiDisclaimer =>
+      'Keine Fatwa. Bei persönlichen Fragen wende dich an einen Gelehrten.';
+
+  @override
+  String get qiblaAligned => 'Du schaust zur Qibla';
+
+  @override
+  String qiblaTurn(int degrees, String direction) {
+    return '$degrees° nach $direction drehen';
+  }
+
+  @override
+  String get directionLeft => 'links';
+
+  @override
+  String get directionRight => 'rechts';
+
+  @override
+  String get compassUnavailable =>
+      'Auf diesem Gerät ist kein Kompasssensor verfügbar. Die Richtung wird als Winkel von Norden angezeigt.';
+
+  @override
+  String get compassCalibrate =>
+      'Kompass ungenau: Bewege dein Gerät einige Male in Form einer Acht und halte Abstand zu Metall und Magneten.';
+
+  @override
+  String get compassHowTo =>
+      'Halte das Gerät flach. Drehe dich, bis die Nadel oben auf die Markierung zeigt. Kompasssensoren zeigen magnetisch Nord; die Abweichung beträgt in Mitteleuropa nur wenige Grad.';
+
+  @override
+  String get notificationsTitle => 'Gebetserinnerungen';
+
+  @override
+  String get notificationsEnable => 'Erinnerungen aktivieren';
+
+  @override
+  String get notificationsEnableDesc =>
+      'Werden auf dem Gerät für die nächsten 7 Tage geplant – ohne Server.';
+
+  @override
+  String get notificationsDenied =>
+      'Benachrichtigungen wurden nicht erlaubt. Du kannst sie in den Systemeinstellungen freigeben.';
+
+  @override
+  String get notificationsUnsupported =>
+      'Gebetserinnerungen sind in der Android- und iOS-App verfügbar, nicht im Browser.';
+
+  @override
+  String get notificationsNote =>
+      'Es wird der Systemton verwendet. Ein Adhan-Ton wird ergänzt, sobald eine lizenzierte Aufnahme vorliegt. Die Zeiten folgen deinen Berechnungseinstellungen.';
+
+  @override
+  String get reminderNone => 'Nur zur Gebetszeit';
+
+  @override
+  String reminderBefore(int minutes) {
+    return 'Zusätzlich $minutes Min. vorher';
+  }
+
+  @override
+  String get soundOn => 'Ton an';
+
+  @override
+  String get soundOff => 'Lautlos';
+
+  @override
+  String notifPrayerBody(String prayer, String place) {
+    return 'Zeit für $prayer in $place';
+  }
+
+  @override
+  String notifReminderBody(String prayer, int minutes) {
+    return '$prayer in $minutes Minuten';
+  }
+
+  @override
+  String get playSurah => 'Rezitation abspielen';
+
+  @override
+  String get playFromHere => 'Ab hier abspielen';
+
+  @override
+  String get recitation => 'Rezitation (Audio)';
+
+  @override
+  String get playbackSpeed => 'Geschwindigkeit';
+
+  @override
+  String get repeatAyah => 'Jeden Vers wiederholen';
+
+  @override
+  String get audioSourceNote =>
+      'Audio wird von EveryAyah.com gestreamt (Internet nötig) und läuft im Hintergrund weiter.';
+
+  @override
+  String get audioError =>
+      'Audio konnte nicht geladen werden – Internetverbindung prüfen.';
+
+  @override
+  String get play => 'Abspielen';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get stop => 'Stopp';
+
+  @override
+  String get saved => 'Gemerkt';
+
+  @override
+  String get fullTextSearch => 'Volltextsuche';
+
+  @override
+  String get fullTextSearchHint => 'Wort, Arabisch oder z. B. 2:255';
+
+  @override
+  String get fullTextSearchDesc =>
+      'Durchsucht arabischen Text (ohne Vokalzeichen), Übersetzung und Umschrift. Mindestens 3 Zeichen.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Treffer',
+      one: '1 Treffer',
+      zero: 'Keine Treffer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noFavoriteAyahs =>
+      'Markiere Verse mit dem Herz, um sie hier zu sammeln.';
 }

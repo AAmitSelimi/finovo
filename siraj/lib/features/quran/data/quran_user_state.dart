@@ -12,6 +12,10 @@ class QuranUserState {
     this.translation = 'auto',
     this.fontSize = 28,
     this.showTransliteration = false,
+    this.favorites = const {},
+    this.reciter = 'alafasy',
+    this.speed = 1.0,
+    this.repeat = 1,
   });
 
   final AyahRef? lastRead;
@@ -25,6 +29,14 @@ class QuranUserState {
   final double fontSize;
   final bool showTransliteration;
 
+  /// Favourite ayahs (separate from reading bookmarks): key -> time.
+  final Map<String, DateTime> favorites;
+
+  /// Audio: reciter id (see reciters.dart), playback speed, repetitions per ayah.
+  final String reciter;
+  final double speed;
+  final int repeat;
+
   static const minFont = 20.0;
   static const maxFont = 44.0;
 
@@ -35,6 +47,10 @@ class QuranUserState {
     String? translation,
     double? fontSize,
     bool? showTransliteration,
+    Map<String, DateTime>? favorites,
+    String? reciter,
+    double? speed,
+    int? repeat,
   }) =>
       QuranUserState(
         lastRead: lastRead ?? this.lastRead,
@@ -43,6 +59,10 @@ class QuranUserState {
         translation: translation ?? this.translation,
         fontSize: fontSize ?? this.fontSize,
         showTransliteration: showTransliteration ?? this.showTransliteration,
+        favorites: favorites ?? this.favorites,
+        reciter: reciter ?? this.reciter,
+        speed: speed ?? this.speed,
+        repeat: repeat ?? this.repeat,
       );
 
   /// Resolves the translation language for the given app language.
@@ -61,18 +81,26 @@ class QuranUserState {
         'translation': translation,
         'fontSize': fontSize,
         'translit': showTransliteration,
+        'favorites': {for (final e in favorites.entries) e.key: e.value.toIso8601String()},
+        'reciter': reciter,
+        'speed': speed,
+        'repeat': repeat,
       };
 
   static QuranUserState fromJson(Map<String, dynamic>? j) {
     if (j == null) return const QuranUserState();
-    final bm = <String, DateTime>{};
-    final raw = j['bookmarks'];
-    if (raw is Map) {
-      for (final e in raw.entries) {
-        final t = DateTime.tryParse('${e.value}');
-        if (AyahRef.parse('${e.key}') != null && t != null) bm['${e.key}'] = t;
+    Map<String, DateTime> refs(Object? raw) {
+      final out = <String, DateTime>{};
+      if (raw is Map) {
+        for (final e in raw.entries) {
+          final t = DateTime.tryParse('${e.value}');
+          if (AyahRef.parse('${e.key}') != null && t != null) out['${e.key}'] = t;
+        }
       }
+      return out;
     }
+
+    final bm = refs(j['bookmarks']);
     return QuranUserState(
       lastRead: j['lastRead'] is String ? AyahRef.parse(j['lastRead'] as String) : null,
       lastReadAt: j['lastReadAt'] is String ? DateTime.tryParse(j['lastReadAt'] as String) : null,
@@ -80,6 +108,10 @@ class QuranUserState {
       translation: (j['translation'] as String?) ?? 'auto',
       fontSize: ((j['fontSize'] as num?)?.toDouble() ?? 28).clamp(minFont, maxFont),
       showTransliteration: j['translit'] == true,
+      favorites: refs(j['favorites']),
+      reciter: (j['reciter'] as String?) ?? 'alafasy',
+      speed: ((j['speed'] as num?)?.toDouble() ?? 1.0).clamp(0.5, 2.0),
+      repeat: ((j['repeat'] as num?)?.toInt() ?? 1).clamp(1, 10),
     );
   }
 }
@@ -104,6 +136,16 @@ class QuranUserController extends Notifier<QuranUserState> {
     if (next.remove(r.key) == null) next[r.key] = DateTime.now();
     return _save(state.copyWith(bookmarks: next));
   }
+
+  Future<void> toggleFavorite(AyahRef r) {
+    final next = {...state.favorites};
+    if (next.remove(r.key) == null) next[r.key] = DateTime.now();
+    return _save(state.copyWith(favorites: next));
+  }
+
+  Future<void> setReciter(String id) => _save(state.copyWith(reciter: id));
+  Future<void> setSpeed(double v) => _save(state.copyWith(speed: v.clamp(0.5, 2.0)));
+  Future<void> setRepeat(int v) => _save(state.copyWith(repeat: v.clamp(1, 10)));
 
   Future<void> setTranslation(String v) => _save(state.copyWith(translation: v));
 

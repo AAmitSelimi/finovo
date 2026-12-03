@@ -22,6 +22,10 @@ abstract final class PrefKeys {
   static const quranState = '${kPrefsPrefix}quran.state';
   static const tasbih = '${kPrefsPrefix}tasbih';
   static const hijriOffset = '${kPrefsPrefix}hijri.offset';
+  static const learn = '${kPrefsPrefix}learn';
+  static const ramadan = '${kPrefsPrefix}ramadan';
+  static const kids = '${kPrefsPrefix}kids';
+  static const notifications = '${kPrefsPrefix}notifications';
 }
 
 /// Reads a JSON map stored under [key]; returns null if absent or corrupt.

@@ -101,5 +101,34 @@ assert.equal((await db.query(`select count(*)::int c from bookmarks where user_i
 assert.equal((await db.query(`select count(*)::int c from users where id = '${A}'`)).rows[0].c, 0);
 ok('deleting the auth user erases all personal rows (cascade)');
 
+// ---- account self-deletion (GDPR Art. 17) via RPC
+await as(B, `insert into favorites (user_id, kind, item_ref) values ($1, 'dua', 'sayyid_istighfar')`, [B]);
+await fails(() => as(null, 'select delete_my_account()'), /permission|not authenticated/i);
+await as(B, 'select delete_my_account()');
+assert.equal((await db.query(`select count(*)::int c from auth.users where id = '${B}'`)).rows[0].c, 0);
+assert.equal((await db.query(`select count(*)::int c from favorites where user_id = '${B}'`)).rows[0].c, 0);
+assert.equal((await db.query(`select count(*)::int c from admin_users where user_id = '${B}'`)).rows[0].c, 0);
+ok('users can delete their own account; all personal rows disappear');
+
+// ---- admin statistics: aggregates only, admins only
+const C = '33333333-3333-3333-3333-333333333333';
+const D = '44444444-4444-4444-4444-444444444444';
+await db.exec(`insert into auth.users (id) values ('${C}'), ('${D}'); insert into admin_users (user_id, role) values ('${C}', 'analyst')`);
+const stats = (await as(C, 'select admin_stats() s')).rows[0].s;
+assert.equal(stats.users, 2);
+await fails(() => as(D, 'select admin_stats()'), /forbidden/);
+ok('admin_stats returns aggregates to admins and is forbidden for users');
+
+// ---- content seed generated from verified assets
+const seed = readFileSync(new URL('../seed.sql', import.meta.url), 'utf8');
+await db.exec(seed);
+const n = (await db.query(`select count(*)::int c from duas where reference <> 'Ref 1'`)).rows[0].c;
+assert.equal(n, 46);
+assert.equal((await db.query(`select count(*)::int c from lessons`)).rows[0].c, 10);
+assert.equal((await db.query(`select count(*)::int c from dua_categories`)).rows[0].c, 11); // 10 + test category
+assert.equal((await as(null, `select count(*)::int c from duas where reference <> 'Ref 1'`)).rows[0].c, 0);
+assert.equal((await as(null, `select count(*)::int c from lessons`)).rows[0].c, 0);
+ok('seed loads 46 duas + 10 lessons, none public before scholar review');
+
 console.log(`\n${passed} checks passed`);
 

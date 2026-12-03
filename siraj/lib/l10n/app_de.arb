@@ -114,7 +114,7 @@
       }
     }
   },
-  "qiblaHowTo": "Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel. Der Live-Kompass mit Sensorkalibrierung folgt in Phase 5.",
+  "qiblaHowTo": "Ohne Kompasssensor: Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel.",
   "currentLocation": "Aktueller Standort",
   "locationErrorService": "Ortungsdienste sind deaktiviert.",
   "locationErrorDenied": "Standortzugriff wurde nicht erlaubt.",
@@ -310,5 +310,347 @@
   "otherSources": "Weitere Quellen",
   "prayerTimes": "Gebetszeiten",
   "hijriCalendar": "Hidschri-Kalender",
-  "religiousDisclaimer": "Übersetzungen geben die Bedeutung wieder und ersetzen nicht den arabischen Originaltext. Bei Fragen zu religiösen Urteilen wende dich an qualifizierte Gelehrte."
+  "religiousDisclaimer": "Übersetzungen geben die Bedeutung wieder und ersetzen nicht den arabischen Originaltext. Bei Fragen zu religiösen Urteilen wende dich an qualifizierte Gelehrte.",
+  "addFavorite": "Zu Favoriten",
+  "removeFavorite": "Aus Favoriten entfernen",
+  "favorites": "Favoriten",
+  "noFavorites": "Noch keine Favoriten",
+  "noFavoritesBody": "Tippe auf das Herz bei einem Dua, um es hier zu speichern.",
+  "duasTitle": "Duas & Dhikr",
+  "duaCount": "{count, plural, =1{1 Dua} other{{count} Duas}}",
+  "@duaCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatCounter": "{count} / {total}",
+  "@repeatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resetCounter": "Zähler zurücksetzen",
+  "meaningDraft": "Bedeutung (SIRAJ-Übertragung, Prüfung ausstehend)",
+  "hadithEnglishSource": "Hadith-Übersetzung (Englisch, aus der Quelle)",
+  "hadithBookRef": "Buch {book}, Hadith {hadith}",
+  "@hadithBookRef": {
+    "placeholders": {
+      "book": {
+        "type": "int"
+      },
+      "hadith": {
+        "type": "int"
+      }
+    }
+  },
+  "hadithSourceNote": "Arabischer Text und englische Übersetzung unverändert aus hadith-api (fawazahmed0, gemeinfrei).",
+  "reviewPending": "Gelehrtenprüfung ausstehend",
+  "reviewPendingBody": "Erklärungen, Umschriften und Bedeutungsübertragungen stammen vom SIRAJ-Team und werden noch von qualifizierten Gelehrten geprüft. Quran- und Hadithtexte selbst sind unverändert aus den angegebenen Quellen.",
+  "contentFallbackNote": "Dieser Text liegt noch nicht in deiner Sprache vor.",
+  "contentLoadError": "Inhalt konnte nicht geladen werden",
+  "contentReviewFooter": "Alle Lerninhalte nennen ihre Quellen. Erklärungen des SIRAJ-Teams sind bis zur Gelehrtenprüfung gekennzeichnet.",
+  "openInQuran": "Im Quran öffnen",
+  "beginnerMode": "Anfängermodus",
+  "beginnerModeDesc": "Zeigt Umschrift und Bedeutung unter dem arabischen Text",
+  "steps": "Schritte",
+  "stepsDone": "{done} von {total}",
+  "@stepsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "markStepDone": "Schritt {n} erledigt",
+  "@markStepDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "madhabDifferences": "Unterschiede der Rechtsschulen",
+  "madhabNote": "Alle genannten Ansichten sind anerkannte Positionen. Folge der Rechtsschule deiner Gemeinde oder frage einen Gelehrten.",
+  "postureIllustration": "Abbildung der Gebetshaltung",
+  "sectionSalah": "Beten lernen",
+  "sectionBasics": "Grundlagen des Islam",
+  "nawawiTitle": "40 Hadithe an-Nawawi",
+  "nawawiIntro": "Die vollständige Sammlung des Imam an-Nawawi – arabischer Text und englische Übersetzung unverändert aus der Quelle.",
+  "prophetsTitle": "Propheten im Quran",
+  "prophetsIntro": "Die 25 im Quran namentlich genannten Propheten. Tippe auf einen Namen, um einen Vers zu lesen, der ihn erwähnt.",
+  "ramadanCenter": "Ramadan-Zentrum",
+  "ramadanDayOf": "Tag {day} von {total}",
+  "@ramadanDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadanStartsIn": "{days, plural, =0{Beginnt heute Abend} =1{Beginnt in 1 Tag} other{Beginnt in {days} Tagen}}",
+  "@ramadanStartsIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "eidAlFitrOn": "Eid al-Fitr: {date}",
+  "@eidAlFitrOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanDateNote": "Berechnet nach Umm al-Qura. Der Beginn nach Mondsichtung kann um einen Tag abweichen – anpassbar unter Gebet → Einstellungen.",
+  "ramadanNeedsLocation": "Standort festlegen, um Sahur- und Iftar-Zeiten zu sehen",
+  "suhoorEnds": "Sahur endet (Fajr)",
+  "iftar": "Iftar (Maghrib)",
+  "suhoorShort": "Sahur",
+  "iftarShort": "Iftar",
+  "fastingTracker": "Fasten-Tracker",
+  "fastsKept": "gefastet",
+  "fastsMissed": "versäumt",
+  "qadaOutstanding": "nachzuholen",
+  "qadaMadeUp": "Nachgeholt: {count}",
+  "@qadaMadeUp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qadaAdd": "+1 nachgeholt",
+  "undo": "Rückgängig",
+  "fastStatusFasted": "Gefastet",
+  "fastStatusMissed": "Versäumt",
+  "fastStatusExcused": "Befreit (Krankheit, Reise …)",
+  "quranPlan": "Quran-Plan: 30 Juz",
+  "quranPlanDesc": "Ein Juz pro Tag – {count} von 30 gelesen",
+  "@quranPlanDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readNextJuz": "Nächsten Juz lesen",
+  "dailyGoals": "Tagesziele",
+  "addGoal": "Ziel hinzufügen",
+  "goalHint": "z. B. Tarawih beten",
+  "noGoals": "Lege eigene Ziele für jeden Tag an – nur für dich sichtbar.",
+  "ramadanDuas": "Duas im Ramadan",
+  "lessonFasting": "Das Fasten – Grundlagen",
+  "eidInfo": "Eid & Zakat al-Fitr",
+  "privateDataNote": "Deine Fasten- und Zieldaten bleiben privat auf diesem Gerät.",
+  "zakatCalculator": "Zakat-Rechner",
+  "zakatIntro": "Berechnet 2,5 % auf zakatpflichtiges Vermögen, das ein Mondjahr lang den Nisab erreicht hat. Eingaben werden nicht gespeichert.",
+  "zakatPrices": "Tagespreise (deine Währung)",
+  "zakatGoldPrice": "Goldpreis pro Gramm",
+  "zakatSilverPrice": "Silberpreis pro Gramm",
+  "zakatAssets": "Vermögen",
+  "zakatCash": "Bargeld & Guthaben",
+  "zakatGoldGrams": "Gold",
+  "zakatSilverGrams": "Silber",
+  "zakatTrade": "Handelsware",
+  "zakatReceivables": "Sichere Forderungen",
+  "zakatDebts": "Fällige Schulden",
+  "nisabGold": "Nisab Gold (85 g)",
+  "nisabSilver": "Nisab Silber (595 g)",
+  "nisabGoldValue": "Nisab (Gold)",
+  "nisabSilverValue": "Nisab (Silber)",
+  "zakatNetAssets": "Zakatpflichtiges Nettovermögen",
+  "zakatDue": "Zakat (2,5 %)",
+  "zakatNotDue": "Der Nisab ist nicht erreicht – keine Zakat fällig.",
+  "zakatEnterPrice": "Bitte den aktuellen Preis des gewählten Metalls eingeben.",
+  "zakatDisclaimer": "Hilfsmittel zur Orientierung. Für Sonderfälle (Unternehmen, Renten, Immobilien) frage einen Gelehrten.",
+  "zakatLearnMore": "Mehr zur Zakat",
+  "kidsAlphabet": "Arabisches Alphabet",
+  "kidsSurahs": "Kurze Suren",
+  "kidsDuas": "Kleine Duas",
+  "kidsQuiz": "Quiz",
+  "kidsLearnedOf": "{done} von {total} gelernt",
+  "@kidsLearnedOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsBestScore": "Bestes Ergebnis: {score}",
+  "@kidsBestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsStars": "Du hast {count} Sterne gesammelt!",
+  "@kidsStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsEnterDesc": "Kindgerechte Oberfläche mit Eltern-PIN",
+  "kidsExit": "Kindermodus verlassen",
+  "kidsLearned": "Gelernt!",
+  "kidsMarkLearned": "Ich kann es!",
+  "kidsStatsParents": "Quiz gespielt: {count} · Bestes Ergebnis: {best}",
+  "@kidsStatsParents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "letterForms": "Formen: allein · Anfang · Mitte · Ende",
+  "letterFormsLegend": "von rechts nach links",
+  "quizWhichLetter": "Wie heißt dieser Buchstabe?",
+  "quizWhichProphet": "Welcher Prophet ist das?",
+  "quizAyahCount": "Wie viele Verse hat die Sure {surah}?",
+  "@quizAyahCount": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "quizResult": "{score} von {total} richtig!",
+  "@quizResult": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizAgain": "Nochmal spielen",
+  "next": "Weiter",
+  "ok": "OK",
+  "parentControls": "Eltern-Bereich",
+  "parentControlsDesc": "Mit einer PIN kann der Kindermodus nur von Eltern verlassen werden. Die PIN wird nur verschlüsselt (gehasht) auf diesem Gerät gespeichert.",
+  "parentPin": "Eltern-PIN",
+  "pinHint": "4–6 Ziffern",
+  "newPin": "Neue PIN",
+  "setPin": "PIN festlegen",
+  "changePin": "PIN ändern",
+  "removePin": "PIN entfernen",
+  "pinInvalid": "Die PIN muss aus 4–6 Ziffern bestehen.",
+  "pinSaved": "PIN gespeichert",
+  "wrongPin": "Falsche PIN",
+  "resetKidsProgress": "Fortschritt des Kindes zurücksetzen",
+  "aiIntro": "SIRAJ KI antwortet ausschließlich mit Stellen aus der geprüften SIRAJ-Wissensbasis (Quran, Hadith, Lektionen) und nennt immer die Quelle. Sie erzeugt keine eigenen religiösen Aussagen und ersetzt keine Fatwa. Deine Fragen werden nicht gespeichert.",
+  "aiHint": "Frage stellen, z. B. „Wie mache ich Wudu?“",
+  "aiLoading": "Wissensbasis wird geladen …",
+  "aiAsk": "Fragen",
+  "aiSample1": "Wudu",
+  "aiSample2": "Fasten Ramadan",
+  "aiSample3": "Dua vor dem Schlafen",
+  "aiNoAnswer": "Dazu finde ich keine verlässliche Stelle in der SIRAJ-Wissensbasis. Ich möchte nichts erfinden – bitte frage einen qualifizierten Gelehrten oder formuliere die Frage anders.",
+  "aiFoundSources": "Passende Stellen aus geprüften Quellen:",
+  "aiDifferences": "Zu diesem Thema gibt es unterschiedliche Ansichten der Rechtsschulen – siehe die Lektion.",
+  "aiDisclaimer": "Keine Fatwa. Bei persönlichen Fragen wende dich an einen Gelehrten.",
+  "qiblaAligned": "Du schaust zur Qibla",
+  "qiblaTurn": "{degrees}° nach {direction} drehen",
+  "@qiblaTurn": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "directionLeft": "links",
+  "directionRight": "rechts",
+  "compassUnavailable": "Auf diesem Gerät ist kein Kompasssensor verfügbar. Die Richtung wird als Winkel von Norden angezeigt.",
+  "compassCalibrate": "Kompass ungenau: Bewege dein Gerät einige Male in Form einer Acht und halte Abstand zu Metall und Magneten.",
+  "compassHowTo": "Halte das Gerät flach. Drehe dich, bis die Nadel oben auf die Markierung zeigt. Kompasssensoren zeigen magnetisch Nord; die Abweichung beträgt in Mitteleuropa nur wenige Grad.",
+  "notificationsTitle": "Gebetserinnerungen",
+  "notificationsEnable": "Erinnerungen aktivieren",
+  "notificationsEnableDesc": "Werden auf dem Gerät für die nächsten 7 Tage geplant – ohne Server.",
+  "notificationsDenied": "Benachrichtigungen wurden nicht erlaubt. Du kannst sie in den Systemeinstellungen freigeben.",
+  "notificationsUnsupported": "Gebetserinnerungen sind in der Android- und iOS-App verfügbar, nicht im Browser.",
+  "notificationsNote": "Es wird der Systemton verwendet. Ein Adhan-Ton wird ergänzt, sobald eine lizenzierte Aufnahme vorliegt. Die Zeiten folgen deinen Berechnungseinstellungen.",
+  "reminderNone": "Nur zur Gebetszeit",
+  "reminderBefore": "Zusätzlich {minutes} Min. vorher",
+  "@reminderBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "soundOn": "Ton an",
+  "soundOff": "Lautlos",
+  "notifPrayerBody": "Zeit für {prayer} in {place}",
+  "@notifPrayerBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReminderBody": "{prayer} in {minutes} Minuten",
+  "@notifReminderBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "playSurah": "Rezitation abspielen",
+  "playFromHere": "Ab hier abspielen",
+  "recitation": "Rezitation (Audio)",
+  "playbackSpeed": "Geschwindigkeit",
+  "repeatAyah": "Jeden Vers wiederholen",
+  "audioSourceNote": "Audio wird von EveryAyah.com gestreamt (Internet nötig) und läuft im Hintergrund weiter.",
+  "audioError": "Audio konnte nicht geladen werden – Internetverbindung prüfen.",
+  "play": "Abspielen",
+  "pause": "Pause",
+  "stop": "Stopp",
+  "saved": "Gemerkt",
+  "fullTextSearch": "Volltextsuche",
+  "fullTextSearchHint": "Wort, Arabisch oder z. B. 2:255",
+  "fullTextSearchDesc": "Durchsucht arabischen Text (ohne Vokalzeichen), Übersetzung und Umschrift. Mindestens 3 Zeichen.",
+  "searchResults": "{count, plural, =0{Keine Treffer} =1{1 Treffer} other{{count} Treffer}}",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noFavoriteAyahs": "Markiere Verse mit dem Herz, um sie hier zu sammeln."
 }

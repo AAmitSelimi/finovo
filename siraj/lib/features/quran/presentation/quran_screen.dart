@@ -10,8 +10,9 @@ import '../../../core/widgets/components.dart';
 import '../data/quran_repository.dart';
 import '../data/quran_user_state.dart';
 import '../domain/quran_models.dart';
+import '../domain/quran_search.dart';
 
-enum _QuranTab { surahs, juz, bookmarks }
+enum _QuranTab { surahs, juz, bookmarks, search }
 
 /// QURAN tab: surah index, juz index, bookmarks and "continue reading".
 class QuranScreen extends ConsumerStatefulWidget {
@@ -42,7 +43,8 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
             segments: [
               ButtonSegment(value: _QuranTab.surahs, label: Text(l.surahs)),
               ButtonSegment(value: _QuranTab.juz, label: Text(l.juz)),
-              ButtonSegment(value: _QuranTab.bookmarks, label: Text(l.bookmarks)),
+              ButtonSegment(value: _QuranTab.bookmarks, label: Text(l.saved)),
+              ButtonSegment(value: _QuranTab.search, icon: Tooltip(message: l.fullTextSearch, child: const Icon(Icons.manage_search))),
             ],
             selected: {_tab},
             onSelectionChanged: (s) => setState(() => _tab = s.first),
@@ -51,7 +53,8 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
           ...switch (_tab) {
             _QuranTab.surahs => _surahList(meta),
             _QuranTab.juz => _juzList(meta),
-            _QuranTab.bookmarks => _bookmarkList(meta),
+            _QuranTab.bookmarks => [..._bookmarkList(meta), const SizedBox(height: SirajSpace.l), ..._favoriteList(meta)],
+            _QuranTab.search => _searchView(meta),
           },
         ],
       ),
@@ -99,6 +102,85 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
             ),
         ]),
       ),
+    ];
+  }
+
+  String _fullQuery = '';
+
+  List<Widget> _searchView(QuranMeta meta) {
+    final l = context.l10n;
+    final t = context.siraj;
+    final lang = ref.watch(quranUserProvider).translationFor(context.langCode) ?? 'en';
+    final ar = ref.watch(quranArabicProvider).value;
+    final tr = ref.watch(quranTranslationProvider(lang)).value;
+    final tl = ref.watch(quranTransliterationProvider).value;
+    final direct = parseReference(_fullQuery, meta);
+    final hits = ar == null ? const <SearchHit>[] : searchQuran(_fullQuery, arabic: ar, translation: tr, transliteration: tl);
+    return [
+      TextField(
+        decoration: InputDecoration(prefixIcon: const Icon(Icons.manage_search), hintText: l.fullTextSearchHint),
+        onChanged: (v) => setState(() => _fullQuery = v),
+      ),
+      const SizedBox(height: SirajSpace.s),
+      if (direct != null)
+        SirajCard(
+          onTap: () => context.push(Routes.surah(direct.surah, ayah: direct.ayah)),
+          child: Row(children: [
+            Icon(Icons.arrow_forward, color: t.primary),
+            const SizedBox(width: SirajSpace.s),
+            Text('${meta.surah(direct.surah).transliteration} ${direct.key}'),
+          ]),
+        ),
+      if (_fullQuery.trim().length >= 3) ...[
+        Text(l.searchResults(hits.length), style: Theme.of(context).textTheme.labelMedium),
+        const SizedBox(height: SirajSpace.s),
+        SirajCard(
+          padding: EdgeInsets.zero,
+          child: Column(children: [
+            for (final h in hits.take(100))
+              ListTile(
+                title: Text('${meta.surah(h.ref.surah).transliteration} ${h.ref.key}'),
+                subtitle: Text(
+                  switch (h.field) {
+                    SearchField.arabic => ar![h.ref.surah - 1][h.ref.ayah - 1],
+                    SearchField.translation => tr![h.ref.surah - 1][h.ref.ayah - 1],
+                    SearchField.transliteration => tl![h.ref.surah - 1][h.ref.ayah - 1],
+                  },
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: h.field == SearchField.arabic ? TextDirection.rtl : null,
+                ),
+                onTap: () => context.push(Routes.surah(h.ref.surah, ayah: h.ref.ayah)),
+              ),
+            if (hits.isEmpty) Padding(padding: const EdgeInsets.all(SirajSpace.l), child: Text(l.noResults)),
+          ]),
+        ),
+      ] else
+        Text(l.fullTextSearchDesc, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.textSecondary)),
+    ];
+  }
+
+  List<Widget> _favoriteList(QuranMeta meta) {
+    final l = context.l10n;
+    final fav = ref.watch(quranUserProvider).favorites.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final refs = [for (final e in fav) AyahRef.parse(e.key)].whereType<AyahRef>().where(meta.isValid).toList();
+    return [
+      SectionHeader(l.favorites, icon: Icons.favorite_outline),
+      const SizedBox(height: SirajSpace.s),
+      if (refs.isEmpty)
+        Text(l.noFavoriteAyahs, style: Theme.of(context).textTheme.bodySmall)
+      else
+        SirajCard(
+          padding: EdgeInsets.zero,
+          child: Column(children: [
+            for (final r in refs)
+              ListTile(
+                leading: Icon(Icons.favorite, color: context.siraj.accent),
+                title: Text('${meta.surah(r.surah).transliteration} ${r.key}'),
+                onTap: () => context.push(Routes.surah(r.surah, ayah: r.ayah)),
+              ),
+          ]),
+        ),
     ];
   }
 

@@ -167,7 +167,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get qiblaHowTo =>
-      'Cihazının üst kısmını kuzeye çevir; kıble iğnenin yönündedir. Kalibrasyonlu canlı pusula 5. aşamada gelecek.';
+      'Pusula sensörü yoksa: cihazının üst kısmını kuzeye çevir; kıble iğnenin gösterdiği yöndedir.';
 
   @override
   String get currentLocation => 'Mevcut konum';
@@ -655,4 +655,589 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get religiousDisclaimer =>
       'Mealler anlamı aktarır, Arapça aslının yerini tutmaz. Dini hükümler için yetkin âlimlere danış.';
+
+  @override
+  String get addFavorite => 'Favorilere ekle';
+
+  @override
+  String get removeFavorite => 'Favorilerden çıkar';
+
+  @override
+  String get favorites => 'Favoriler';
+
+  @override
+  String get noFavorites => 'Henüz favori yok';
+
+  @override
+  String get noFavoritesBody => 'Buraya kaydetmek için duadaki kalbe dokun.';
+
+  @override
+  String get duasTitle => 'Dualar & Zikir';
+
+  @override
+  String duaCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dua',
+      one: '1 dua',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatCounter(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String get resetCounter => 'Sayacı sıfırla';
+
+  @override
+  String get meaningDraft => 'Anlamı (SIRAJ aktarımı, inceleme bekliyor)';
+
+  @override
+  String get hadithEnglishSource => 'Hadis tercümesi (İngilizce, kaynaktan)';
+
+  @override
+  String hadithBookRef(int book, int hadith) {
+    return 'Kitap $book, hadis $hadith';
+  }
+
+  @override
+  String get hadithSourceNote =>
+      'Arapça metin ve İngilizce tercüme hadith-api’den değiştirilmeden alınmıştır (kamu malı).';
+
+  @override
+  String get reviewPending => 'Âlim incelemesi bekliyor';
+
+  @override
+  String get reviewPendingBody =>
+      'Açıklamalar, okunuşlar ve anlam aktarımları SIRAJ ekibine aittir ve yetkin âlimler tarafından hâlâ incelenmektedir. Kur’an ve hadis metinleri kaynaklardan değiştirilmeden alınmıştır.';
+
+  @override
+  String get contentFallbackNote => 'Bu metin henüz dilinde mevcut değil.';
+
+  @override
+  String get contentLoadError => 'İçerik yüklenemedi';
+
+  @override
+  String get contentReviewFooter =>
+      'Tüm öğrenme içerikleri kaynaklarını belirtir. SIRAJ ekibinin açıklamaları incelemeye kadar işaretlidir.';
+
+  @override
+  String get openInQuran => 'Kur’an’da aç';
+
+  @override
+  String get beginnerMode => 'Başlangıç modu';
+
+  @override
+  String get beginnerModeDesc =>
+      'Arapça metnin altında okunuş ve anlamı gösterir';
+
+  @override
+  String get steps => 'Adımlar';
+
+  @override
+  String stepsDone(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String markStepDone(int n) {
+    return '$n. adım tamam';
+  }
+
+  @override
+  String get madhabDifferences => 'Mezhep farklılıkları';
+
+  @override
+  String get madhabNote =>
+      'Belirtilen tüm görüşler kabul görmüş görüşlerdir. Cemaatinin mezhebini takip et veya bir âlime danış.';
+
+  @override
+  String get postureIllustration => 'Namaz duruşu çizimi';
+
+  @override
+  String get sectionSalah => 'Namaz öğren';
+
+  @override
+  String get sectionBasics => 'İslam’ın temelleri';
+
+  @override
+  String get nawawiTitle => 'Nevevi’nin Kırk Hadisi';
+
+  @override
+  String get nawawiIntro =>
+      'İmam Nevevi’nin tam derlemesi – Arapça metin ve İngilizce tercüme değiştirilmeden.';
+
+  @override
+  String get prophetsTitle => 'Kur’an’daki peygamberler';
+
+  @override
+  String get prophetsIntro =>
+      'Kur’an’da adı geçen 25 peygamber. Adının geçtiği bir ayeti okumak için ada dokun.';
+
+  @override
+  String get ramadanCenter => 'Ramazan merkezi';
+
+  @override
+  String ramadanDayOf(int day, int total) {
+    return '$total günün $day. günü';
+  }
+
+  @override
+  String ramadanStartsIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün sonra başlıyor',
+      one: '1 gün sonra başlıyor',
+      zero: 'Bu akşam başlıyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eidAlFitrOn(String date) {
+    return 'Ramazan Bayramı: $date';
+  }
+
+  @override
+  String get ramadanDateNote =>
+      'Ümmü’l-Kura’ya göre hesaplanır. Hilal gözlemine göre başlangıç bir gün farklı olabilir – Namaz → Ayarlar’dan ayarlanabilir.';
+
+  @override
+  String get ramadanNeedsLocation =>
+      'Sahur ve iftar vakitleri için konumunu belirle';
+
+  @override
+  String get suhoorEnds => 'Sahur biter (İmsak)';
+
+  @override
+  String get iftar => 'İftar (Akşam)';
+
+  @override
+  String get suhoorShort => 'Sahur';
+
+  @override
+  String get iftarShort => 'İftar';
+
+  @override
+  String get fastingTracker => 'Oruç takibi';
+
+  @override
+  String get fastsKept => 'tutulan';
+
+  @override
+  String get fastsMissed => 'kaçırılan';
+
+  @override
+  String get qadaOutstanding => 'kaza edilecek';
+
+  @override
+  String qadaMadeUp(int count) {
+    return 'Kaza edilen: $count';
+  }
+
+  @override
+  String get qadaAdd => '+1 kaza';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get fastStatusFasted => 'Tuttum';
+
+  @override
+  String get fastStatusMissed => 'Kaçırdım';
+
+  @override
+  String get fastStatusExcused => 'Mazeretli (hastalık, yolculuk …)';
+
+  @override
+  String get quranPlan => 'Hatim planı: 30 cüz';
+
+  @override
+  String quranPlanDesc(int count) {
+    return 'Günde bir cüz – 30’dan $count okundu';
+  }
+
+  @override
+  String get readNextJuz => 'Sonraki cüzü oku';
+
+  @override
+  String get dailyGoals => 'Günlük hedefler';
+
+  @override
+  String get addGoal => 'Hedef ekle';
+
+  @override
+  String get goalHint => 'örn. teravih kılmak';
+
+  @override
+  String get noGoals =>
+      'Her gün için kendi hedeflerini oluştur – yalnızca sen görürsün.';
+
+  @override
+  String get ramadanDuas => 'Ramazan duaları';
+
+  @override
+  String get lessonFasting => 'Oruç – temel bilgiler';
+
+  @override
+  String get eidInfo => 'Bayram & fitre';
+
+  @override
+  String get privateDataNote =>
+      'Oruç ve hedef verilerin bu cihazda gizli kalır.';
+
+  @override
+  String get zakatCalculator => 'Zekât hesaplayıcı';
+
+  @override
+  String get zakatIntro =>
+      'Bir kamerî yıl boyunca nisaba ulaşan servetin %2,5’ini hesaplar. Girdiler kaydedilmez.';
+
+  @override
+  String get zakatPrices => 'Güncel fiyatlar (para birimin)';
+
+  @override
+  String get zakatGoldPrice => 'Altının gram fiyatı';
+
+  @override
+  String get zakatSilverPrice => 'Gümüşün gram fiyatı';
+
+  @override
+  String get zakatAssets => 'Varlıklar';
+
+  @override
+  String get zakatCash => 'Nakit & bakiyeler';
+
+  @override
+  String get zakatGoldGrams => 'Altın';
+
+  @override
+  String get zakatSilverGrams => 'Gümüş';
+
+  @override
+  String get zakatTrade => 'Ticaret malları';
+
+  @override
+  String get zakatReceivables => 'Tahsili kesin alacaklar';
+
+  @override
+  String get zakatDebts => 'Vadesi gelmiş borçlar';
+
+  @override
+  String get nisabGold => 'Altın nisabı (85 g)';
+
+  @override
+  String get nisabSilver => 'Gümüş nisabı (595 g)';
+
+  @override
+  String get nisabGoldValue => 'Nisab (altın)';
+
+  @override
+  String get nisabSilverValue => 'Nisab (gümüş)';
+
+  @override
+  String get zakatNetAssets => 'Net zekâta tabi servet';
+
+  @override
+  String get zakatDue => 'Zekât (%2,5)';
+
+  @override
+  String get zakatNotDue => 'Nisaba ulaşılmadı – zekât gerekmez.';
+
+  @override
+  String get zakatEnterPrice => 'Seçilen metalin güncel fiyatını gir.';
+
+  @override
+  String get zakatDisclaimer =>
+      'Yol gösterici bir araçtır. Özel durumlar için bir âlime danış.';
+
+  @override
+  String get zakatLearnMore => 'Zekât hakkında daha fazla';
+
+  @override
+  String get kidsAlphabet => 'Arap alfabesi';
+
+  @override
+  String get kidsSurahs => 'Kısa sureler';
+
+  @override
+  String get kidsDuas => 'Küçük dualar';
+
+  @override
+  String get kidsQuiz => 'Bilgi yarışması';
+
+  @override
+  String kidsLearnedOf(int done, int total) {
+    return '$total içinden $done öğrenildi';
+  }
+
+  @override
+  String kidsBestScore(int score) {
+    return 'En iyi skor: $score';
+  }
+
+  @override
+  String kidsStars(int count) {
+    return '$count yıldız topladın!';
+  }
+
+  @override
+  String get kidsEnterDesc => 'Ebeveyn PIN’li çocuk dostu arayüz';
+
+  @override
+  String get kidsExit => 'Çocuk modundan çık';
+
+  @override
+  String get kidsLearned => 'Öğrendim!';
+
+  @override
+  String get kidsMarkLearned => 'Biliyorum!';
+
+  @override
+  String kidsStatsParents(int count, int best) {
+    return 'Oynanan: $count · En iyi: $best';
+  }
+
+  @override
+  String get letterForms => 'Şekiller: tek · baş · orta · son';
+
+  @override
+  String get letterFormsLegend => 'sağdan sola';
+
+  @override
+  String get quizWhichLetter => 'Bu harfin adı ne?';
+
+  @override
+  String get quizWhichProphet => 'Bu hangi peygamber?';
+
+  @override
+  String quizAyahCount(String surah) {
+    return '$surah suresi kaç ayettir?';
+  }
+
+  @override
+  String quizResult(int score, int total) {
+    return '$total sorudan $score doğru!';
+  }
+
+  @override
+  String get quizAgain => 'Tekrar oyna';
+
+  @override
+  String get next => 'İleri';
+
+  @override
+  String get ok => 'Tamam';
+
+  @override
+  String get parentControls => 'Ebeveyn denetimi';
+
+  @override
+  String get parentControlsDesc =>
+      'PIN ile çocuk modundan yalnızca ebeveynler çıkabilir. PIN yalnızca şifrelenmiş olarak bu cihazda saklanır.';
+
+  @override
+  String get parentPin => 'Ebeveyn PIN’i';
+
+  @override
+  String get pinHint => '4–6 rakam';
+
+  @override
+  String get newPin => 'Yeni PIN';
+
+  @override
+  String get setPin => 'PIN belirle';
+
+  @override
+  String get changePin => 'PIN değiştir';
+
+  @override
+  String get removePin => 'PIN kaldır';
+
+  @override
+  String get pinInvalid => 'PIN 4–6 rakamdan oluşmalı.';
+
+  @override
+  String get pinSaved => 'PIN kaydedildi';
+
+  @override
+  String get wrongPin => 'Yanlış PIN';
+
+  @override
+  String get resetKidsProgress => 'Çocuğun ilerlemesini sıfırla';
+
+  @override
+  String get aiIntro =>
+      'SIRAJ YZ yalnızca onaylı bilgi tabanındaki (Kur’an, hadis, dersler) pasajlarla yanıt verir ve her zaman kaynağı belirtir. Kendi dini hükmünü üretmez, fetva yerine geçmez. Soruların kaydedilmez.';
+
+  @override
+  String get aiHint => 'Bir soru sor, örn. “Abdest nasıl alınır?”';
+
+  @override
+  String get aiLoading => 'Bilgi tabanı yükleniyor …';
+
+  @override
+  String get aiAsk => 'Sor';
+
+  @override
+  String get aiSample1 => 'Abdest';
+
+  @override
+  String get aiSample2 => 'Ramazan orucu';
+
+  @override
+  String get aiSample3 => 'Uyumadan önce dua';
+
+  @override
+  String get aiNoAnswer =>
+      'SIRAJ bilgi tabanında bununla ilgili güvenilir bir pasaj bulamadım. Bir şey uydurmayacağım – yetkin bir âlime danış veya soruyu farklı sor.';
+
+  @override
+  String get aiFoundSources => 'Onaylı kaynaklardan ilgili pasajlar:';
+
+  @override
+  String get aiDifferences =>
+      'Bu konuda mezheplerin farklı görüşleri var – derse bak.';
+
+  @override
+  String get aiDisclaimer =>
+      'Fetva değildir. Kişisel sorular için bir âlime danış.';
+
+  @override
+  String get qiblaAligned => 'Kıbleye dönüksün';
+
+  @override
+  String qiblaTurn(int degrees, String direction) {
+    return '$degrees° $direction dön';
+  }
+
+  @override
+  String get directionLeft => 'sola';
+
+  @override
+  String get directionRight => 'sağa';
+
+  @override
+  String get compassUnavailable =>
+      'Bu cihazda pusula sensörü yok. Yön, kuzeyden açı olarak gösterilir.';
+
+  @override
+  String get compassCalibrate =>
+      'Pusula hassas değil: cihazını birkaç kez sekiz çizerek hareket ettir, metal ve mıknatıslardan uzak dur.';
+
+  @override
+  String get compassHowTo =>
+      'Cihazı düz tut. İğne üstteki işareti gösterene kadar dön. Pusula manyetik kuzeyi gösterir; Orta Avrupa’da fark yalnızca birkaç derecedir.';
+
+  @override
+  String get notificationsTitle => 'Namaz bildirimleri';
+
+  @override
+  String get notificationsEnable => 'Bildirimleri aç';
+
+  @override
+  String get notificationsEnableDesc =>
+      'Sunucu olmadan cihazda önümüzdeki 7 gün için planlanır.';
+
+  @override
+  String get notificationsDenied =>
+      'Bildirimlere izin verilmedi. Sistem ayarlarından açabilirsin.';
+
+  @override
+  String get notificationsUnsupported =>
+      'Namaz bildirimleri tarayıcıda değil, Android ve iOS uygulamasında kullanılabilir.';
+
+  @override
+  String get notificationsNote =>
+      'Sistem sesi kullanılır. Lisanslı bir kayıt olduğunda ezan sesi eklenecek. Vakitler hesaplama ayarlarına göredir.';
+
+  @override
+  String get reminderNone => 'Yalnızca vaktinde';
+
+  @override
+  String reminderBefore(int minutes) {
+    return 'Ayrıca $minutes dk önce';
+  }
+
+  @override
+  String get soundOn => 'Ses açık';
+
+  @override
+  String get soundOff => 'Sessiz';
+
+  @override
+  String notifPrayerBody(String prayer, String place) {
+    return '$place için $prayer vakti';
+  }
+
+  @override
+  String notifReminderBody(String prayer, int minutes) {
+    return '$prayer vaktine $minutes dakika';
+  }
+
+  @override
+  String get playSurah => 'Tilaveti oynat';
+
+  @override
+  String get playFromHere => 'Buradan oynat';
+
+  @override
+  String get recitation => 'Tilavet (ses)';
+
+  @override
+  String get playbackSpeed => 'Hız';
+
+  @override
+  String get repeatAyah => 'Her ayeti tekrarla';
+
+  @override
+  String get audioSourceNote =>
+      'Ses EveryAyah.com’dan aktarılır (internet gerekir) ve arka planda devam eder.';
+
+  @override
+  String get audioError => 'Ses yüklenemedi – internet bağlantını kontrol et.';
+
+  @override
+  String get play => 'Oynat';
+
+  @override
+  String get pause => 'Duraklat';
+
+  @override
+  String get stop => 'Durdur';
+
+  @override
+  String get saved => 'Kaydedilenler';
+
+  @override
+  String get fullTextSearch => 'Metinde ara';
+
+  @override
+  String get fullTextSearchHint => 'Kelime, Arapça veya örn. 2:255';
+
+  @override
+  String get fullTextSearchDesc =>
+      'Arapça metinde (harekesiz), mealde ve okunuşta arar. En az 3 karakter.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sonuç',
+      one: '1 sonuç',
+      zero: 'Sonuç yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noFavoriteAyahs =>
+      'Ayetleri burada toplamak için kalple işaretle.';
 }

@@ -10,6 +10,8 @@ import 'package:siraj/app.dart';
 import 'package:siraj/core/clock.dart';
 import 'package:siraj/core/design/siraj_tokens.dart';
 import 'package:siraj/core/storage/prefs.dart';
+import 'package:siraj/features/content/content_models.dart';
+import 'package:siraj/features/content/content_repository.dart';
 import 'package:siraj/features/quran/data/quran_repository.dart';
 import 'package:siraj/features/quran/domain/quran_models.dart';
 
@@ -41,6 +43,29 @@ class _TestQuranRepository extends QuranRepository {
   Future<Map<String, dynamic>> sources() async => jsonDecode(_cache['SOURCES.json']!) as Map<String, dynamic>;
 }
 
+/// Content loaded up-front for the same reason.
+class _TestContentRepository extends ContentRepository {
+  _TestContentRepository() : super(rootBundle);
+  static final Map<String, String> _cache = {};
+  static Future<void> preload() async {
+    for (final f in ['duas.json', 'hadith.json', 'lessons.json', 'nawawi.json', 'prophets.json', 'SOURCES.json']) {
+      _cache[f] = await rootBundle.loadString('assets/content/$f');
+    }
+  }
+
+  @override
+  Future<ContentLibrary> load() async => ContentLibrary.fromJson(
+        duas: jsonDecode(_cache['duas.json']!) as Map<String, dynamic>,
+        hadith: jsonDecode(_cache['hadith.json']!) as Map<String, dynamic>,
+        lessons: jsonDecode(_cache['lessons.json']!) as List<dynamic>,
+        nawawi: jsonDecode(_cache['nawawi.json']!) as List<dynamic>,
+        prophets: jsonDecode(_cache['prophets.json']!) as List<dynamic>,
+      );
+
+  @override
+  Future<Map<String, dynamic>> sources() async => jsonDecode(_cache['SOURCES.json']!) as Map<String, dynamic>;
+}
+
 Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefsValues) async {
   SharedPreferences.setMockInitialValues(prefsValues);
   final prefs = await SharedPreferences.getInstance();
@@ -52,6 +77,7 @@ Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefsValues) async
       sharedPrefsProvider.overrideWithValue(prefs),
       clockProvider.overrideWithValue(() => DateTime(2026, 12, 3, 21, 30)),
       quranRepositoryProvider.overrideWithValue(_TestQuranRepository()),
+      contentRepositoryProvider.overrideWithValue(_TestContentRepository()),
     ],
     child: const SirajApp(),
   ));
@@ -66,6 +92,7 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     await initializeDateFormatting();
     await _TestQuranRepository.preload();
+    await _TestContentRepository.preload();
   });
 
   for (final theme in SirajThemeId.values) {
@@ -87,7 +114,7 @@ void main() {
       for (final (label, expected) in [
         ('QURAN', 'Suren'),
         ('GEBET', 'Sonnenaufgang'),
-        ('LERNEN', 'In Vorbereitung'),
+        ('LERNEN', 'Beten lernen'),
         ('PROFIL', 'Datenschutz & Daten'),
         ('HOME', 'Ayat des Tages'),
       ]) {
