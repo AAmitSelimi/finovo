@@ -165,3 +165,22 @@ class HifzController extends Notifier<HifzState> {
 }
 
 final hifzProvider = NotifierProvider<HifzController, HifzState>(HifzController.new);
+
+/// Words of a verse for the "hide every second word" exercise: every second
+/// word is null (hidden); the visible words are the original, unchanged words.
+List<String?> alternateWordMask(String verse) {
+  final words = verse.split(' ').where((w) => w.isNotEmpty).toList();
+  return [for (final (i, w) in words.indexed) i.isOdd ? null : w];
+}
+
+class HifzHideModeController extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(sharedPrefsProvider).getBool(PrefKeys.hifzHideMode) ?? false;
+
+  Future<void> set(bool v) async {
+    state = v;
+    await ref.read(sharedPrefsProvider).setBool(PrefKeys.hifzHideMode, v);
+  }
+}
+
+final hifzHideModeProvider = NotifierProvider<HifzHideModeController, bool>(HifzHideModeController.new);

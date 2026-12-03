@@ -416,4 +416,19 @@ Rule applied: build only what works reliably on the device with the verified dat
 | More hadith collections, topic index | #7, #17, #24 | Needs complete graded collections with licence; SIRAJ only shows hadith with source and grading. |
 | Fiqh-heavy tools | #18, #35, #57, #59, B6, B12 inheritance, B13 kaffarah, B14 wasiyyah, B17 haid, B19, B29, makruh time windows of B1 | Rulings differ by madhab and must be reviewed by a scholar before release. |
 | External services | #55, #56, #60, #71–#74, B7, B11, B15, B18, B20, B28 | Need live APIs (maps, mosque data, stock data, sighting announcements). Not built without a reliable, contracted source. |
-| Hifz extras not yet built | Hiding every second word, sabaq/sabqi/manzil split | Possible locally, planned for the next local wave. |
+| Hifz extras not yet built | sabaq/sabqi/manzil split | Possible locally, planned. ("Hide every second word" is built in Wave 2.) |
+
+## Part E – Wave 2 (built and tested)
+
+Same rule as Wave 1: only local features whose religious content is verbatim Quran or needs no ruling.
+
+| # | Feature | What exactly | How it stays trustworthy | Tests |
+|---|---|---|---|---|
+| 13 | Khatm plan | Read the whole Quran (604 pages, Madani mushaf) by a chosen date. Today's portion = remaining pages ÷ remaining days, so a missed day is spread over the rest automatically. "Read" opens the reader at the first ayah of the next page; "Done", "read up to page …" or "use last reader position" record progress; undo for today. Can continue an earlier khatm. | Page boundaries come from the verified Tanzil metadata. No religious ruling involved. | `wave2_test.dart` (portions, re-planning, overdue, persistence), widget test start → done |
+| 1 (extra) | Hifz: hide every second word | Practice mode in the revision: every second word is shown as a gap; then the whole verse is revealed. | The visible words are the original words; nothing is generated or changed. | unit + widget test (visible words equal the source) |
+| 40 | Reflection journal | Private entries, optionally linked to the ayah of the day (Arabic + translation shown as a prompt). | Device only, part of the GDPR export, deletable. | unit + widget test |
+| B16 | Debt ledger (2:282) | Owed to me / I owe, person, amount and currency, date, due date, witness, note; partial repayments, "overdue", forgive (owed-to-me only) with the note from 2:280; link to read 2:282 in the reader. | The verse is opened in the verified reader, not paraphrased; the forgive note only quotes what 2:280 says. Device only. | unit + widget test |
+| 36 | Sadaqah log | Donations with recipient, note and "receipt available"; totals per year (all / with receipt); CSV export per year (UTF-8 with BOM, `;` separated for German spreadsheet apps). | No religious content; device only. | unit + widget test |
+| 75 / B23 | Prayer times to calendar | .ics file with the fard prayers for 7–365 days, 10–30 minutes each, selected prayers only, optional neutral title "Busy"; shared via the system share sheet. | Times are the same calculation the app shows (location + method). | unit test (events, times, escaping, unique UIDs) + widget test |
+
+Fixed along the way (found by the new tests): input dialogs disposed their text field during the closing animation (qada count, khatm page, repayment) – replaced by one dialog that owns its controller; the debt row overflowed on narrow screens – actions now wrap; saving right after typing could read a stale amount – the amount is now read when "Save" is tapped.

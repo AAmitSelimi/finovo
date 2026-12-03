@@ -11,6 +11,7 @@ import '../../../core/widgets/components.dart';
 import '../data/prayer_providers.dart';
 import '../domain/prayer_calculator.dart';
 import '../domain/prayer_models.dart';
+import 'prayer_ics_sheet.dart';
 import 'prayer_labels.dart';
 
 /// GEBET tab: today's (or any day's) prayer times, location and Qibla.
@@ -151,6 +152,21 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l.prayerLogTitle, style: textTheme.titleMedium),
                 Text(l.prayerLogDesc, style: textTheme.bodySmall),
+              ]),
+            ),
+            const CircleChevron(),
+          ]),
+        ),
+        const SizedBox(height: SirajSpace.m),
+        SirajCard(
+          onTap: () => showPrayerIcsSheet(context),
+          child: Row(children: [
+            Icon(Icons.calendar_month_outlined, color: t.primary, size: 30),
+            const SizedBox(width: SirajSpace.m),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l.icsTitle, style: textTheme.titleMedium),
+                Text(l.icsNeutralDesc, style: textTheme.bodySmall),
               ]),
             ),
             const CircleChevron(),

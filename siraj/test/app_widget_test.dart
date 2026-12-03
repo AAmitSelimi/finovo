@@ -131,7 +131,7 @@ void main() {
         ('QURAN', 'Suren'),
         ('GEBET', 'Sonnenaufgang'),
         ('LERNEN', 'Beten lernen'),
-        ('PROFIL', 'Datenschutz & Daten'),
+        ('PROFIL', 'Persönlich'),
         ('HOME', 'Ayat des Tages'),
       ]) {
         await tester.tap(find.text(label));
@@ -440,6 +440,119 @@ void main() {
     expect(prefs.getString(PrefKeys.prayerLog), contains('"2026-12-03"'));
     await tester.scrollUntilVisible(find.text(de.prayerQadaOpen(1)), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text(de.prayerQadaOpen(1)), findsOneWidget);
+    // Earlier missed prayers are entered in a dialog and added to the count.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -200)); // clear the floating navigation
+    await settle(tester, 2);
+    await tester.tap(find.text(de.prayerQadaOpen(1)));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField).last, '5');
+    await tester.tap(find.text(de.save));
+    await settle(tester);
+    expect(find.text(de.prayerQadaOpen(6)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('khatm plan: start for 30 days, mark the portion, card on the Quran tab updates', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.khatm);
+    await settle(tester);
+    await tester.tap(find.text(de.khatmStart));
+    await settle(tester);
+    await tester.tap(find.text(de.icsDaysValue(30)));
+    await settle(tester, 2);
+    expect(find.text(de.khatmPerDay(21)), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, de.khatmStart).last);
+    await settle(tester);
+    expect(find.text(de.khatmToday(1, 21)), findsOneWidget);
+    await tester.tap(find.text(de.khatmMarkDone));
+    await settle(tester);
+    expect(find.text(de.khatmTodayDone), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.khatm)!)['progress'], {'2026-12-03': 21});
+    go(tester, Routes.quran);
+    await settle(tester);
+    expect(find.text(de.khatmTodayDone), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('hifz: "hide every second word" shows only original words', (tester) async {
+    await pumpApp(tester, {
+      PrefKeys.locale: 'de',
+      PrefKeys.hifz: jsonEncode({'ranges': ['112:1-4'], 'cards': {'112:1': {'d': '2026-12-01', 'i': 0, 'e': 2.5, 'r': 0, 'l': 0}}}),
+    });
+    go(tester, Routes.hifzReview);
+    await settle(tester);
+    await tester.tap(find.text(de.hifzHideAlternate));
+    await settle(tester);
+    final words = _TestQuranRepository.verse(112, 1).split(' ');
+    final rich = tester.widgetList<RichText>(find.byType(RichText)).map((r) => r.text.toPlainText()).firstWhere((s) => s.contains('⋯⋯'));
+    expect(rich, '${words[0]} ⋯⋯ ${words[2]} ⋯⋯');
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(PrefKeys.hifzHideMode), isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('profile: journal entry, debt and donation are saved privately', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    await tester.tap(find.text('PROFIL'));
+    await settle(tester);
+    expect(find.text(de.personalSection), findsOneWidget);
+
+    await tester.tap(find.text(de.journalTitle));
+    await settle(tester);
+    await tester.tap(find.text(de.journalNew));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField), 'Heute an Geduld gedacht');
+    await tester.tap(find.text(de.journalLinkAyah));
+    await tester.tap(find.text(de.save));
+    await settle(tester);
+    expect(find.text('Heute an Geduld gedacht'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    final entry = (jsonDecode(prefs.getString(PrefKeys.journal)!)['entries'] as List).single as Map;
+    expect(entry['a'], ayahOfTheDay(DateTime(2026, 12, 3)).key);
+
+    go(tester, Routes.debts);
+    await settle(tester);
+    await tester.tap(find.text(de.debtAdd));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, de.debtPerson), 'Yusuf');
+    await tester.enterText(find.widgetWithText(TextField, de.debtAmount), '120,50');
+    await tester.tap(find.text(de.save));
+    await settle(tester);
+    expect(find.text('Yusuf'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(de.debtRepay), 200, scrollable: find.byType(Scrollable).first);
+    await settle(tester, 2);
+    await tester.tap(find.text(de.debtRepay));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField).last, '20,50');
+    await tester.tap(find.text(de.save).last);
+    await settle(tester);
+    final debt = (jsonDecode(prefs.getString(PrefKeys.debts)!)['debts'] as List).single as Map;
+    expect((debt['amt'], debt['paid'], debt['toMe']), (120.5, 20.5, true));
+
+    go(tester, Routes.sadaqah);
+    await settle(tester);
+    await tester.tap(find.text(de.sadaqahAdd));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, de.debtAmount), '25');
+    await tester.tap(find.text(de.sadaqahReceipt));
+    await tester.tap(find.text(de.save));
+    await settle(tester);
+    final don = (jsonDecode(prefs.getString(PrefKeys.sadaqah)!)['donations'] as List).single as Map;
+    expect((don['amt'], don['rc']), (25.0, true));
+    expect(find.text(de.sadaqahExport), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('prayer tab offers the calendar export with options', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de', PrefKeys.prayerLocation: _location});
+    await tester.tap(find.text('GEBET'));
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text(de.icsTitle), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text(de.icsTitle));
+    await settle(tester);
+    expect(find.text(de.icsShare), findsOneWidget);
+    expect(find.text(de.icsDaysValue(30)), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -1684,4 +1684,282 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quranName => 'Quran';
+
+  @override
+  String get personalSection => 'Persönlich';
+
+  @override
+  String get edit => 'Bearbeiten';
+
+  @override
+  String get khatmTitle => 'Khatm-Plan';
+
+  @override
+  String get khatmDesc =>
+      'Lies den ganzen Quran bis zu einem Datum. Die tägliche Portion passt sich automatisch an, wenn du einen Tag auslässt.';
+
+  @override
+  String get khatmCardEmpty =>
+      'Ziel setzen: den ganzen Quran bis zu einem Datum lesen';
+
+  @override
+  String get khatmStart => 'Plan starten';
+
+  @override
+  String get khatmTargetDate => 'Ziel-Datum';
+
+  @override
+  String get khatmAlreadyRead => 'Bereits gelesen bis Seite (0 = von vorn)';
+
+  @override
+  String khatmToday(int from, int to) {
+    return 'Heute: Seite $from–$to';
+  }
+
+  @override
+  String khatmPages(int count) {
+    return '$count Seiten';
+  }
+
+  @override
+  String khatmProgress(int done, int days) {
+    return '$done von 604 Seiten · noch $days Tage';
+  }
+
+  @override
+  String get khatmRead => 'Lesen';
+
+  @override
+  String get khatmMarkDone => 'Erledigt';
+
+  @override
+  String get khatmReadUpTo => 'Gelesen bis Seite …';
+
+  @override
+  String get khatmPageField => 'Seite (1–604)';
+
+  @override
+  String get khatmTodayDone => 'Heutige Portion geschafft';
+
+  @override
+  String get khatmOverdue =>
+      'Das Ziel-Datum ist vorbei – die restlichen Seiten sind heute dran. Wähle gern ein neues Datum.';
+
+  @override
+  String get khatmFinished => 'Khatm abgeschlossen – möge Allah es annehmen.';
+
+  @override
+  String get khatmStop => 'Plan beenden';
+
+  @override
+  String get khatmNewDate => 'Neues Datum';
+
+  @override
+  String khatmLastRead(int page) {
+    return 'Zuletzt im Leser: Seite $page – übernehmen';
+  }
+
+  @override
+  String khatmPerDay(int count) {
+    return '≈ $count Seiten pro Tag';
+  }
+
+  @override
+  String get khatmUndo => 'Heutigen Eintrag zurücknehmen';
+
+  @override
+  String get hifzHideAlternate => 'Jedes zweite Wort verbergen';
+
+  @override
+  String get hifzHideAlternateDesc =>
+      'Übung: Ergänze die verborgenen Wörter aus dem Gedächtnis, dann decke den ganzen Vers auf.';
+
+  @override
+  String get journalTitle => 'Reflexions-Tagebuch';
+
+  @override
+  String get journalDesc => 'Deine Gedanken – privat, nur auf diesem Gerät.';
+
+  @override
+  String get journalNew => 'Neuer Eintrag';
+
+  @override
+  String get journalEmpty => 'Noch keine Einträge.';
+
+  @override
+  String get journalPrompt => 'Impuls: Was sagt dir das Ayat des Tages heute?';
+
+  @override
+  String get journalHint => 'Was beschäftigt dich heute?';
+
+  @override
+  String get journalLinkAyah => 'Mit dem Ayat des Tages verknüpfen';
+
+  @override
+  String get journalDeleteConfirm => 'Diesen Eintrag löschen?';
+
+  @override
+  String get debtsTitle => 'Schulden-Buch';
+
+  @override
+  String get debtsDesc =>
+      'Halte Schulden schriftlich fest, wie es der Quran in Sure 2, Vers 282 anweist. Nur auf diesem Gerät.';
+
+  @override
+  String get debtsReadAyah => 'Vers 2:282 lesen';
+
+  @override
+  String get debtOwedToMe => 'Man schuldet mir';
+
+  @override
+  String get debtIOwe => 'Ich schulde';
+
+  @override
+  String get debtAdd => 'Eintrag hinzufügen';
+
+  @override
+  String get debtPerson => 'Person';
+
+  @override
+  String get debtAmount => 'Betrag';
+
+  @override
+  String get debtCurrency => 'Währung';
+
+  @override
+  String get debtDate => 'Datum';
+
+  @override
+  String get debtDue => 'Fällig am';
+
+  @override
+  String get debtNoDue => 'Ohne Fälligkeit';
+
+  @override
+  String get debtWitness => 'Zeuge (optional)';
+
+  @override
+  String get debtNote => 'Notiz (optional)';
+
+  @override
+  String get debtOpenLabel => 'Offen';
+
+  @override
+  String get debtRepaid => 'Zurückgezahlt';
+
+  @override
+  String get debtForgiven => 'Erlassen';
+
+  @override
+  String get debtRepay => 'Rückzahlung eintragen';
+
+  @override
+  String get debtForgive => 'Erlassen';
+
+  @override
+  String get debtForgiveNote =>
+      'Einen Schuldner zu entlasten oder die Schuld als Sadaqa zu erlassen, nennt der Quran besser für dich (2:280).';
+
+  @override
+  String get debtOverdue => 'Überfällig';
+
+  @override
+  String get debtsEmpty => 'Keine offenen Einträge.';
+
+  @override
+  String debtsOpenTotal(String amount) {
+    return 'Offen: $amount';
+  }
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return '$paid von $total zurückgezahlt';
+  }
+
+  @override
+  String get debtsClosed => 'Abgeschlossen';
+
+  @override
+  String get debtReopen => 'Wieder öffnen';
+
+  @override
+  String get invalidAmount => 'Bitte einen gültigen Betrag eingeben.';
+
+  @override
+  String get sadaqahTitle => 'Sadaqa-Buch';
+
+  @override
+  String get sadaqahDesc =>
+      'Deine Spenden – privat, nur auf diesem Gerät. Hilft z. B. bei der Steuererklärung.';
+
+  @override
+  String get sadaqahAdd => 'Spende eintragen';
+
+  @override
+  String get sadaqahRecipient => 'Empfänger (optional)';
+
+  @override
+  String get sadaqahReceipt => 'Spendenquittung vorhanden';
+
+  @override
+  String sadaqahYear(int year) {
+    return 'Jahr $year';
+  }
+
+  @override
+  String get sadaqahTotal => 'Gesamt';
+
+  @override
+  String get sadaqahWithReceipt => 'Davon mit Quittung';
+
+  @override
+  String get sadaqahExport => 'Jahr als CSV teilen';
+
+  @override
+  String get sadaqahEmpty => 'Noch keine Spenden in diesem Jahr.';
+
+  @override
+  String get previousYear => 'Vorheriges Jahr';
+
+  @override
+  String get nextYear => 'Nächstes Jahr';
+
+  @override
+  String get icsTitle => 'Gebetszeiten in den Kalender';
+
+  @override
+  String get icsDesc =>
+      'Erstellt eine Kalenderdatei (.ics) mit deinen Gebetszeiten – z. B. um sie im Arbeitskalender zu blockieren.';
+
+  @override
+  String get icsDays => 'Zeitraum';
+
+  @override
+  String icsDaysValue(int count) {
+    return '$count Tage';
+  }
+
+  @override
+  String get icsDuration => 'Dauer pro Gebet';
+
+  @override
+  String icsMinutes(int count) {
+    return '$count Min.';
+  }
+
+  @override
+  String get icsNeutral => 'Neutraler Titel „Beschäftigt“';
+
+  @override
+  String get icsNeutralDesc => 'Kollegen sehen nur, dass du beschäftigt bist.';
+
+  @override
+  String get icsBusy => 'Beschäftigt';
+
+  @override
+  String get icsShare => 'Kalenderdatei teilen';
+
+  @override
+  String get icsNote =>
+      'Die Zeiten folgen deinem Ort und deiner Berechnungsmethode. Ändern sich diese, erstelle die Datei neu.';
 }

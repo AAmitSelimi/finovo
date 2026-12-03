@@ -899,5 +899,167 @@
   "calendarNote": "Berechnet nach dem Umm-al-Qura-Kalender. Nach örtlicher Mondsichtung kann ein Tag abweichen – anpassbar unter Gebet → Einstellungen.",
   "previousMonth": "Vorheriger Monat",
   "nextMonth": "Nächster Monat",
-  "quranName": "Quran"
+  "quranName": "Quran",
+  "personalSection": "Persönlich",
+  "edit": "Bearbeiten",
+  "khatmTitle": "Khatm-Plan",
+  "khatmDesc": "Lies den ganzen Quran bis zu einem Datum. Die tägliche Portion passt sich automatisch an, wenn du einen Tag auslässt.",
+  "khatmCardEmpty": "Ziel setzen: den ganzen Quran bis zu einem Datum lesen",
+  "khatmStart": "Plan starten",
+  "khatmTargetDate": "Ziel-Datum",
+  "khatmAlreadyRead": "Bereits gelesen bis Seite (0 = von vorn)",
+  "khatmToday": "Heute: Seite {from}–{to}",
+  "@khatmToday": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "khatmPages": "{count} Seiten",
+  "@khatmPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "khatmProgress": "{done} von 604 Seiten · noch {days} Tage",
+  "@khatmProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "khatmRead": "Lesen",
+  "khatmMarkDone": "Erledigt",
+  "khatmReadUpTo": "Gelesen bis Seite …",
+  "khatmPageField": "Seite (1–604)",
+  "khatmTodayDone": "Heutige Portion geschafft",
+  "khatmOverdue": "Das Ziel-Datum ist vorbei – die restlichen Seiten sind heute dran. Wähle gern ein neues Datum.",
+  "khatmFinished": "Khatm abgeschlossen – möge Allah es annehmen.",
+  "khatmStop": "Plan beenden",
+  "khatmNewDate": "Neues Datum",
+  "khatmLastRead": "Zuletzt im Leser: Seite {page} – übernehmen",
+  "@khatmLastRead": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "khatmPerDay": "≈ {count} Seiten pro Tag",
+  "@khatmPerDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "khatmUndo": "Heutigen Eintrag zurücknehmen",
+  "hifzHideAlternate": "Jedes zweite Wort verbergen",
+  "hifzHideAlternateDesc": "Übung: Ergänze die verborgenen Wörter aus dem Gedächtnis, dann decke den ganzen Vers auf.",
+  "journalTitle": "Reflexions-Tagebuch",
+  "journalDesc": "Deine Gedanken – privat, nur auf diesem Gerät.",
+  "journalNew": "Neuer Eintrag",
+  "journalEmpty": "Noch keine Einträge.",
+  "journalPrompt": "Impuls: Was sagt dir das Ayat des Tages heute?",
+  "journalHint": "Was beschäftigt dich heute?",
+  "journalLinkAyah": "Mit dem Ayat des Tages verknüpfen",
+  "journalDeleteConfirm": "Diesen Eintrag löschen?",
+  "debtsTitle": "Schulden-Buch",
+  "debtsDesc": "Halte Schulden schriftlich fest, wie es der Quran in Sure 2, Vers 282 anweist. Nur auf diesem Gerät.",
+  "debtsReadAyah": "Vers 2:282 lesen",
+  "debtOwedToMe": "Man schuldet mir",
+  "debtIOwe": "Ich schulde",
+  "debtAdd": "Eintrag hinzufügen",
+  "debtPerson": "Person",
+  "debtAmount": "Betrag",
+  "debtCurrency": "Währung",
+  "debtDate": "Datum",
+  "debtDue": "Fällig am",
+  "debtNoDue": "Ohne Fälligkeit",
+  "debtWitness": "Zeuge (optional)",
+  "debtNote": "Notiz (optional)",
+  "debtOpenLabel": "Offen",
+  "debtRepaid": "Zurückgezahlt",
+  "debtForgiven": "Erlassen",
+  "debtRepay": "Rückzahlung eintragen",
+  "debtForgive": "Erlassen",
+  "debtForgiveNote": "Einen Schuldner zu entlasten oder die Schuld als Sadaqa zu erlassen, nennt der Quran besser für dich (2:280).",
+  "debtOverdue": "Überfällig",
+  "debtsEmpty": "Keine offenen Einträge.",
+  "debtsOpenTotal": "Offen: {amount}",
+  "@debtsOpenTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPaidOf": "{paid} von {total} zurückgezahlt",
+  "@debtPaidOf": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsClosed": "Abgeschlossen",
+  "debtReopen": "Wieder öffnen",
+  "invalidAmount": "Bitte einen gültigen Betrag eingeben.",
+  "sadaqahTitle": "Sadaqa-Buch",
+  "sadaqahDesc": "Deine Spenden – privat, nur auf diesem Gerät. Hilft z. B. bei der Steuererklärung.",
+  "sadaqahAdd": "Spende eintragen",
+  "sadaqahRecipient": "Empfänger (optional)",
+  "sadaqahReceipt": "Spendenquittung vorhanden",
+  "sadaqahYear": "Jahr {year}",
+  "@sadaqahYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "sadaqahTotal": "Gesamt",
+  "sadaqahWithReceipt": "Davon mit Quittung",
+  "sadaqahExport": "Jahr als CSV teilen",
+  "sadaqahEmpty": "Noch keine Spenden in diesem Jahr.",
+  "previousYear": "Vorheriges Jahr",
+  "nextYear": "Nächstes Jahr",
+  "icsTitle": "Gebetszeiten in den Kalender",
+  "icsDesc": "Erstellt eine Kalenderdatei (.ics) mit deinen Gebetszeiten – z. B. um sie im Arbeitskalender zu blockieren.",
+  "icsDays": "Zeitraum",
+  "icsDaysValue": "{count} Tage",
+  "@icsDaysValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "icsDuration": "Dauer pro Gebet",
+  "icsMinutes": "{count} Min.",
+  "@icsMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "icsNeutral": "Neutraler Titel „Beschäftigt“",
+  "icsNeutralDesc": "Kollegen sehen nur, dass du beschäftigt bist.",
+  "icsBusy": "Beschäftigt",
+  "icsShare": "Kalenderdatei teilen",
+  "icsNote": "Die Zeiten folgen deinem Ort und deiner Berechnungsmethode. Ändern sich diese, erstelle die Datei neu."
 }

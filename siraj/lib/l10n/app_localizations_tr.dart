@@ -1659,4 +1659,282 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get quranName => 'Kur’an';
+
+  @override
+  String get personalSection => 'Kişisel';
+
+  @override
+  String get edit => 'Düzenle';
+
+  @override
+  String get khatmTitle => 'Hatim planı';
+
+  @override
+  String get khatmDesc =>
+      'Kur’an’ın tamamını seçtiğin tarihe kadar oku. Bir gün atlarsan günlük bölüm kendiliğinden ayarlanır.';
+
+  @override
+  String get khatmCardEmpty =>
+      'Hedef koy: Kur’an’ın tamamını bir tarihe kadar oku';
+
+  @override
+  String get khatmStart => 'Planı başlat';
+
+  @override
+  String get khatmTargetDate => 'Hedef tarih';
+
+  @override
+  String get khatmAlreadyRead => 'Şu sayfaya kadar okundu (0 = baştan)';
+
+  @override
+  String khatmToday(int from, int to) {
+    return 'Bugün: sayfa $from–$to';
+  }
+
+  @override
+  String khatmPages(int count) {
+    return '$count sayfa';
+  }
+
+  @override
+  String khatmProgress(int done, int days) {
+    return '604 sayfadan $done · $days gün kaldı';
+  }
+
+  @override
+  String get khatmRead => 'Oku';
+
+  @override
+  String get khatmMarkDone => 'Okudum';
+
+  @override
+  String get khatmReadUpTo => 'Şu sayfaya kadar okudum …';
+
+  @override
+  String get khatmPageField => 'Sayfa (1–604)';
+
+  @override
+  String get khatmTodayDone => 'Bugünkü bölüm tamam';
+
+  @override
+  String get khatmOverdue =>
+      'Hedef tarih geçti – kalan sayfalar bugüne düşüyor. Yeni bir tarih seçebilirsin.';
+
+  @override
+  String get khatmFinished => 'Hatim tamamlandı – Allah kabul etsin.';
+
+  @override
+  String get khatmStop => 'Planı bitir';
+
+  @override
+  String get khatmNewDate => 'Yeni tarih';
+
+  @override
+  String khatmLastRead(int page) {
+    return 'Okuyucuda son: sayfa $page – bunu kullan';
+  }
+
+  @override
+  String khatmPerDay(int count) {
+    return 'Günde ≈ $count sayfa';
+  }
+
+  @override
+  String get khatmUndo => 'Bugünkü kaydı geri al';
+
+  @override
+  String get hifzHideAlternate => 'Her ikinci kelimeyi gizle';
+
+  @override
+  String get hifzHideAlternateDesc =>
+      'Alıştırma: gizli kelimeleri hatırla, sonra ayetin tamamını aç.';
+
+  @override
+  String get journalTitle => 'Tefekkür günlüğü';
+
+  @override
+  String get journalDesc => 'Düşüncelerin – özel, yalnızca bu cihazda.';
+
+  @override
+  String get journalNew => 'Yeni kayıt';
+
+  @override
+  String get journalEmpty => 'Henüz kayıt yok.';
+
+  @override
+  String get journalPrompt => 'İlham: Günün ayeti bugün sana ne söylüyor?';
+
+  @override
+  String get journalHint => 'Bugün aklında ne var?';
+
+  @override
+  String get journalLinkAyah => 'Günün ayetiyle ilişkilendir';
+
+  @override
+  String get journalDeleteConfirm => 'Bu kayıt silinsin mi?';
+
+  @override
+  String get debtsTitle => 'Borç defteri';
+
+  @override
+  String get debtsDesc =>
+      'Borçları, Kur’an’ın 2. sure 282. ayette emrettiği gibi yaz. Yalnızca bu cihazda.';
+
+  @override
+  String get debtsReadAyah => '2:282 ayetini oku';
+
+  @override
+  String get debtOwedToMe => 'Bana borçlu olunan';
+
+  @override
+  String get debtIOwe => 'Benim borcum';
+
+  @override
+  String get debtAdd => 'Kayıt ekle';
+
+  @override
+  String get debtPerson => 'Kişi';
+
+  @override
+  String get debtAmount => 'Tutar';
+
+  @override
+  String get debtCurrency => 'Para birimi';
+
+  @override
+  String get debtDate => 'Tarih';
+
+  @override
+  String get debtDue => 'Vade';
+
+  @override
+  String get debtNoDue => 'Vadesiz';
+
+  @override
+  String get debtWitness => 'Şahit (isteğe bağlı)';
+
+  @override
+  String get debtNote => 'Not (isteğe bağlı)';
+
+  @override
+  String get debtOpenLabel => 'Açık';
+
+  @override
+  String get debtRepaid => 'Ödendi';
+
+  @override
+  String get debtForgiven => 'Helal edildi';
+
+  @override
+  String get debtRepay => 'Ödeme kaydet';
+
+  @override
+  String get debtForgive => 'Helal et';
+
+  @override
+  String get debtForgiveNote =>
+      'Kur’an, borçluya süre tanımayı veya borcu sadaka olarak bağışlamayı senin için daha hayırlı sayar (2:280).';
+
+  @override
+  String get debtOverdue => 'Vadesi geçti';
+
+  @override
+  String get debtsEmpty => 'Açık kayıt yok.';
+
+  @override
+  String debtsOpenTotal(String amount) {
+    return 'Açık: $amount';
+  }
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return '$total tutarın $paid kadarı ödendi';
+  }
+
+  @override
+  String get debtsClosed => 'Kapananlar';
+
+  @override
+  String get debtReopen => 'Yeniden aç';
+
+  @override
+  String get invalidAmount => 'Lütfen geçerli bir tutar gir.';
+
+  @override
+  String get sadaqahTitle => 'Sadaka defteri';
+
+  @override
+  String get sadaqahDesc =>
+      'Bağışların – özel, yalnızca bu cihazda. Örneğin vergi beyannamesi için faydalı.';
+
+  @override
+  String get sadaqahAdd => 'Bağış ekle';
+
+  @override
+  String get sadaqahRecipient => 'Alıcı (isteğe bağlı)';
+
+  @override
+  String get sadaqahReceipt => 'Bağış makbuzu var';
+
+  @override
+  String sadaqahYear(int year) {
+    return '$year yılı';
+  }
+
+  @override
+  String get sadaqahTotal => 'Toplam';
+
+  @override
+  String get sadaqahWithReceipt => 'Makbuzlu olanlar';
+
+  @override
+  String get sadaqahExport => 'Yılı CSV olarak paylaş';
+
+  @override
+  String get sadaqahEmpty => 'Bu yıl henüz bağış yok.';
+
+  @override
+  String get previousYear => 'Önceki yıl';
+
+  @override
+  String get nextYear => 'Sonraki yıl';
+
+  @override
+  String get icsTitle => 'Namaz vakitlerini takvime ekle';
+
+  @override
+  String get icsDesc =>
+      'Namaz vakitlerinle bir takvim dosyası (.ics) oluşturur – örneğin iş takviminde ayırmak için.';
+
+  @override
+  String get icsDays => 'Süre';
+
+  @override
+  String icsDaysValue(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get icsDuration => 'Namaz başına süre';
+
+  @override
+  String icsMinutes(int count) {
+    return '$count dk';
+  }
+
+  @override
+  String get icsNeutral => 'Nötr başlık “Meşgul”';
+
+  @override
+  String get icsNeutralDesc => 'Meslektaşların yalnızca meşgul olduğunu görür.';
+
+  @override
+  String get icsBusy => 'Meşgul';
+
+  @override
+  String get icsShare => 'Takvim dosyasını paylaş';
+
+  @override
+  String get icsNote =>
+      'Vakitler konumuna ve hesaplama yöntemine göre. Bunlar değişirse dosyayı yeniden oluştur.';
 }

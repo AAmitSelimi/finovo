@@ -27,6 +27,8 @@ import '../../features/quran/presentation/surah_reader_screen.dart';
 import '../../features/settings/dashboard_settings_screen.dart';
 import '../../features/settings/language_screen.dart';
 import '../../features/settings/privacy_screen.dart';
+import '../../features/personal/personal_screens.dart';
+import '../../features/quran/khatm/khatm_screen.dart';
 import '../../features/settings/sources_screen.dart';
 import '../../features/settings/theme_screen.dart';
 import '../../features/tasbih/tasbih_screen.dart';
@@ -39,6 +41,7 @@ abstract final class Routes {
   static const hifz = '/quran/hifz';
   static const hifzReview = '/quran/hifz/review';
   static const hifzTest = '/quran/hifz/test';
+  static const khatm = '/quran/khatm';
   static const prayer = '/gebet';
   static const prayerLocation = '/gebet/location';
   static const prayerSettings = '/gebet/settings';
@@ -71,6 +74,9 @@ abstract final class Routes {
   static const privacy = '/profil/privacy';
   static const sources = '/profil/sources';
   static const account = '/profil/account';
+  static const journal = '/profil/journal';
+  static const debts = '/profil/debts';
+  static const sadaqah = '/profil/sadaqah';
 }
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -126,6 +132,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                     GoRoute(path: 'test', builder: (_, _) => const HifzTestScreen()),
                   ],
                 ),
+                GoRoute(path: 'khatm', builder: (_, _) => const KhatmScreen()),
                 GoRoute(
                   path: 'surah/:n',
                   parentNavigatorKey: _rootKey,
@@ -185,6 +192,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
                 GoRoute(path: 'sources', builder: (_, _) => const SourcesScreen()),
                 GoRoute(path: 'account', builder: (_, _) => const AccountScreen()),
+                GoRoute(path: 'journal', builder: (_, _) => const JournalScreen()),
+                GoRoute(path: 'debts', builder: (_, _) => const DebtsScreen()),
+                GoRoute(path: 'sadaqah', builder: (_, _) => const SadaqahScreen()),
               ],
             ),
           ]),

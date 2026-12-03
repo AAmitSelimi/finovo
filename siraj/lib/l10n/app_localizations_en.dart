@@ -1676,4 +1676,281 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranName => 'Quran';
+
+  @override
+  String get personalSection => 'Personal';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get khatmTitle => 'Khatm plan';
+
+  @override
+  String get khatmDesc =>
+      'Read the whole Quran by a date you choose. The daily portion adjusts automatically when you miss a day.';
+
+  @override
+  String get khatmCardEmpty => 'Set a goal: read the whole Quran by a date';
+
+  @override
+  String get khatmStart => 'Start plan';
+
+  @override
+  String get khatmTargetDate => 'Target date';
+
+  @override
+  String get khatmAlreadyRead => 'Already read up to page (0 = from the start)';
+
+  @override
+  String khatmToday(int from, int to) {
+    return 'Today: pages $from–$to';
+  }
+
+  @override
+  String khatmPages(int count) {
+    return '$count pages';
+  }
+
+  @override
+  String khatmProgress(int done, int days) {
+    return '$done of 604 pages · $days days left';
+  }
+
+  @override
+  String get khatmRead => 'Read';
+
+  @override
+  String get khatmMarkDone => 'Done';
+
+  @override
+  String get khatmReadUpTo => 'Read up to page …';
+
+  @override
+  String get khatmPageField => 'Page (1–604)';
+
+  @override
+  String get khatmTodayDone => 'Today’s portion done';
+
+  @override
+  String get khatmOverdue =>
+      'The target date has passed – the remaining pages are due today. Feel free to choose a new date.';
+
+  @override
+  String get khatmFinished => 'Khatm complete – may Allah accept it.';
+
+  @override
+  String get khatmStop => 'End plan';
+
+  @override
+  String get khatmNewDate => 'New date';
+
+  @override
+  String khatmLastRead(int page) {
+    return 'Last opened in the reader: page $page – use it';
+  }
+
+  @override
+  String khatmPerDay(int count) {
+    return '≈ $count pages per day';
+  }
+
+  @override
+  String get khatmUndo => 'Undo today’s entry';
+
+  @override
+  String get hifzHideAlternate => 'Hide every second word';
+
+  @override
+  String get hifzHideAlternateDesc =>
+      'Exercise: recall the hidden words, then reveal the whole verse.';
+
+  @override
+  String get journalTitle => 'Reflection journal';
+
+  @override
+  String get journalDesc => 'Your thoughts – private, only on this device.';
+
+  @override
+  String get journalNew => 'New entry';
+
+  @override
+  String get journalEmpty => 'No entries yet.';
+
+  @override
+  String get journalPrompt => 'Prompt: what does today’s verse say to you?';
+
+  @override
+  String get journalHint => 'What is on your mind today?';
+
+  @override
+  String get journalLinkAyah => 'Link to the verse of the day';
+
+  @override
+  String get journalDeleteConfirm => 'Delete this entry?';
+
+  @override
+  String get debtsTitle => 'Debt ledger';
+
+  @override
+  String get debtsDesc =>
+      'Write debts down, as the Quran instructs in surah 2, verse 282. Only on this device.';
+
+  @override
+  String get debtsReadAyah => 'Read verse 2:282';
+
+  @override
+  String get debtOwedToMe => 'Owed to me';
+
+  @override
+  String get debtIOwe => 'I owe';
+
+  @override
+  String get debtAdd => 'Add entry';
+
+  @override
+  String get debtPerson => 'Person';
+
+  @override
+  String get debtAmount => 'Amount';
+
+  @override
+  String get debtCurrency => 'Currency';
+
+  @override
+  String get debtDate => 'Date';
+
+  @override
+  String get debtDue => 'Due on';
+
+  @override
+  String get debtNoDue => 'No due date';
+
+  @override
+  String get debtWitness => 'Witness (optional)';
+
+  @override
+  String get debtNote => 'Note (optional)';
+
+  @override
+  String get debtOpenLabel => 'Open';
+
+  @override
+  String get debtRepaid => 'Repaid';
+
+  @override
+  String get debtForgiven => 'Forgiven';
+
+  @override
+  String get debtRepay => 'Record repayment';
+
+  @override
+  String get debtForgive => 'Forgive';
+
+  @override
+  String get debtForgiveNote =>
+      'The Quran calls giving a debtor relief, or remitting the debt as charity, better for you (2:280).';
+
+  @override
+  String get debtOverdue => 'Overdue';
+
+  @override
+  String get debtsEmpty => 'No open entries.';
+
+  @override
+  String debtsOpenTotal(String amount) {
+    return 'Open: $amount';
+  }
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return '$paid of $total repaid';
+  }
+
+  @override
+  String get debtsClosed => 'Closed';
+
+  @override
+  String get debtReopen => 'Reopen';
+
+  @override
+  String get invalidAmount => 'Please enter a valid amount.';
+
+  @override
+  String get sadaqahTitle => 'Sadaqah log';
+
+  @override
+  String get sadaqahDesc =>
+      'Your donations – private, only on this device. Helpful e.g. for your tax return.';
+
+  @override
+  String get sadaqahAdd => 'Add donation';
+
+  @override
+  String get sadaqahRecipient => 'Recipient (optional)';
+
+  @override
+  String get sadaqahReceipt => 'Donation receipt available';
+
+  @override
+  String sadaqahYear(int year) {
+    return 'Year $year';
+  }
+
+  @override
+  String get sadaqahTotal => 'Total';
+
+  @override
+  String get sadaqahWithReceipt => 'Of which with receipt';
+
+  @override
+  String get sadaqahExport => 'Share year as CSV';
+
+  @override
+  String get sadaqahEmpty => 'No donations this year yet.';
+
+  @override
+  String get previousYear => 'Previous year';
+
+  @override
+  String get nextYear => 'Next year';
+
+  @override
+  String get icsTitle => 'Prayer times to your calendar';
+
+  @override
+  String get icsDesc =>
+      'Creates a calendar file (.ics) with your prayer times – e.g. to block them in your work calendar.';
+
+  @override
+  String get icsDays => 'Period';
+
+  @override
+  String icsDaysValue(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get icsDuration => 'Duration per prayer';
+
+  @override
+  String icsMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get icsNeutral => 'Neutral title “Busy”';
+
+  @override
+  String get icsNeutralDesc => 'Colleagues only see that you are busy.';
+
+  @override
+  String get icsBusy => 'Busy';
+
+  @override
+  String get icsShare => 'Share calendar file';
+
+  @override
+  String get icsNote =>
+      'Times follow your location and calculation method. If they change, create the file again.';
 }

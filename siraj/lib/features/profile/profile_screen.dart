@@ -100,6 +100,17 @@ class ProfileScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: SirajSpace.xl),
+        SectionHeader(l.personalSection, icon: Icons.lock_person_outlined),
+        const SizedBox(height: SirajSpace.s),
+        SirajCard(
+          padding: EdgeInsets.zero,
+          child: Column(children: [
+            tile(Icons.book_outlined, l.journalTitle, l.journalDesc, Routes.journal),
+            tile(Icons.handshake_outlined, l.debtsTitle, null, Routes.debts),
+            tile(Icons.volunteer_activism_outlined, l.sadaqahTitle, null, Routes.sadaqah),
+          ]),
+        ),
+        const SizedBox(height: SirajSpace.xl),
         SectionHeader(l.settings, icon: Icons.settings_outlined),
         const SizedBox(height: SirajSpace.s),
         SirajCard(

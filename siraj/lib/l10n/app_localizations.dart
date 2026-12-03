@@ -3033,6 +3033,504 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Quran'**
   String get quranName;
+
+  /// No description provided for @personalSection.
+  ///
+  /// In de, this message translates to:
+  /// **'Persönlich'**
+  String get personalSection;
+
+  /// No description provided for @edit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeiten'**
+  String get edit;
+
+  /// No description provided for @khatmTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Khatm-Plan'**
+  String get khatmTitle;
+
+  /// No description provided for @khatmDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies den ganzen Quran bis zu einem Datum. Die tägliche Portion passt sich automatisch an, wenn du einen Tag auslässt.'**
+  String get khatmDesc;
+
+  /// No description provided for @khatmCardEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel setzen: den ganzen Quran bis zu einem Datum lesen'**
+  String get khatmCardEmpty;
+
+  /// No description provided for @khatmStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan starten'**
+  String get khatmStart;
+
+  /// No description provided for @khatmTargetDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel-Datum'**
+  String get khatmTargetDate;
+
+  /// No description provided for @khatmAlreadyRead.
+  ///
+  /// In de, this message translates to:
+  /// **'Bereits gelesen bis Seite (0 = von vorn)'**
+  String get khatmAlreadyRead;
+
+  /// No description provided for @khatmToday.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute: Seite {from}–{to}'**
+  String khatmToday(int from, int to);
+
+  /// No description provided for @khatmPages.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Seiten'**
+  String khatmPages(int count);
+
+  /// No description provided for @khatmProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'{done} von 604 Seiten · noch {days} Tage'**
+  String khatmProgress(int done, int days);
+
+  /// No description provided for @khatmRead.
+  ///
+  /// In de, this message translates to:
+  /// **'Lesen'**
+  String get khatmRead;
+
+  /// No description provided for @khatmMarkDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Erledigt'**
+  String get khatmMarkDone;
+
+  /// No description provided for @khatmReadUpTo.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelesen bis Seite …'**
+  String get khatmReadUpTo;
+
+  /// No description provided for @khatmPageField.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite (1–604)'**
+  String get khatmPageField;
+
+  /// No description provided for @khatmTodayDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Heutige Portion geschafft'**
+  String get khatmTodayDone;
+
+  /// No description provided for @khatmOverdue.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Ziel-Datum ist vorbei – die restlichen Seiten sind heute dran. Wähle gern ein neues Datum.'**
+  String get khatmOverdue;
+
+  /// No description provided for @khatmFinished.
+  ///
+  /// In de, this message translates to:
+  /// **'Khatm abgeschlossen – möge Allah es annehmen.'**
+  String get khatmFinished;
+
+  /// No description provided for @khatmStop.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan beenden'**
+  String get khatmStop;
+
+  /// No description provided for @khatmNewDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Datum'**
+  String get khatmNewDate;
+
+  /// No description provided for @khatmLastRead.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuletzt im Leser: Seite {page} – übernehmen'**
+  String khatmLastRead(int page);
+
+  /// No description provided for @khatmPerDay.
+  ///
+  /// In de, this message translates to:
+  /// **'≈ {count} Seiten pro Tag'**
+  String khatmPerDay(int count);
+
+  /// No description provided for @khatmUndo.
+  ///
+  /// In de, this message translates to:
+  /// **'Heutigen Eintrag zurücknehmen'**
+  String get khatmUndo;
+
+  /// No description provided for @hifzHideAlternate.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes zweite Wort verbergen'**
+  String get hifzHideAlternate;
+
+  /// No description provided for @hifzHideAlternateDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Übung: Ergänze die verborgenen Wörter aus dem Gedächtnis, dann decke den ganzen Vers auf.'**
+  String get hifzHideAlternateDesc;
+
+  /// No description provided for @journalTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Reflexions-Tagebuch'**
+  String get journalTitle;
+
+  /// No description provided for @journalDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Gedanken – privat, nur auf diesem Gerät.'**
+  String get journalDesc;
+
+  /// No description provided for @journalNew.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Eintrag'**
+  String get journalNew;
+
+  /// No description provided for @journalEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Einträge.'**
+  String get journalEmpty;
+
+  /// No description provided for @journalPrompt.
+  ///
+  /// In de, this message translates to:
+  /// **'Impuls: Was sagt dir das Ayat des Tages heute?'**
+  String get journalPrompt;
+
+  /// No description provided for @journalHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Was beschäftigt dich heute?'**
+  String get journalHint;
+
+  /// No description provided for @journalLinkAyah.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem Ayat des Tages verknüpfen'**
+  String get journalLinkAyah;
+
+  /// No description provided for @journalDeleteConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Eintrag löschen?'**
+  String get journalDeleteConfirm;
+
+  /// No description provided for @debtsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Schulden-Buch'**
+  String get debtsTitle;
+
+  /// No description provided for @debtsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte Schulden schriftlich fest, wie es der Quran in Sure 2, Vers 282 anweist. Nur auf diesem Gerät.'**
+  String get debtsDesc;
+
+  /// No description provided for @debtsReadAyah.
+  ///
+  /// In de, this message translates to:
+  /// **'Vers 2:282 lesen'**
+  String get debtsReadAyah;
+
+  /// No description provided for @debtOwedToMe.
+  ///
+  /// In de, this message translates to:
+  /// **'Man schuldet mir'**
+  String get debtOwedToMe;
+
+  /// No description provided for @debtIOwe.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich schulde'**
+  String get debtIOwe;
+
+  /// No description provided for @debtAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Eintrag hinzufügen'**
+  String get debtAdd;
+
+  /// No description provided for @debtPerson.
+  ///
+  /// In de, this message translates to:
+  /// **'Person'**
+  String get debtPerson;
+
+  /// No description provided for @debtAmount.
+  ///
+  /// In de, this message translates to:
+  /// **'Betrag'**
+  String get debtAmount;
+
+  /// No description provided for @debtCurrency.
+  ///
+  /// In de, this message translates to:
+  /// **'Währung'**
+  String get debtCurrency;
+
+  /// No description provided for @debtDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Datum'**
+  String get debtDate;
+
+  /// No description provided for @debtDue.
+  ///
+  /// In de, this message translates to:
+  /// **'Fällig am'**
+  String get debtDue;
+
+  /// No description provided for @debtNoDue.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Fälligkeit'**
+  String get debtNoDue;
+
+  /// No description provided for @debtWitness.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeuge (optional)'**
+  String get debtWitness;
+
+  /// No description provided for @debtNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Notiz (optional)'**
+  String get debtNote;
+
+  /// No description provided for @debtOpenLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen'**
+  String get debtOpenLabel;
+
+  /// No description provided for @debtRepaid.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückgezahlt'**
+  String get debtRepaid;
+
+  /// No description provided for @debtForgiven.
+  ///
+  /// In de, this message translates to:
+  /// **'Erlassen'**
+  String get debtForgiven;
+
+  /// No description provided for @debtRepay.
+  ///
+  /// In de, this message translates to:
+  /// **'Rückzahlung eintragen'**
+  String get debtRepay;
+
+  /// No description provided for @debtForgive.
+  ///
+  /// In de, this message translates to:
+  /// **'Erlassen'**
+  String get debtForgive;
+
+  /// No description provided for @debtForgiveNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Schuldner zu entlasten oder die Schuld als Sadaqa zu erlassen, nennt der Quran besser für dich (2:280).'**
+  String get debtForgiveNote;
+
+  /// No description provided for @debtOverdue.
+  ///
+  /// In de, this message translates to:
+  /// **'Überfällig'**
+  String get debtOverdue;
+
+  /// No description provided for @debtsEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine offenen Einträge.'**
+  String get debtsEmpty;
+
+  /// No description provided for @debtsOpenTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen: {amount}'**
+  String debtsOpenTotal(String amount);
+
+  /// No description provided for @debtPaidOf.
+  ///
+  /// In de, this message translates to:
+  /// **'{paid} von {total} zurückgezahlt'**
+  String debtPaidOf(String paid, String total);
+
+  /// No description provided for @debtsClosed.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgeschlossen'**
+  String get debtsClosed;
+
+  /// No description provided for @debtReopen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder öffnen'**
+  String get debtReopen;
+
+  /// No description provided for @invalidAmount.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen gültigen Betrag eingeben.'**
+  String get invalidAmount;
+
+  /// No description provided for @sadaqahTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Sadaqa-Buch'**
+  String get sadaqahTitle;
+
+  /// No description provided for @sadaqahDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Spenden – privat, nur auf diesem Gerät. Hilft z. B. bei der Steuererklärung.'**
+  String get sadaqahDesc;
+
+  /// No description provided for @sadaqahAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Spende eintragen'**
+  String get sadaqahAdd;
+
+  /// No description provided for @sadaqahRecipient.
+  ///
+  /// In de, this message translates to:
+  /// **'Empfänger (optional)'**
+  String get sadaqahRecipient;
+
+  /// No description provided for @sadaqahReceipt.
+  ///
+  /// In de, this message translates to:
+  /// **'Spendenquittung vorhanden'**
+  String get sadaqahReceipt;
+
+  /// No description provided for @sadaqahYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Jahr {year}'**
+  String sadaqahYear(int year);
+
+  /// No description provided for @sadaqahTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get sadaqahTotal;
+
+  /// No description provided for @sadaqahWithReceipt.
+  ///
+  /// In de, this message translates to:
+  /// **'Davon mit Quittung'**
+  String get sadaqahWithReceipt;
+
+  /// No description provided for @sadaqahExport.
+  ///
+  /// In de, this message translates to:
+  /// **'Jahr als CSV teilen'**
+  String get sadaqahExport;
+
+  /// No description provided for @sadaqahEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Spenden in diesem Jahr.'**
+  String get sadaqahEmpty;
+
+  /// No description provided for @previousYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriges Jahr'**
+  String get previousYear;
+
+  /// No description provided for @nextYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Jahr'**
+  String get nextYear;
+
+  /// No description provided for @icsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gebetszeiten in den Kalender'**
+  String get icsTitle;
+
+  /// No description provided for @icsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erstellt eine Kalenderdatei (.ics) mit deinen Gebetszeiten – z. B. um sie im Arbeitskalender zu blockieren.'**
+  String get icsDesc;
+
+  /// No description provided for @icsDays.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitraum'**
+  String get icsDays;
+
+  /// No description provided for @icsDaysValue.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Tage'**
+  String icsDaysValue(int count);
+
+  /// No description provided for @icsDuration.
+  ///
+  /// In de, this message translates to:
+  /// **'Dauer pro Gebet'**
+  String get icsDuration;
+
+  /// No description provided for @icsMinutes.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Min.'**
+  String icsMinutes(int count);
+
+  /// No description provided for @icsNeutral.
+  ///
+  /// In de, this message translates to:
+  /// **'Neutraler Titel „Beschäftigt“'**
+  String get icsNeutral;
+
+  /// No description provided for @icsNeutralDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Kollegen sehen nur, dass du beschäftigt bist.'**
+  String get icsNeutralDesc;
+
+  /// No description provided for @icsBusy.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschäftigt'**
+  String get icsBusy;
+
+  /// No description provided for @icsShare.
+  ///
+  /// In de, this message translates to:
+  /// **'Kalenderdatei teilen'**
+  String get icsShare;
+
+  /// No description provided for @icsNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeiten folgen deinem Ort und deiner Berechnungsmethode. Ändern sich diese, erstelle die Datei neu.'**
+  String get icsNote;
 }
 
 class _AppLocalizationsDelegate

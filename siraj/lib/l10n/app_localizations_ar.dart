@@ -1659,4 +1659,281 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranName => 'القرآن';
+
+  @override
+  String get personalSection => 'شخصي';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get khatmTitle => 'خطة الختمة';
+
+  @override
+  String get khatmDesc =>
+      'اقرأ القرآن كاملًا حتى تاريخ تختاره. يتكيف الورد اليومي تلقائيًا إذا فاتك يوم.';
+
+  @override
+  String get khatmCardEmpty => 'ضع هدفًا: اقرأ القرآن كاملًا حتى تاريخ معين';
+
+  @override
+  String get khatmStart => 'ابدأ الخطة';
+
+  @override
+  String get khatmTargetDate => 'تاريخ الختم';
+
+  @override
+  String get khatmAlreadyRead => 'قرأت حتى الصفحة (0 = من البداية)';
+
+  @override
+  String khatmToday(int from, int to) {
+    return 'اليوم: الصفحات $from–$to';
+  }
+
+  @override
+  String khatmPages(int count) {
+    return '$count صفحات';
+  }
+
+  @override
+  String khatmProgress(int done, int days) {
+    return '$done من 604 صفحة · بقي $days يومًا';
+  }
+
+  @override
+  String get khatmRead => 'اقرأ';
+
+  @override
+  String get khatmMarkDone => 'تمّ';
+
+  @override
+  String get khatmReadUpTo => 'قرأت حتى الصفحة …';
+
+  @override
+  String get khatmPageField => 'الصفحة (1–604)';
+
+  @override
+  String get khatmTodayDone => 'أتممت ورد اليوم';
+
+  @override
+  String get khatmOverdue =>
+      'انقضى تاريخ الختم – الصفحات المتبقية مقررة اليوم. يمكنك اختيار تاريخ جديد.';
+
+  @override
+  String get khatmFinished => 'تمت الختمة – تقبّل الله منك.';
+
+  @override
+  String get khatmStop => 'إنهاء الخطة';
+
+  @override
+  String get khatmNewDate => 'تاريخ جديد';
+
+  @override
+  String khatmLastRead(int page) {
+    return 'آخر موضع في القارئ: الصفحة $page – اعتمدها';
+  }
+
+  @override
+  String khatmPerDay(int count) {
+    return '≈ $count صفحات يوميًا';
+  }
+
+  @override
+  String get khatmUndo => 'التراجع عن إدخال اليوم';
+
+  @override
+  String get hifzHideAlternate => 'إخفاء كل كلمة ثانية';
+
+  @override
+  String get hifzHideAlternateDesc =>
+      'تمرين: استحضر الكلمات المخفية ثم اكشف الآية كاملة.';
+
+  @override
+  String get journalTitle => 'دفتر التأمل';
+
+  @override
+  String get journalDesc => 'خواطرك – خاصة، على هذا الجهاز فقط.';
+
+  @override
+  String get journalNew => 'تدوينة جديدة';
+
+  @override
+  String get journalEmpty => 'لا توجد تدوينات بعد.';
+
+  @override
+  String get journalPrompt => 'تأمل: ماذا تقول لك آية اليوم؟';
+
+  @override
+  String get journalHint => 'ما الذي يشغلك اليوم؟';
+
+  @override
+  String get journalLinkAyah => 'اربطها بآية اليوم';
+
+  @override
+  String get journalDeleteConfirm => 'حذف هذه التدوينة؟';
+
+  @override
+  String get debtsTitle => 'سجل الديون';
+
+  @override
+  String get debtsDesc =>
+      'اكتب الديون كما أمر القرآن في سورة البقرة، الآية 282. على هذا الجهاز فقط.';
+
+  @override
+  String get debtsReadAyah => 'اقرأ الآية 2:282';
+
+  @override
+  String get debtOwedToMe => 'ديون لي';
+
+  @override
+  String get debtIOwe => 'ديون عليّ';
+
+  @override
+  String get debtAdd => 'إضافة قيد';
+
+  @override
+  String get debtPerson => 'الشخص';
+
+  @override
+  String get debtAmount => 'المبلغ';
+
+  @override
+  String get debtCurrency => 'العملة';
+
+  @override
+  String get debtDate => 'التاريخ';
+
+  @override
+  String get debtDue => 'تاريخ الاستحقاق';
+
+  @override
+  String get debtNoDue => 'بدون أجل';
+
+  @override
+  String get debtWitness => 'الشاهد (اختياري)';
+
+  @override
+  String get debtNote => 'ملاحظة (اختيارية)';
+
+  @override
+  String get debtOpenLabel => 'قائم';
+
+  @override
+  String get debtRepaid => 'مُسدَّد';
+
+  @override
+  String get debtForgiven => 'مُسامَح به';
+
+  @override
+  String get debtRepay => 'تسجيل سداد';
+
+  @override
+  String get debtForgive => 'مسامحة';
+
+  @override
+  String get debtForgiveNote =>
+      'وصف القرآن إنظار المعسر أو التصدّق بالدين بأنه خير لك (2:280).';
+
+  @override
+  String get debtOverdue => 'متأخر';
+
+  @override
+  String get debtsEmpty => 'لا توجد قيود قائمة.';
+
+  @override
+  String debtsOpenTotal(String amount) {
+    return 'القائم: $amount';
+  }
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return 'سُدِّد $paid من $total';
+  }
+
+  @override
+  String get debtsClosed => 'مُغلقة';
+
+  @override
+  String get debtReopen => 'إعادة فتح';
+
+  @override
+  String get invalidAmount => 'يرجى إدخال مبلغ صحيح.';
+
+  @override
+  String get sadaqahTitle => 'سجل الصدقات';
+
+  @override
+  String get sadaqahDesc =>
+      'تبرعاتك – خاصة، على هذا الجهاز فقط. مفيدة مثلًا للإقرار الضريبي.';
+
+  @override
+  String get sadaqahAdd => 'تسجيل صدقة';
+
+  @override
+  String get sadaqahRecipient => 'الجهة المستفيدة (اختياري)';
+
+  @override
+  String get sadaqahReceipt => 'يوجد إيصال تبرع';
+
+  @override
+  String sadaqahYear(int year) {
+    return 'سنة $year';
+  }
+
+  @override
+  String get sadaqahTotal => 'المجموع';
+
+  @override
+  String get sadaqahWithReceipt => 'منها بإيصال';
+
+  @override
+  String get sadaqahExport => 'مشاركة السنة كملف CSV';
+
+  @override
+  String get sadaqahEmpty => 'لا توجد تبرعات هذه السنة بعد.';
+
+  @override
+  String get previousYear => 'السنة السابقة';
+
+  @override
+  String get nextYear => 'السنة التالية';
+
+  @override
+  String get icsTitle => 'أوقات الصلاة إلى التقويم';
+
+  @override
+  String get icsDesc =>
+      'ينشئ ملف تقويم (.ics) بأوقات صلاتك – مثلًا لحجزها في تقويم العمل.';
+
+  @override
+  String get icsDays => 'المدة';
+
+  @override
+  String icsDaysValue(int count) {
+    return '$count يومًا';
+  }
+
+  @override
+  String get icsDuration => 'مدة كل صلاة';
+
+  @override
+  String icsMinutes(int count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String get icsNeutral => 'عنوان محايد «مشغول»';
+
+  @override
+  String get icsNeutralDesc => 'يرى الزملاء فقط أنك مشغول.';
+
+  @override
+  String get icsBusy => 'مشغول';
+
+  @override
+  String get icsShare => 'مشاركة ملف التقويم';
+
+  @override
+  String get icsNote =>
+      'تتبع الأوقات موقعك وطريقة الحساب. إذا تغيرت فأنشئ الملف من جديد.';
 }

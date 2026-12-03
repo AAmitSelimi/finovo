@@ -30,6 +30,11 @@ abstract final class PrefKeys {
   static const ayahNotes = '${kPrefsPrefix}quran.notes';
   static const hifz = '${kPrefsPrefix}hifz';
   static const prayerLog = '${kPrefsPrefix}prayer.log';
+  static const khatm = '${kPrefsPrefix}quran.khatm';
+  static const journal = '${kPrefsPrefix}journal';
+  static const debts = '${kPrefsPrefix}debts';
+  static const sadaqah = '${kPrefsPrefix}sadaqah';
+  static const hifzHideMode = '${kPrefsPrefix}hifz.hide';
 }
 
 /// Reads a JSON map stored under [key]; returns null if absent or corrupt.

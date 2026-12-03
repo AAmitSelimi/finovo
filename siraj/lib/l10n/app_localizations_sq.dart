@@ -1673,4 +1673,282 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get quranName => 'Kurani';
+
+  @override
+  String get personalSection => 'Personale';
+
+  @override
+  String get edit => 'Ndrysho';
+
+  @override
+  String get khatmTitle => 'Plani i hatmes';
+
+  @override
+  String get khatmDesc =>
+      'Lexo gjithë Kuranin deri në një datë që zgjedh. Pjesa ditore përshtatet vetë kur humb një ditë.';
+
+  @override
+  String get khatmCardEmpty =>
+      'Vendos një qëllim: lexo gjithë Kuranin deri në një datë';
+
+  @override
+  String get khatmStart => 'Fillo planin';
+
+  @override
+  String get khatmTargetDate => 'Data e synuar';
+
+  @override
+  String get khatmAlreadyRead => 'Lexuar deri në faqen (0 = nga fillimi)';
+
+  @override
+  String khatmToday(int from, int to) {
+    return 'Sot: faqet $from–$to';
+  }
+
+  @override
+  String khatmPages(int count) {
+    return '$count faqe';
+  }
+
+  @override
+  String khatmProgress(int done, int days) {
+    return '$done nga 604 faqe · edhe $days ditë';
+  }
+
+  @override
+  String get khatmRead => 'Lexo';
+
+  @override
+  String get khatmMarkDone => 'U krye';
+
+  @override
+  String get khatmReadUpTo => 'Lexuar deri në faqen …';
+
+  @override
+  String get khatmPageField => 'Faqja (1–604)';
+
+  @override
+  String get khatmTodayDone => 'Pjesa e sotme u krye';
+
+  @override
+  String get khatmOverdue =>
+      'Data ka kaluar – faqet e mbetura janë për sot. Mund të zgjedhësh një datë të re.';
+
+  @override
+  String get khatmFinished => 'Hatmja u përfundua – Allahu e pranoftë.';
+
+  @override
+  String get khatmStop => 'Mbyll planin';
+
+  @override
+  String get khatmNewDate => 'Datë e re';
+
+  @override
+  String khatmLastRead(int page) {
+    return 'E fundit në lexues: faqja $page – përdore';
+  }
+
+  @override
+  String khatmPerDay(int count) {
+    return '≈ $count faqe në ditë';
+  }
+
+  @override
+  String get khatmUndo => 'Zhbëj shënimin e sotëm';
+
+  @override
+  String get hifzHideAlternate => 'Fshih çdo fjalë të dytë';
+
+  @override
+  String get hifzHideAlternateDesc =>
+      'Ushtrim: kujto fjalët e fshehura, pastaj zbulo gjithë ajetin.';
+
+  @override
+  String get journalTitle => 'Ditari i reflektimit';
+
+  @override
+  String get journalDesc => 'Mendimet e tua – private, vetëm në këtë pajisje.';
+
+  @override
+  String get journalNew => 'Shënim i ri';
+
+  @override
+  String get journalEmpty => 'Ende pa shënime.';
+
+  @override
+  String get journalPrompt => 'Nxitje: çfarë të thotë ajeti i ditës sot?';
+
+  @override
+  String get journalHint => 'Çfarë të preokupon sot?';
+
+  @override
+  String get journalLinkAyah => 'Lidhe me ajetin e ditës';
+
+  @override
+  String get journalDeleteConfirm => 'Ta fshij këtë shënim?';
+
+  @override
+  String get debtsTitle => 'Libri i borxheve';
+
+  @override
+  String get debtsDesc =>
+      'Shkruaji borxhet, siç urdhëron Kurani në sure 2, ajeti 282. Vetëm në këtë pajisje.';
+
+  @override
+  String get debtsReadAyah => 'Lexo ajetin 2:282';
+
+  @override
+  String get debtOwedToMe => 'Më detyrohen';
+
+  @override
+  String get debtIOwe => 'Unë detyrohem';
+
+  @override
+  String get debtAdd => 'Shto shënim';
+
+  @override
+  String get debtPerson => 'Personi';
+
+  @override
+  String get debtAmount => 'Shuma';
+
+  @override
+  String get debtCurrency => 'Monedha';
+
+  @override
+  String get debtDate => 'Data';
+
+  @override
+  String get debtDue => 'Afati';
+
+  @override
+  String get debtNoDue => 'Pa afat';
+
+  @override
+  String get debtWitness => 'Dëshmitari (opsional)';
+
+  @override
+  String get debtNote => 'Shënim (opsional)';
+
+  @override
+  String get debtOpenLabel => 'E hapur';
+
+  @override
+  String get debtRepaid => 'E shlyer';
+
+  @override
+  String get debtForgiven => 'E falur';
+
+  @override
+  String get debtRepay => 'Shëno shlyerje';
+
+  @override
+  String get debtForgive => 'Fali';
+
+  @override
+  String get debtForgiveNote =>
+      'Kurani e quan më të mirë për ty lehtësimin e borxhliut ose faljen e borxhit si sadaka (2:280).';
+
+  @override
+  String get debtOverdue => 'I vonuar';
+
+  @override
+  String get debtsEmpty => 'Asnjë shënim i hapur.';
+
+  @override
+  String debtsOpenTotal(String amount) {
+    return 'E hapur: $amount';
+  }
+
+  @override
+  String debtPaidOf(String paid, String total) {
+    return '$paid nga $total të shlyera';
+  }
+
+  @override
+  String get debtsClosed => 'Të mbyllura';
+
+  @override
+  String get debtReopen => 'Rihape';
+
+  @override
+  String get invalidAmount => 'Shkruaj një shumë të vlefshme.';
+
+  @override
+  String get sadaqahTitle => 'Libri i sadakave';
+
+  @override
+  String get sadaqahDesc =>
+      'Dhurimet e tua – private, vetëm në këtë pajisje. Të dobishme p.sh. për deklaratën tatimore.';
+
+  @override
+  String get sadaqahAdd => 'Shto dhurim';
+
+  @override
+  String get sadaqahRecipient => 'Marrësi (opsional)';
+
+  @override
+  String get sadaqahReceipt => 'Ka dëftesë dhurimi';
+
+  @override
+  String sadaqahYear(int year) {
+    return 'Viti $year';
+  }
+
+  @override
+  String get sadaqahTotal => 'Gjithsej';
+
+  @override
+  String get sadaqahWithReceipt => 'Prej tyre me dëftesë';
+
+  @override
+  String get sadaqahExport => 'Ndaj vitin si CSV';
+
+  @override
+  String get sadaqahEmpty => 'Ende pa dhurime këtë vit.';
+
+  @override
+  String get previousYear => 'Viti i kaluar';
+
+  @override
+  String get nextYear => 'Viti tjetër';
+
+  @override
+  String get icsTitle => 'Kohët e namazit në kalendar';
+
+  @override
+  String get icsDesc =>
+      'Krijon një skedar kalendari (.ics) me kohët e namazit – p.sh. për t’i bllokuar në kalendarin e punës.';
+
+  @override
+  String get icsDays => 'Periudha';
+
+  @override
+  String icsDaysValue(int count) {
+    return '$count ditë';
+  }
+
+  @override
+  String get icsDuration => 'Kohëzgjatja për namaz';
+
+  @override
+  String icsMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get icsNeutral => 'Titull neutral “I zënë”';
+
+  @override
+  String get icsNeutralDesc => 'Kolegët shohin vetëm që je i zënë.';
+
+  @override
+  String get icsBusy => 'I zënë';
+
+  @override
+  String get icsShare => 'Ndaj skedarin e kalendarit';
+
+  @override
+  String get icsNote =>
+      'Kohët ndjekin vendin dhe metodën tënde. Nëse ndryshojnë, krijoje skedarin sërish.';
 }

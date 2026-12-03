@@ -243,6 +243,7 @@ class _HifzReviewScreenState extends ConsumerState<HifzReviewScreen> {
     final a = _queue[_i];
     final text = arabic[a.surah - 1][a.ayah - 1];
     final words = text.split(' ');
+    final hideMode = ref.watch(hifzHideModeProvider);
     return SirajPage(
       title: l.hifzStartReview,
       showBack: true,
@@ -250,7 +251,13 @@ class _HifzReviewScreenState extends ConsumerState<HifzReviewScreen> {
         SirajProgressBar(value: _i / _queue.length),
         const SizedBox(height: SirajSpace.m),
         Text(l.surahRef(meta.surah(a.surah).transliteration, a.surah, a.ayah), style: tt.titleMedium),
-        const SizedBox(height: SirajSpace.s),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: hideMode,
+          onChanged: (v) => ref.read(hifzHideModeProvider.notifier).set(v),
+          title: Text(l.hifzHideAlternate),
+          subtitle: Text(l.hifzHideAlternateDesc),
+        ),
         SirajCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(a.ayah == 1 ? l.hifzSurahStart : l.hifzPrevious, style: tt.labelMedium?.copyWith(color: t.textSecondary)),
@@ -267,7 +274,20 @@ class _HifzReviewScreenState extends ConsumerState<HifzReviewScreen> {
             if (_revealed) ...[
               Text(text, textDirection: TextDirection.rtl, textAlign: TextAlign.right, style: quranTextStyle(t, 28)),
               if (translation != null) Text(translation[a.surah - 1][a.ayah - 1], style: tt.bodyMedium),
-            ] else
+            ] else if (hideMode)
+              // Every second word is hidden; the visible words are the original words, unchanged.
+              Text.rich(
+                TextSpan(children: [
+                  for (final (i, w) in alternateWordMask(text).indexed) ...[
+                    if (i > 0) const TextSpan(text: ' '),
+                    w == null ? TextSpan(text: '⋯⋯', style: TextStyle(color: t.accent)) : TextSpan(text: w),
+                  ],
+                ]),
+                textDirection: TextDirection.rtl,
+                textAlign: TextAlign.right,
+                style: quranTextStyle(t, 28),
+              )
+            else
               // Only the first word is shown as a hint; the verse is revealed in full, never altered.
               Text('${words.first} …', textDirection: TextDirection.rtl, textAlign: TextAlign.right, style: quranTextStyle(t, 28)),
           ]),

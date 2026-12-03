@@ -14,6 +14,7 @@ import '../domain/quran_search.dart';
 import '../tools/ayah_notes.dart';
 import '../../../core/clock.dart';
 import '../../hifz/hifz_state.dart';
+import '../khatm/khatm_screen.dart';
 
 enum _QuranTab { surahs, juz, bookmarks, search }
 
@@ -42,6 +43,8 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
           _ContinueCard(meta: meta),
           const SizedBox(height: SirajSpace.m),
           const _HifzCard(),
+          const SizedBox(height: SirajSpace.m),
+          const KhatmCard(),
           const SizedBox(height: SirajSpace.l),
           SegmentedButton<_QuranTab>(
             showSelectedIcon: false,

@@ -7,6 +7,7 @@ import '../../../core/clock.dart';
 import '../../../core/design/siraj_tokens.dart';
 import '../../../core/l10n/locale_controller.dart';
 import '../../../core/widgets/components.dart';
+import '../../../core/widgets/text_input_dialog.dart';
 import '../data/prayer_providers.dart';
 import '../domain/prayer_calculator.dart';
 import '../domain/prayer_models.dart';
@@ -149,27 +150,14 @@ class _PrayerLogScreenState extends ConsumerState<PrayerLogScreen> {
 
   Future<void> _editEarlier(PrayerName p, int current) async {
     final l = context.l10n;
-    final c = TextEditingController(text: '$current');
-    final v = await showDialog<int>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('${l.qadaEarlier} · ${prayerLabel(context, p)}'),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.qadaEarlierDesc),
-          TextField(
-            controller: c,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            autofocus: true,
-          ),
-        ]),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, int.tryParse(c.text) ?? 0), child: Text(l.save)),
-        ],
-      ),
+    final v = await showTextInputDialog<int>(
+      context,
+      title: '${l.qadaEarlier} · ${prayerLabel(context, p)}',
+      description: l.qadaEarlierDesc,
+      initial: '$current',
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      parse: (s) => int.tryParse(s.isEmpty ? '0' : s),
     );
-    c.dispose();
     if (v != null) await ref.read(prayerLogProvider.notifier).setEarlier(p, v);
   }
 }
