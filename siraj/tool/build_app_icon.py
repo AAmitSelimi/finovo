@@ -48,10 +48,11 @@ def main():
     legacy = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
     for d, px in legacy.items():
         on_canvas(icon, px, 1.0, None).save(RES / f'mipmap-{d}/ic_launcher.png', optimize=True)
-        # Adaptive foreground: 108dp canvas; artwork scaled so the visible 72dp
-        # window shows the whole SIRAJ word mark.
+        # Adaptive foreground: 108dp canvas, visible window 72dp. At 53 % the whole
+        # rounded square (corner radius 20 %) stays inside even a circular mask,
+        # so nothing of the artwork is cut off.
         fg = round(px * 108 / 48)
-        on_canvas(icon, fg, 0.72, BG).save(RES / f'mipmap-{d}/ic_launcher_foreground.png', optimize=True)
+        on_canvas(icon, fg, 0.53, BG).save(RES / f'mipmap-{d}/ic_launcher_foreground.png', optimize=True)
     anydpi = RES / 'mipmap-anydpi-v26'
     anydpi.mkdir(exist_ok=True)
     (anydpi / 'ic_launcher.xml').write_text(
@@ -69,7 +70,7 @@ def main():
     web = ROOT / 'web'
     for px in (192, 512):
         on_canvas(icon, px, 1.0, None).save(web / f'icons/Icon-{px}.png', optimize=True)
-        on_canvas(icon, px, 0.80, BG).save(web / f'icons/Icon-maskable-{px}.png', optimize=True)
+        on_canvas(icon, px, 0.64, BG).save(web / f'icons/Icon-maskable-{px}.png', optimize=True)
     on_canvas(icon, 32, 1.0, None).save(web / 'favicon.png', optimize=True)
 
 
