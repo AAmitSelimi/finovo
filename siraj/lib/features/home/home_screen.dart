@@ -20,6 +20,7 @@ import '../profile/profile_providers.dart';
 import '../quran/data/quran_repository.dart';
 import '../quran/data/quran_user_state.dart';
 import '../quran/domain/quran_models.dart';
+import 'ayah_share.dart';
 
 /// Home dashboard. Layout follows the three SIRAJ design references
 /// (design/references): NATURAL, NIGHT and HERITAGE share data and actions,
@@ -347,8 +348,12 @@ class _PrayerCard extends ConsumerWidget {
                               Icon(Icons.mosque_outlined, size: 18, color: t.primary),
                               const SizedBox(width: 6),
                               Flexible(
-                                child: Text(l.nextPrayer,
-                                    maxLines: 1, overflow: TextOverflow.ellipsis, style: tt.titleSmall?.copyWith(color: t.textPrimary)),
+                                child: Text(
+                                  l.nextPrayer,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: tt.titleSmall?.copyWith(color: t.textPrimary),
+                                ),
                               ),
                             ],
                           ),
@@ -780,7 +785,12 @@ class _QuranProgressCard extends ConsumerWidget {
                             Icon(Icons.menu_book_outlined, size: 20, color: t.textPrimary),
                             const SizedBox(width: 6),
                             Expanded(
-                              child: Text(l.quranProgress, style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                              child: Text(
+                                l.quranProgress,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                              ),
                             ),
                           ],
                         ),
@@ -969,17 +979,25 @@ class _AyahOfTheDayCard extends ConsumerWidget {
     final title = Row(
       mainAxisAlignment: t.id == SirajThemeId.heritage ? MainAxisAlignment.start : MainAxisAlignment.center,
       children: [
+        // Balances the share-button gap so centred titles stay centred.
+        if (t.id != SirajThemeId.heritage) const SizedBox(width: 36),
         if (t.id == SirajThemeId.heritage)
           Text('❝', style: TextStyle(fontSize: 34, height: 1, color: t.accent))
         else
           Icon(Icons.menu_book_outlined, size: 20, color: t.id == SirajThemeId.night ? t.primary : t.textPrimary),
         const SizedBox(width: 6),
-        Text(
-          l.ayahOfTheDay,
-          style: t.id == SirajThemeId.heritage
-              ? tt.titleMedium?.copyWith(color: t.accent, fontWeight: FontWeight.w800)
-              : tt.titleSmall?.copyWith(fontFamily: t.id == SirajThemeId.night ? SirajFonts.display : null),
+        Flexible(
+          child: Text(
+            l.ayahOfTheDay,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: t.id == SirajThemeId.heritage
+                ? tt.titleMedium?.copyWith(color: t.accent, fontWeight: FontWeight.w800)
+                : tt.titleSmall?.copyWith(fontFamily: t.id == SirajThemeId.night ? SirajFonts.display : null),
+          ),
         ),
+        // Room for the share button in the corner.
+        const SizedBox(width: 36),
       ],
     );
 
@@ -1053,6 +1071,15 @@ class _AyahOfTheDayCard extends ConsumerWidget {
                     ],
                   )
                 : Column(children: body),
+          ),
+          PositionedDirectional(
+            top: 2,
+            end: 2,
+            child: IconButton(
+              tooltip: l.shareAyah,
+              onPressed: arabic == null || meta == null ? null : () => showAyahShareSheet(context, ref0),
+              icon: Icon(Icons.share_outlined, size: 20, color: t.id == SirajThemeId.heritage ? t.accent : t.textSecondary),
+            ),
           ),
         ],
       ),

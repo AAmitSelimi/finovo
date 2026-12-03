@@ -10,6 +10,7 @@ import 'package:siraj/features/account/account_screen.dart' show isValidEmail;
 import 'package:siraj/features/account/sync_mapping.dart';
 import 'package:siraj/features/ai/knowledge_index.dart';
 import 'package:siraj/features/content/content_models.dart';
+import 'package:siraj/features/home/ayah_share.dart';
 import 'package:siraj/features/kids/kids_data.dart';
 import 'package:siraj/features/kids/kids_quiz.dart';
 import 'package:siraj/features/kids/kids_state.dart';
@@ -323,5 +324,39 @@ void main() {
       expect(isValidEmail('a@b.de'), isTrue);
       expect(isValidEmail('a@b'), isFalse);
     });
+  });
+  test('every lesson text exists in all six app languages', () {
+    final lessons = _json('assets/content/lessons.json')! as List;
+    var count = 0;
+    void check(Map m, String where) {
+      for (final lang in ['de', 'en', 'ar', 'sq', 'it', 'tr']) {
+        expect((m[lang] as String?)?.trim(), isNotEmpty, reason: '$where [$lang]');
+      }
+      count++;
+    }
+    for (final l in lessons.cast<Map>()) {
+      check(l['title'] as Map, '${l['id']} title');
+      check(l['intro'] as Map, '${l['id']} intro');
+      for (final x in [...l['steps'] as List, ...(l['madhab'] as List? ?? const [])]) {
+        check(x as Map, '${l['id']} step');
+      }
+    }
+    expect(count, 80);
+  });
+
+  test('shared verse text contains the verbatim Quran text and reference', () {
+    final arabic = _table('assets/quran/quran_uthmani.json');
+    final verse = arabic[93][5];
+    final text = ayahShareText(arabic: verse, translation: 'Gewiss, mit der Erschwernis ist Erleichterung.', reference: 'Sure Ash-Sharh (94:6)');
+    expect(text.startsWith(verse), isTrue);
+    expect(text, contains('94:6'));
+    expect(ShareBackground.fromName('night'), ShareBackground.night);
+    expect(ShareBackground.fromName(null), ShareBackground.emerald);
+    for (final b in ShareBackground.values) {
+      // Text colour must contrast with the background (WCAG AA for large text).
+      final l1 = b.color.computeLuminance(), l2 = b.foreground.computeLuminance();
+      final ratio = (l1 > l2 ? l1 + 0.05 : l2 + 0.05) / (l1 > l2 ? l2 + 0.05 : l1 + 0.05);
+      expect(ratio, greaterThan(3), reason: b.name);
+    }
   });
 }

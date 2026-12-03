@@ -309,4 +309,38 @@ void main() {
     expect(find.byType(TextField), findsNothing); // no fake sign-in form
     expect(tester.takeException(), isNull);
   });
+  testWidgets('ayah of the day can be shared with a chosen background colour', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de', PrefKeys.theme: 'natural'});
+    await tester.tap(find.byTooltip(de.shareAyah));
+    await settle(tester);
+    expect(find.text(de.shareAsImage), findsOneWidget);
+    expect(find.text(de.shareAsText), findsOneWidget);
+    expect(find.text(de.backgroundColor), findsOneWidget);
+    await tester.tap(find.byTooltip(de.bgNight));
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(PrefKeys.shareBackground), 'night');
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final (lang, step) in [
+    ('sq', 'Laji duart tri herë.'),
+    ('it', 'Lava le mani tre volte.'),
+    ('tr', 'Elleri üç kez yıka.'),
+    ('ar', 'اغسل الكفين ثلاث مرات.'),
+  ]) {
+    testWidgets('wudu lesson is fully translated to $lang', (tester) async {
+      await pumpApp(tester, {PrefKeys.locale: lang, PrefKeys.theme: 'heritage'});
+      final l = lookupAppLocalizations(Locale(lang));
+      // HERITAGE home has a Wudu tile; it sits below the fold, so scroll it into view.
+      await tester.dragUntilVisible(find.text(l.moduleWudu), find.byType(Scrollable).first, const Offset(0, -200));
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
+      await settle(tester);
+      await tester.tap(find.text(l.moduleWudu));
+      await settle(tester);
+      expect(find.text(step), findsOneWidget);
+      expect(find.text(l.contentFallbackNote), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

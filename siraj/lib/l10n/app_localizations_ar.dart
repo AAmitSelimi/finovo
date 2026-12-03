@@ -1359,6 +1359,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eidAlAdha => 'عيد الأضحى (10 ذو الحجة)';
 
   @override
+  String get shareAyah => 'مشاركة الآية';
+
+  @override
+  String get shareAsImage => 'مشاركة كصورة';
+
+  @override
+  String get shareAsText => 'مشاركة كنص';
+
+  @override
+  String get backgroundColor => 'لون الخلفية';
+
+  @override
+  String get bgEmerald => 'زمردي';
+
+  @override
+  String get bgNight => 'أزرق ليلي';
+
+  @override
+  String get bgViolet => 'بنفسجي';
+
+  @override
+  String get bgOlive => 'زيتوني';
+
+  @override
+  String get bgTerracotta => 'طيني';
+
+  @override
+  String get bgSand => 'رملي';
+
+  @override
+  String get bgCream => 'كريمي';
+
+  @override
+  String get bgBlack => 'أسود';
+
+  @override
   String get calendarNote =>
       'محسوب وفق تقويم أم القرى، وقد يختلف يومًا بحسب رؤية الهلال المحلية – قابل للتعديل في الصلاة ← الإعدادات.';
 

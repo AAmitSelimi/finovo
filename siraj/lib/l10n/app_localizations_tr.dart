@@ -1359,6 +1359,42 @@ class AppLocalizationsTr extends AppLocalizations {
   String get eidAlAdha => 'Kurban Bayramı (10 Zilhicce)';
 
   @override
+  String get shareAyah => 'Ayeti paylaş';
+
+  @override
+  String get shareAsImage => 'Görsel olarak paylaş';
+
+  @override
+  String get shareAsText => 'Metin olarak paylaş';
+
+  @override
+  String get backgroundColor => 'Arka plan rengi';
+
+  @override
+  String get bgEmerald => 'Zümrüt';
+
+  @override
+  String get bgNight => 'Gece mavisi';
+
+  @override
+  String get bgViolet => 'Mor';
+
+  @override
+  String get bgOlive => 'Zeytin';
+
+  @override
+  String get bgTerracotta => 'Kiremit';
+
+  @override
+  String get bgSand => 'Kum';
+
+  @override
+  String get bgCream => 'Krem';
+
+  @override
+  String get bgBlack => 'Siyah';
+
+  @override
   String get calendarNote =>
       'Ümmü’l-Kurâ takvimine göre hesaplanır. Yerel hilal gözlemine göre bir gün fark olabilir – Namaz → Ayarlar’dan ayarlanabilir.';
 

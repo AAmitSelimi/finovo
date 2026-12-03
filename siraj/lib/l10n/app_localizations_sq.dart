@@ -1372,6 +1372,42 @@ class AppLocalizationsSq extends AppLocalizations {
   String get eidAlAdha => 'Kurban Bajrami (10 Dhul Hixhe)';
 
   @override
+  String get shareAyah => 'Ndaj ajetin';
+
+  @override
+  String get shareAsImage => 'Ndaj si foto';
+
+  @override
+  String get shareAsText => 'Ndaj si tekst';
+
+  @override
+  String get backgroundColor => 'Ngjyra e sfondit';
+
+  @override
+  String get bgEmerald => 'Smerald';
+
+  @override
+  String get bgNight => 'Blu nate';
+
+  @override
+  String get bgViolet => 'Vjollcë';
+
+  @override
+  String get bgOlive => 'Ulli';
+
+  @override
+  String get bgTerracotta => 'Terrakota';
+
+  @override
+  String get bgSand => 'Rërë';
+
+  @override
+  String get bgCream => 'Krem';
+
+  @override
+  String get bgBlack => 'E zezë';
+
+  @override
   String get calendarNote =>
       'Llogaritur sipas kalendarit Umm al-Qura. Sipas shikimit vendor të hënës mund të ndryshojë një ditë – e rregullueshme te Namazi → Cilësimet.';
 

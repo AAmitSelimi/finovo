@@ -2488,6 +2488,78 @@ abstract class AppLocalizations {
   /// **'Eid al-Adha (10. Dhu al-Hiddscha)'**
   String get eidAlAdha;
 
+  /// No description provided for @shareAyah.
+  ///
+  /// In de, this message translates to:
+  /// **'Ayat teilen'**
+  String get shareAyah;
+
+  /// No description provided for @shareAsImage.
+  ///
+  /// In de, this message translates to:
+  /// **'Als Bild teilen'**
+  String get shareAsImage;
+
+  /// No description provided for @shareAsText.
+  ///
+  /// In de, this message translates to:
+  /// **'Als Text teilen'**
+  String get shareAsText;
+
+  /// No description provided for @backgroundColor.
+  ///
+  /// In de, this message translates to:
+  /// **'Hintergrundfarbe'**
+  String get backgroundColor;
+
+  /// No description provided for @bgEmerald.
+  ///
+  /// In de, this message translates to:
+  /// **'Smaragd'**
+  String get bgEmerald;
+
+  /// No description provided for @bgNight.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtblau'**
+  String get bgNight;
+
+  /// No description provided for @bgViolet.
+  ///
+  /// In de, this message translates to:
+  /// **'Violett'**
+  String get bgViolet;
+
+  /// No description provided for @bgOlive.
+  ///
+  /// In de, this message translates to:
+  /// **'Olive'**
+  String get bgOlive;
+
+  /// No description provided for @bgTerracotta.
+  ///
+  /// In de, this message translates to:
+  /// **'Terrakotta'**
+  String get bgTerracotta;
+
+  /// No description provided for @bgSand.
+  ///
+  /// In de, this message translates to:
+  /// **'Sand'**
+  String get bgSand;
+
+  /// No description provided for @bgCream.
+  ///
+  /// In de, this message translates to:
+  /// **'Creme'**
+  String get bgCream;
+
+  /// No description provided for @bgBlack.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwarz'**
+  String get bgBlack;
+
   /// No description provided for @calendarNote.
   ///
   /// In de, this message translates to:

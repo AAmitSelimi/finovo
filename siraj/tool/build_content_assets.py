@@ -176,7 +176,7 @@ sources = {
         'numbering': 'Muslim: Fu\'ad \'Abd al-Baqi (upstream arabicnumber); others: upstream numbering',
         'collections': spec.COLLECTIONS,
     },
-    'editorial': 'Transliterations, German meanings, lesson summaries and madhab notes are written by the SIRAJ team and are pending scholar review.',
+    'editorial': 'Transliterations, German meanings, lesson summaries and madhab notes (with their Arabic, Albanian, Italian and Turkish translations) are written by the SIRAJ team and are pending scholar review.',
     'checksums': checksums,
 }
 write('SOURCES.json', sources)

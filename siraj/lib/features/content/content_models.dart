@@ -118,7 +118,8 @@ class LessonPart {
   final String? dua;
 
   factory LessonPart.fromJson(Map<String, dynamic> j) => LessonPart(
-        text: {'de': j['de'], 'en': j['en']},
+        // Every language present in the asset (de, en, ar, sq, it, tr).
+        text: {for (final e in j.entries) if (e.key.length == 2 && e.value is String) e.key: e.value},
         refs: [for (final r in (j['refs'] as List? ?? const [])) SourceRef.parse(r as String)],
         dua: j['dua'] as String?,
       );

@@ -304,6 +304,18 @@ LESSONS = [
     ]),
 ]
 
+# Arabic, Albanian, Italian and Turkish versions of every lesson text
+# (tool/lesson_translations.py). Missing translations stop the build.
+from lesson_translations import localize as _localize  # noqa: E402
+LESSONS = [
+    {**l,
+     'title': _localize(l['title']),
+     'intro': _localize(l['intro']),
+     'steps': [_localize(x) for x in l['steps']],
+     **({'madhab': [_localize(x) for x in l['madhab']]} if 'madhab' in l else {})}
+    for l in LESSONS
+]
+
 # Prophets named in the Quran. `match` = words that must occur in the English
 # (Rowwad) translation of the cited ayah; verified by the builder.
 PROPHETS = [

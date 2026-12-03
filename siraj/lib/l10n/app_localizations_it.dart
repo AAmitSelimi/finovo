@@ -1376,6 +1376,42 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eidAlAdha => 'Eid al-Adha (10 Dhu al-Hijja)';
 
   @override
+  String get shareAyah => 'Condividi il versetto';
+
+  @override
+  String get shareAsImage => 'Condividi come immagine';
+
+  @override
+  String get shareAsText => 'Condividi come testo';
+
+  @override
+  String get backgroundColor => 'Colore di sfondo';
+
+  @override
+  String get bgEmerald => 'Smeraldo';
+
+  @override
+  String get bgNight => 'Blu notte';
+
+  @override
+  String get bgViolet => 'Viola';
+
+  @override
+  String get bgOlive => 'Oliva';
+
+  @override
+  String get bgTerracotta => 'Terracotta';
+
+  @override
+  String get bgSand => 'Sabbia';
+
+  @override
+  String get bgCream => 'Crema';
+
+  @override
+  String get bgBlack => 'Nero';
+
+  @override
   String get calendarNote =>
       'Calcolato con il calendario Umm al-Qura. L’avvistamento locale della luna può differire di un giorno – regolabile in Preghiera → Impostazioni.';
 
