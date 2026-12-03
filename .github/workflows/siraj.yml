@@ -1,0 +1,42 @@
+name: SIRAJ
+
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ['siraj/**', '.github/workflows/siraj.yml']
+  pull_request:
+    paths: ['siraj/**']
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: siraj
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --release --no-web-resources-cdn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siraj-web
+          path: siraj/build/web
+
+  database:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: siraj/supabase/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test

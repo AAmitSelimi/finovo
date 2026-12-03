@@ -1,0 +1,314 @@
+{
+  "@@locale": "de",
+  "appSlogan": "Dein islamischer Begleiter im Alltag.",
+  "navHome": "Home",
+  "navQuran": "Quran",
+  "navPrayer": "Gebet",
+  "navLearn": "Lernen",
+  "navProfile": "Profil",
+  "greeting": "Assalamu Alaikum",
+  "greetingWithName": "Assalamu Alaikum, {name}",
+  "@greetingWithName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingSubtitle": "Möge Allah deinen Tag segnen.",
+  "settings": "Einstellungen",
+  "nextPrayer": "Nächstes Gebet",
+  "inDuration": "in {duration}",
+  "@inDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHm": "{h} Std. {m} Min.",
+  "@durationHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationM": "{m} Min.",
+  "@durationM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Sonnenaufgang",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Ischa",
+  "setLocationTitle": "Standort festlegen",
+  "setLocationBody": "Gebetszeiten werden für deinen Standort berechnet – automatisch oder per Stadtauswahl.",
+  "setLocationAction": "Standort wählen",
+  "quranProgress": "Quran-Fortschritt",
+  "pageOfTotal": "Seite {page} von {total}",
+  "@pageOfTotal": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quranNotStarted": "Beginne mit dem Lesen – dein Fortschritt wird hier angezeigt.",
+  "continueReading": "Weiterlesen",
+  "startReading": "Lesen beginnen",
+  "today": "Heute",
+  "ayahOfTheDay": "Ayat des Tages",
+  "surahRef": "Sure {name} ({surah}:{ayah})",
+  "@surahRef": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "surah": {
+        "type": "int"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "shortcutTasbih": "Tasbih-Zähler",
+  "shortcutQuran": "Quran lesen",
+  "shortcutPrayerTimes": "Gebetszeiten",
+  "shortcutQibla": "Qibla",
+  "errorLoading": "Inhalte konnten nicht geladen werden.",
+  "prayerSettingsTitle": "Gebetszeiten-Einstellungen",
+  "asrHanafi": "Hanafi",
+  "asrStandard": "Standard",
+  "change": "Ändern",
+  "previousDay": "Vorheriger Tag",
+  "nextDay": "Nächster Tag",
+  "prayerTimesNote": "Astronomisch berechnet, offline verfügbar. Zeiten in der Zeitzone dieses Geräts.",
+  "qiblaTitle": "Qibla-Richtung",
+  "qiblaBearing": "{degrees}° von Norden im Uhrzeigersinn",
+  "@qiblaBearing": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceToKaaba": "{km} km bis zur Kaaba",
+  "@distanceToKaaba": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaHowTo": "Richte die Oberseite deines Geräts nach Norden aus; die Qibla liegt in Richtung der Nadel. Der Live-Kompass mit Sensorkalibrierung folgt in Phase 5.",
+  "currentLocation": "Aktueller Standort",
+  "locationErrorService": "Ortungsdienste sind deaktiviert.",
+  "locationErrorDenied": "Standortzugriff wurde nicht erlaubt.",
+  "locationErrorDeniedForever": "Standortzugriff dauerhaft abgelehnt. Bitte in den Systemeinstellungen erlauben oder eine Stadt wählen.",
+  "locationErrorUnavailable": "Standort konnte nicht ermittelt werden.",
+  "manualCoordinates": "Koordinaten eingeben",
+  "locationName": "Name (optional)",
+  "latitude": "Breitengrad",
+  "longitude": "Längengrad",
+  "invalidCoordinates": "Ungültige Koordinaten (Breite −90…90, Länge −180…180).",
+  "cancel": "Abbrechen",
+  "save": "Speichern",
+  "locationTitle": "Standort",
+  "locationPrivacyNote": "Dein Standort wird nur auf diesem Gerät gespeichert und ausschließlich zur Berechnung von Gebetszeiten und Qibla verwendet.",
+  "useCurrentLocation": "Aktuellen Standort verwenden",
+  "searchCity": "Stadt suchen",
+  "noResults": "Keine Treffer",
+  "calculationMethod": "Berechnungsmethode",
+  "calculationMethodNote": "Moscheen in deiner Region nutzen evtl. einen eigenen Kalender. Gleiche die Zeiten bei Bedarf mit den Minuten-Anpassungen an.",
+  "asrCalculation": "Asr-Berechnung",
+  "asrNote": "Standard (Schafiʿi, Maliki, Hanbali): Schattenlänge = 1× Gegenstand. Hanafi: Schattenlänge = 2× Gegenstand (spätere Asr-Zeit).",
+  "highLatitudeRule": "Hohe Breitengrade",
+  "highLatTwilight": "Dämmerungswinkel (empfohlen)",
+  "highLatMiddle": "Mitte der Nacht",
+  "highLatSeventh": "Siebtel der Nacht",
+  "highLatitudeNote": "Im Norden (z. B. Deutschland im Sommer) erreicht die Sonne nicht immer den Winkel für Fajr und Ischa. Diese Regel legt dann eine Ersatzberechnung fest.",
+  "adjustments": "Manuelle Anpassung",
+  "adjustmentsNote": "Verschiebt einzelne Zeiten um bis zu ±30 Minuten, z. B. um sie an deine Moschee anzupassen.",
+  "hijriAdjustment": "Hidschri-Datum anpassen",
+  "daysShort": "T.",
+  "minutesShort": "Min.",
+  "decrease": "Verringern",
+  "increase": "Erhöhen",
+  "methodMwl": "Muslimische Weltliga",
+  "methodTurkey": "Diyanet (Türkei)",
+  "methodEgypt": "Ägyptische Vermessungsbehörde",
+  "methodKarachi": "Universität Karachi",
+  "methodUmmAlQura": "Umm al-Qura (Mekka)",
+  "methodIsna": "ISNA (Nordamerika)",
+  "methodMoonsighting": "Moonsighting Committee",
+  "methodDubai": "Dubai",
+  "methodKuwait": "Kuwait",
+  "methodQatar": "Katar",
+  "methodSingapore": "Singapur (MUIS)",
+  "surahs": "Suren",
+  "juz": "Juz",
+  "bookmarks": "Lesezeichen",
+  "searchSurah": "Sure suchen (Name oder Nummer)",
+  "juzNumber": "Juz {n}",
+  "@juzNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "startsAt": "Beginnt bei {surah} {ref}",
+  "@startsAt": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "noBookmarks": "Noch keine Lesezeichen",
+  "noBookmarksBody": "Tippe beim Lesen auf das Lesezeichen-Symbol eines Verses.",
+  "meccan": "mekkanisch",
+  "medinan": "medinensisch",
+  "ayahCount": "{count, plural, =1{1 Vers} other{{count} Verse}}",
+  "@ayahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readerSettings": "Leseeinstellungen",
+  "previousSurah": "Vorherige Sure",
+  "nextSurah": "Nächste Sure",
+  "sajda": "Niederwerfung (Sadschda)",
+  "addBookmark": "Lesezeichen setzen",
+  "removeBookmark": "Lesezeichen entfernen",
+  "arabicFontSize": "Arabische Schriftgröße",
+  "showTransliteration": "Umschrift anzeigen",
+  "translation": "Übersetzung",
+  "translationAuto": "Wie App-Sprache",
+  "translationNone": "Keine Übersetzung",
+  "targetReached": "Ziel erreicht – möge Allah es annehmen.",
+  "resetCounterTitle": "Zähler zurücksetzen?",
+  "resetCounterBody": "Die aktuelle Sitzung wird im Verlauf gespeichert und der Zähler auf 0 gesetzt.",
+  "reset": "Zurücksetzen",
+  "target": "Ziel",
+  "noTarget": "Ohne Ziel",
+  "customTarget": "Eigenes Ziel",
+  "targetValue": "Ziel: {n}",
+  "@targetValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihTitle": "Tasbih",
+  "tasbihTapLabel": "Zählen, aktuell {count}",
+  "@tasbihTapLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vibration": "Vibration",
+  "last7Days": "Letzte 7 Tage",
+  "sessionHistory": "Verlauf",
+  "clear": "Leeren",
+  "noSessions": "Noch keine abgeschlossenen Sitzungen.",
+  "tasbihSourceNote": "Nach jedem Gebet je 33× Subḥāna-llāh, Al-ḥamdu li-llāh und Allāhu akbar – überliefert u. a. in Sahih Muslim 597.",
+  "dhikrSubhanallah": "Gepriesen sei Allah.",
+  "dhikrAlhamdulillah": "Alles Lob gebührt Allah.",
+  "dhikrAllahuakbar": "Allah ist größer.",
+  "dhikrLailahaillallah": "Es gibt keinen Gott außer Allah.",
+  "dhikrAstaghfirullah": "Ich bitte Allah um Vergebung.",
+  "dhikrSubhanallahWabihamdihi": "Gepriesen sei Allah, und Ihm gebührt das Lob.",
+  "dhikrLahawla": "Es gibt keine Macht und keine Kraft außer durch Allah.",
+  "dhikrSalawat": "O Allah, segne Muhammad.",
+  "available": "Verfügbar",
+  "inPreparation": "In Vorbereitung",
+  "inPreparationNote": "Diese Module werden mit geprüften Quellen erstellt und erscheinen, sobald sie fertig sind.",
+  "phase": "Phase {n}",
+  "@phase": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "moduleWudu": "Wudu (Waschung)",
+  "moduleLearnPrayer": "Beten lernen",
+  "moduleDuas": "Duas & Dhikr",
+  "moduleIslamBasics": "Islam lernen",
+  "moduleRamadan": "Ramadan-Center",
+  "moduleChildren": "Kinder-Modus",
+  "moduleAi": "SIRAJ AI",
+  "themeNatural": "Natural",
+  "themeNight": "Nacht",
+  "themeHeritage": "Heritage",
+  "themeNaturalDesc": "Elfenbein, Salbeigrün und Terrakotta – hell und ruhig.",
+  "themeNightDesc": "Nachtblau, Lavendel und Silber – angenehm zum Lesen bei Nacht.",
+  "themeHeritageDesc": "Sand, Olivgrün, Erdbraun und mattes Gold – traditionell.",
+  "appearance": "Design",
+  "autoTheme": "Automatischer Wechsel",
+  "autoThemeOff": "Aus",
+  "autoThemeSystem": "Mit Systemeinstellung",
+  "autoThemeSystemDesc": "Nacht-Design, wenn das Gerät im Dunkelmodus ist.",
+  "autoThemePrayer": "Nach Gebetszeiten",
+  "autoThemePrayerDesc": "Nacht-Design von Maghrib bis Sonnenaufgang.",
+  "autoThemePrayerNeedsLocation": "Benötigt einen Standort für Gebetszeiten.",
+  "autoThemeNote": "Außerhalb der Nachtzeit bleibt dein gewähltes Design aktiv.",
+  "yourName": "Dein Name",
+  "yourNameHint": "Wie sollen wir dich begrüßen?",
+  "addYourName": "Namen hinzufügen",
+  "localProfileNote": "Lokal auf diesem Gerät gespeichert",
+  "cloudAccountNotConnected": "Cloud-Konto & Synchronisierung: Das Supabase-Backend ist noch nicht verbunden (Phase 8). Alle Daten bleiben bis dahin auf diesem Gerät.",
+  "language": "Sprache",
+  "systemLanguage": "Gerätesprache",
+  "notSet": "Nicht festgelegt",
+  "customizeHome": "Startseite anpassen",
+  "privacyAndData": "Datenschutz & Daten",
+  "privacySubtitle": "Export und Löschung deiner Daten",
+  "sourcesTitle": "Quellen & Lizenzen",
+  "sourcesSubtitle": "Herkunft aller religiösen Inhalte",
+  "hijriAndGregorian": "Hidschri- & gregorianisches Datum",
+  "shortcuts": "Schnellzugriffe",
+  "exportData": "Daten exportieren",
+  "exportDataDesc": "Alle gespeicherten Daten als JSON (DSGVO Art. 20)",
+  "deleteAllData": "Alle Daten löschen",
+  "deleteAllDataDesc": "Entfernt alle SIRAJ-Daten von diesem Gerät (DSGVO Art. 17)",
+  "deleteAllDataBody": "Name, Standort, Einstellungen, Lesezeichen, Lesefortschritt und Tasbih-Verlauf werden unwiderruflich gelöscht.",
+  "delete": "Löschen",
+  "dataDeleted": "Alle Daten wurden gelöscht.",
+  "close": "Schließen",
+  "copy": "Kopieren",
+  "copied": "In die Zwischenablage kopiert",
+  "privacyLocalTitle": "Deine Daten bleiben auf deinem Gerät",
+  "privacyLocalBody": "SIRAJ speichert Name, Einstellungen, Standort, Lesefortschritt, Lesezeichen und Tasbih-Statistiken nur lokal. Es gibt kein Tracking und keine Werbung. Deine religiöse Aktivität wird niemals öffentlich angezeigt.",
+  "sourcesIntro": "SIRAJ zeigt religiöse Inhalte nur aus nachvollziehbaren Quellen. Der Qurantext wird niemals durch KI erzeugt oder verändert.",
+  "quranText": "Qurantext & Übersetzungen",
+  "transliteration": "Umschrift",
+  "quranIntegrityNote": "Alle Quran-Dateien sind mit SHA-256-Prüfsummen versiegelt; automatisierte Tests verhindern jede Veränderung.",
+  "otherSources": "Weitere Quellen",
+  "prayerTimes": "Gebetszeiten",
+  "hijriCalendar": "Hidschri-Kalender",
+  "religiousDisclaimer": "Übersetzungen geben die Bedeutung wieder und ersetzen nicht den arabischen Originaltext. Bei Fragen zu religiösen Urteilen wende dich an qualifizierte Gelehrte."
+}
