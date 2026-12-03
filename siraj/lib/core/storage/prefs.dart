@@ -44,6 +44,8 @@ abstract final class PrefKeys {
   static const tafsirEditions = '${kPrefsPrefix}tafsir.editions';
   static const audioMarks = '${kPrefsPrefix}audio.marks';
   static const studyCapacity = '${kPrefsPrefix}study.capacity';
+  /// Last server-signed SIRAJ Pro entitlement (see pro_entitlement.dart).
+  static const proEntitlement = '${kPrefsPrefix}pro.entitlement';
 }
 
 /// Reads a JSON map stored under [key]; returns null if absent or corrupt.

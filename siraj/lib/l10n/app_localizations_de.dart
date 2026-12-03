@@ -2818,4 +2818,319 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get studioPrivacy =>
       'Aufnahmen werden nicht hochgeladen. „Alle Daten löschen“ entfernt sie ebenfalls. Im Browser gelten sie nur bis zum Neuladen.';
+
+  @override
+  String get proTitle => 'SIRAJ Pro';
+
+  @override
+  String get proTagline =>
+      'Unterstütze SIRAJ und erhalte zusätzliche Auswertungen für dein Lernen.';
+
+  @override
+  String get proFreeStays =>
+      'Alle bisherigen Funktionen bleiben kostenlos – Quran, Gebetszeiten, Duas, Hifz und Lernen.';
+
+  @override
+  String get proIncludes => 'In Pro enthalten';
+
+  @override
+  String get proFeatureStats =>
+      'Lernstatistik: Antworten und Trefferquote je Bereich über 12 Wochen';
+
+  @override
+  String get proFeatureSupport =>
+      'Du unterstützt die Weiterentwicklung und die fachliche Prüfung der Inhalte';
+
+  @override
+  String get proActive => 'Pro ist aktiv';
+
+  @override
+  String proRenewsOn(String date) {
+    return 'Verlängert sich am $date';
+  }
+
+  @override
+  String proEndsOn(String date) {
+    return 'Gekündigt – Pro bleibt bis $date aktiv';
+  }
+
+  @override
+  String get proPlanMonthly => 'Monatsabo';
+
+  @override
+  String get proPlanYearly => 'Jahresabo';
+
+  @override
+  String proPlanOther(String plan) {
+    return 'Abo ($plan)';
+  }
+
+  @override
+  String get proTestPurchase => 'Testkauf (Lizenztester)';
+
+  @override
+  String get proGrace =>
+      'Die letzte Zahlung ist fehlgeschlagen. Pro bleibt vorerst aktiv – bitte aktualisiere deine Zahlungsmethode in Google Play.';
+
+  @override
+  String get proOnHold =>
+      'Pro ist pausiert, weil die Zahlung fehlgeschlagen ist. Aktualisiere deine Zahlungsmethode in Google Play, dann wird Pro automatisch wieder aktiv.';
+
+  @override
+  String get proPending =>
+      'Die Zahlung ist noch ausstehend. Pro wird freigeschaltet, sobald Google Play die Zahlung bestätigt.';
+
+  @override
+  String get proExpired => 'Dein Pro-Abo ist abgelaufen.';
+
+  @override
+  String get proRevoked => 'Dieser Kauf wurde erstattet oder widerrufen.';
+
+  @override
+  String get proChoosePlan => 'Abo wählen';
+
+  @override
+  String get proSubscribe => 'Abonnieren';
+
+  @override
+  String get proRestore => 'Käufe wiederherstellen';
+
+  @override
+  String get proManage => 'Abo verwalten';
+
+  @override
+  String get proLoadingOffers => 'Angebote werden von Google Play geladen …';
+
+  @override
+  String get proNoOffers => 'Das Abo ist in Google Play noch nicht verfügbar.';
+
+  @override
+  String get proOffersError =>
+      'Die Angebote konnten nicht von Google Play geladen werden.';
+
+  @override
+  String get proRetry => 'Erneut versuchen';
+
+  @override
+  String proUnitShortDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: 'Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wochen',
+      one: 'Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: 'Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Jahre',
+      one: 'Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wochen',
+      one: '1 Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '1 Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Jahre',
+      one: '1 Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proPricePer(String price, String period) {
+    return '$price / $period';
+  }
+
+  @override
+  String proFreeFor(String duration) {
+    return '$duration kostenlos';
+  }
+
+  @override
+  String proIntroFor(String price, String period, String duration) {
+    return '$price / $period für $duration';
+  }
+
+  @override
+  String proThen(String price) {
+    return 'danach $price';
+  }
+
+  @override
+  String get proLegal =>
+      'Das Abo verlängert sich automatisch zum angezeigten Preis, bis du es kündigst. Kündigen kannst du jederzeit in Google Play unter „Abos“; Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv. Preise und Währung kommen direkt von Google Play.';
+
+  @override
+  String get proSignInNeeded =>
+      'Melde dich an, damit Pro deinem SIRAJ-Konto zugeordnet wird und auf anderen Geräten wiederhergestellt werden kann.';
+
+  @override
+  String get proSignIn => 'Anmelden';
+
+  @override
+  String get proNoBackend =>
+      'Diese App-Version wurde ohne Server gebaut. Pro ist hier nicht verfügbar; alle anderen Funktionen funktionieren offline.';
+
+  @override
+  String get proNotConfigured =>
+      'Pro ist in dieser App-Version noch nicht eingerichtet.';
+
+  @override
+  String get proAndroidOnly =>
+      'Pro kann derzeit nur in der Android-App über Google Play abgeschlossen werden. Ein bestehendes Abo gilt nach der Anmeldung auch hier.';
+
+  @override
+  String get proStoreUnavailable =>
+      'Google Play ist auf diesem Gerät nicht verfügbar.';
+
+  @override
+  String get proPhasePurchasing => 'Google Play wird geöffnet …';
+
+  @override
+  String get proPhaseVerifying => 'Kauf wird bei Google Play bestätigt …';
+
+  @override
+  String get proPhaseSuccess => 'Danke! SIRAJ Pro ist jetzt aktiv.';
+
+  @override
+  String get proPhaseCanceled => 'Kauf abgebrochen. Es wurde nichts berechnet.';
+
+  @override
+  String get proPhaseFailed => 'Der Kauf konnte nicht abgeschlossen werden.';
+
+  @override
+  String get proPhaseRestoring => 'Käufe werden wiederhergestellt …';
+
+  @override
+  String get proPhaseRestored => 'Pro wurde wiederhergestellt.';
+
+  @override
+  String get proPhaseRestoredNone => 'Kein aktives Pro-Abo gefunden.';
+
+  @override
+  String get proErrNetwork =>
+      'Keine Verbindung zum Server. Dein Kauf geht nicht verloren – SIRAJ prüft ihn beim nächsten Start erneut.';
+
+  @override
+  String get proErrOtherAccount =>
+      'Dieses Abo gehört zu einem anderen SIRAJ-Konto. Melde dich mit dem Konto an, mit dem du es abgeschlossen hast.';
+
+  @override
+  String proErrCode(String code) {
+    return 'Fehlercode: $code';
+  }
+
+  @override
+  String proOffline(String date) {
+    return 'Offline – zuletzt bestätigt am $date';
+  }
+
+  @override
+  String get proStatusError =>
+      'Der Pro-Status konnte gerade nicht geprüft werden.';
+
+  @override
+  String get proLocked => 'Diese Funktion gehört zu SIRAJ Pro.';
+
+  @override
+  String get proLearnMore => 'SIRAJ Pro ansehen';
+
+  @override
+  String get proProfileSubtitle => 'Lernstatistik und Unterstützung';
+
+  @override
+  String get proAccountDeleteWarning =>
+      'Hinweis: Ein laufendes Google-Play-Abo wird durch das Löschen des Kontos nicht gekündigt. Kündige es vorher unter „Abo verwalten“.';
+
+  @override
+  String get statsTitle => 'Lernstatistik';
+
+  @override
+  String get statsDesc =>
+      'Deine Antworten der letzten 12 Wochen aus Hifz, Duas, Wörtern, Challenge und Prüfung. Die Daten bleiben auf diesem Gerät.';
+
+  @override
+  String get statsWeekly => 'Antworten pro Woche';
+
+  @override
+  String get statsByArea => 'Nach Bereich (12 Wochen)';
+
+  @override
+  String get statsNoData => 'Noch keine Antworten in den letzten 12 Wochen.';
+
+  @override
+  String statsAreaLine(int answers, int rate) {
+    return '$answers Antworten · $rate % richtig';
+  }
+
+  @override
+  String statsWeekOf(String date, int answers) {
+    return 'Woche ab $date: $answers Antworten';
+  }
+
+  @override
+  String get statsKept => 'SIRAJ speichert die Antworten der letzten 90 Tage.';
 }

@@ -1598,5 +1598,223 @@
   "studioPlayOwn": "Meine Aufnahme",
   "studioCompare": "Vergleichen: erst Rezitator, dann ich",
   "studioNoVerdict": "SIRAJ bewertet deine Rezitation nicht automatisch und gibt kein Tajweed-Urteil. Lass deine Rezitation von einer qualifizierten Lehrperson prüfen.",
-  "studioPrivacy": "Aufnahmen werden nicht hochgeladen. „Alle Daten löschen“ entfernt sie ebenfalls. Im Browser gelten sie nur bis zum Neuladen."
+  "studioPrivacy": "Aufnahmen werden nicht hochgeladen. „Alle Daten löschen“ entfernt sie ebenfalls. Im Browser gelten sie nur bis zum Neuladen.",
+  "proTitle": "SIRAJ Pro",
+  "proTagline": "Unterstütze SIRAJ und erhalte zusätzliche Auswertungen für dein Lernen.",
+  "proFreeStays": "Alle bisherigen Funktionen bleiben kostenlos – Quran, Gebetszeiten, Duas, Hifz und Lernen.",
+  "proIncludes": "In Pro enthalten",
+  "proFeatureStats": "Lernstatistik: Antworten und Trefferquote je Bereich über 12 Wochen",
+  "proFeatureSupport": "Du unterstützt die Weiterentwicklung und die fachliche Prüfung der Inhalte",
+  "proActive": "Pro ist aktiv",
+  "proRenewsOn": "Verlängert sich am {date}",
+  "@proRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proEndsOn": "Gekündigt – Pro bleibt bis {date} aktiv",
+  "@proEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proPlanMonthly": "Monatsabo",
+  "proPlanYearly": "Jahresabo",
+  "proPlanOther": "Abo ({plan})",
+  "@proPlanOther": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "proTestPurchase": "Testkauf (Lizenztester)",
+  "proGrace": "Die letzte Zahlung ist fehlgeschlagen. Pro bleibt vorerst aktiv – bitte aktualisiere deine Zahlungsmethode in Google Play.",
+  "proOnHold": "Pro ist pausiert, weil die Zahlung fehlgeschlagen ist. Aktualisiere deine Zahlungsmethode in Google Play, dann wird Pro automatisch wieder aktiv.",
+  "proPending": "Die Zahlung ist noch ausstehend. Pro wird freigeschaltet, sobald Google Play die Zahlung bestätigt.",
+  "proExpired": "Dein Pro-Abo ist abgelaufen.",
+  "proRevoked": "Dieser Kauf wurde erstattet oder widerrufen.",
+  "proChoosePlan": "Abo wählen",
+  "proSubscribe": "Abonnieren",
+  "proRestore": "Käufe wiederherstellen",
+  "proManage": "Abo verwalten",
+  "proLoadingOffers": "Angebote werden von Google Play geladen …",
+  "proNoOffers": "Das Abo ist in Google Play noch nicht verfügbar.",
+  "proOffersError": "Die Angebote konnten nicht von Google Play geladen werden.",
+  "proRetry": "Erneut versuchen",
+  "proUnitShortDay": "{count, plural, =1{Tag} other{{count} Tage}}",
+  "@proUnitShortDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proUnitShortWeek": "{count, plural, =1{Woche} other{{count} Wochen}}",
+  "@proUnitShortWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proUnitShortMonth": "{count, plural, =1{Monat} other{{count} Monate}}",
+  "@proUnitShortMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proUnitShortYear": "{count, plural, =1{Jahr} other{{count} Jahre}}",
+  "@proUnitShortYear": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proUnitDay": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+  "@proUnitDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proUnitWeek": "{count, plural, =1{1 Woche} other{{count} Wochen}}",
+  "@proUnitWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proUnitMonth": "{count, plural, =1{1 Monat} other{{count} Monate}}",
+  "@proUnitMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proUnitYear": "{count, plural, =1{1 Jahr} other{{count} Jahre}}",
+  "@proUnitYear": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proPricePer": "{price} / {period}",
+  "@proPricePer": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "proFreeFor": "{duration} kostenlos",
+  "@proFreeFor": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "proIntroFor": "{price} / {period} für {duration}",
+  "@proIntroFor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "proThen": "danach {price}",
+  "@proThen": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proLegal": "Das Abo verlängert sich automatisch zum angezeigten Preis, bis du es kündigst. Kündigen kannst du jederzeit in Google Play unter „Abos“; Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv. Preise und Währung kommen direkt von Google Play.",
+  "proSignInNeeded": "Melde dich an, damit Pro deinem SIRAJ-Konto zugeordnet wird und auf anderen Geräten wiederhergestellt werden kann.",
+  "proSignIn": "Anmelden",
+  "proNoBackend": "Diese App-Version wurde ohne Server gebaut. Pro ist hier nicht verfügbar; alle anderen Funktionen funktionieren offline.",
+  "proNotConfigured": "Pro ist in dieser App-Version noch nicht eingerichtet.",
+  "proAndroidOnly": "Pro kann derzeit nur in der Android-App über Google Play abgeschlossen werden. Ein bestehendes Abo gilt nach der Anmeldung auch hier.",
+  "proStoreUnavailable": "Google Play ist auf diesem Gerät nicht verfügbar.",
+  "proPhasePurchasing": "Google Play wird geöffnet …",
+  "proPhaseVerifying": "Kauf wird bei Google Play bestätigt …",
+  "proPhaseSuccess": "Danke! SIRAJ Pro ist jetzt aktiv.",
+  "proPhaseCanceled": "Kauf abgebrochen. Es wurde nichts berechnet.",
+  "proPhaseFailed": "Der Kauf konnte nicht abgeschlossen werden.",
+  "proPhaseRestoring": "Käufe werden wiederhergestellt …",
+  "proPhaseRestored": "Pro wurde wiederhergestellt.",
+  "proPhaseRestoredNone": "Kein aktives Pro-Abo gefunden.",
+  "proErrNetwork": "Keine Verbindung zum Server. Dein Kauf geht nicht verloren – SIRAJ prüft ihn beim nächsten Start erneut.",
+  "proErrOtherAccount": "Dieses Abo gehört zu einem anderen SIRAJ-Konto. Melde dich mit dem Konto an, mit dem du es abgeschlossen hast.",
+  "proErrCode": "Fehlercode: {code}",
+  "@proErrCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "proOffline": "Offline – zuletzt bestätigt am {date}",
+  "@proOffline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proStatusError": "Der Pro-Status konnte gerade nicht geprüft werden.",
+  "proLocked": "Diese Funktion gehört zu SIRAJ Pro.",
+  "proLearnMore": "SIRAJ Pro ansehen",
+  "proProfileSubtitle": "Lernstatistik und Unterstützung",
+  "proAccountDeleteWarning": "Hinweis: Ein laufendes Google-Play-Abo wird durch das Löschen des Kontos nicht gekündigt. Kündige es vorher unter „Abo verwalten“.",
+  "statsTitle": "Lernstatistik",
+  "statsDesc": "Deine Antworten der letzten 12 Wochen aus Hifz, Duas, Wörtern, Challenge und Prüfung. Die Daten bleiben auf diesem Gerät.",
+  "statsWeekly": "Antworten pro Woche",
+  "statsByArea": "Nach Bereich (12 Wochen)",
+  "statsNoData": "Noch keine Antworten in den letzten 12 Wochen.",
+  "statsAreaLine": "{answers} Antworten · {rate} % richtig",
+  "@statsAreaLine": {
+    "placeholders": {
+      "answers": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "statsWeekOf": "Woche ab {date}: {answers} Antworten",
+  "@statsWeekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "answers": {
+        "type": "int"
+      }
+    }
+  },
+  "statsKept": "SIRAJ speichert die Antworten der letzten 90 Tage."
 }

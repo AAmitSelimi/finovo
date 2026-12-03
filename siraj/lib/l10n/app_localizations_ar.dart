@@ -2777,4 +2777,314 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get studioPrivacy =>
       'لا تُرفع التسجيلات أبدًا، ويحذفها «حذف كل البيانات» أيضًا. في المتصفح تبقى حتى إعادة التحميل فقط.';
+
+  @override
+  String get proTitle => 'سراج برو';
+
+  @override
+  String get proTagline => 'ادعم سراج واحصل على تحليلات إضافية لتعلّمك.';
+
+  @override
+  String get proFreeStays =>
+      'كل ما هو مجاني يبقى مجانيًا: القرآن ومواقيت الصلاة والأدعية والحفظ والتعلّم.';
+
+  @override
+  String get proIncludes => 'ما يتضمنه برو';
+
+  @override
+  String get proFeatureStats =>
+      'إحصاءات التعلّم: الإجابات ونسبة الصواب لكل مجال خلال 12 أسبوعًا';
+
+  @override
+  String get proFeatureSupport =>
+      'تدعم تطوير التطبيق والمراجعة العلمية للمحتوى';
+
+  @override
+  String get proActive => 'برو مفعّل';
+
+  @override
+  String proRenewsOn(String date) {
+    return 'يتجدد في $date';
+  }
+
+  @override
+  String proEndsOn(String date) {
+    return 'أُلغي – يبقى برو مفعّلًا حتى $date';
+  }
+
+  @override
+  String get proPlanMonthly => 'اشتراك شهري';
+
+  @override
+  String get proPlanYearly => 'اشتراك سنوي';
+
+  @override
+  String proPlanOther(String plan) {
+    return 'اشتراك ($plan)';
+  }
+
+  @override
+  String get proTestPurchase => 'شراء تجريبي (مختبِر ترخيص)';
+
+  @override
+  String get proGrace =>
+      'فشلت آخر عملية دفع. يبقى برو مفعّلًا مؤقتًا، يرجى تحديث طريقة الدفع في Google Play.';
+
+  @override
+  String get proOnHold =>
+      'برو معلّق بسبب فشل الدفع. حدّث طريقة الدفع في Google Play وسيُعاد تفعيل برو تلقائيًا.';
+
+  @override
+  String get proPending =>
+      'الدفع ما زال معلّقًا. سيُفعَّل برو بمجرد أن يؤكد Google Play الدفع.';
+
+  @override
+  String get proExpired => 'انتهى اشتراك برو الخاص بك.';
+
+  @override
+  String get proRevoked => 'تم استرداد هذا الشراء أو إلغاؤه.';
+
+  @override
+  String get proChoosePlan => 'اختر اشتراكًا';
+
+  @override
+  String get proSubscribe => 'اشترك';
+
+  @override
+  String get proRestore => 'استعادة المشتريات';
+
+  @override
+  String get proManage => 'إدارة الاشتراك';
+
+  @override
+  String get proLoadingOffers => 'جارٍ تحميل العروض من Google Play …';
+
+  @override
+  String get proNoOffers => 'الاشتراك غير متاح بعد في Google Play.';
+
+  @override
+  String get proOffersError => 'تعذّر تحميل العروض من Google Play.';
+
+  @override
+  String get proRetry => 'أعد المحاولة';
+
+  @override
+  String proUnitShortDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      one: 'يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسابيع',
+      one: 'أسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أشهر',
+      one: 'شهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سنوات',
+      one: 'سنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسابيع',
+      one: 'أسبوع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أشهر',
+      one: 'شهر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سنوات',
+      one: 'سنة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proPricePer(String price, String period) {
+    return '$price / $period';
+  }
+
+  @override
+  String proFreeFor(String duration) {
+    return '$duration مجانًا';
+  }
+
+  @override
+  String proIntroFor(String price, String period, String duration) {
+    return '$price / $period لمدة $duration';
+  }
+
+  @override
+  String proThen(String price) {
+    return 'ثم $price';
+  }
+
+  @override
+  String get proLegal =>
+      'يتجدد الاشتراك تلقائيًا بالسعر المعروض حتى تلغيه. يمكنك الإلغاء في أي وقت من Google Play ضمن «الاشتراكات»، ويبقى برو مفعّلًا حتى نهاية الفترة المدفوعة. الأسعار والعملة مأخوذة مباشرة من Google Play.';
+
+  @override
+  String get proSignInNeeded =>
+      'سجّل الدخول ليرتبط برو بحساب سراج الخاص بك ويمكن استعادته على أجهزة أخرى.';
+
+  @override
+  String get proSignIn => 'تسجيل الدخول';
+
+  @override
+  String get proNoBackend =>
+      'بُني هذا الإصدار دون خادم. برو غير متاح هنا، وكل الميزات الأخرى تعمل دون اتصال.';
+
+  @override
+  String get proNotConfigured => 'لم يتم إعداد برو في هذا الإصدار بعد.';
+
+  @override
+  String get proAndroidOnly =>
+      'يمكن حاليًا الاشتراك في برو فقط من تطبيق أندرويد عبر Google Play. ويسري الاشتراك القائم هنا أيضًا بعد تسجيل الدخول.';
+
+  @override
+  String get proStoreUnavailable => 'Google Play غير متاح على هذا الجهاز.';
+
+  @override
+  String get proPhasePurchasing => 'جارٍ فتح Google Play …';
+
+  @override
+  String get proPhaseVerifying => 'جارٍ تأكيد الشراء لدى Google Play …';
+
+  @override
+  String get proPhaseSuccess => 'شكرًا لك! سراج برو مفعّل الآن.';
+
+  @override
+  String get proPhaseCanceled => 'أُلغي الشراء. لم يتم خصم أي مبلغ.';
+
+  @override
+  String get proPhaseFailed => 'تعذّر إتمام الشراء.';
+
+  @override
+  String get proPhaseRestoring => 'جارٍ استعادة المشتريات …';
+
+  @override
+  String get proPhaseRestored => 'تمت استعادة برو.';
+
+  @override
+  String get proPhaseRestoredNone => 'لم يُعثر على اشتراك برو فعّال.';
+
+  @override
+  String get proErrNetwork =>
+      'لا يوجد اتصال بالخادم. لن يضيع شراؤك، وسيتحقق سراج منه عند التشغيل التالي.';
+
+  @override
+  String get proErrOtherAccount =>
+      'هذا الاشتراك يخص حساب سراج آخر. سجّل الدخول بالحساب الذي اشتركت به.';
+
+  @override
+  String proErrCode(String code) {
+    return 'رمز الخطأ: $code';
+  }
+
+  @override
+  String proOffline(String date) {
+    return 'دون اتصال – آخر تأكيد في $date';
+  }
+
+  @override
+  String get proStatusError => 'تعذّر التحقق من حالة برو الآن.';
+
+  @override
+  String get proLocked => 'هذه الميزة جزء من سراج برو.';
+
+  @override
+  String get proLearnMore => 'اطّلع على سراج برو';
+
+  @override
+  String get proProfileSubtitle => 'إحصاءات التعلّم والدعم';
+
+  @override
+  String get proAccountDeleteWarning =>
+      'تنبيه: حذف الحساب لا يلغي اشتراك Google Play الجاري. ألغِه أولًا من «إدارة الاشتراك».';
+
+  @override
+  String get statsTitle => 'إحصاءات التعلّم';
+
+  @override
+  String get statsDesc =>
+      'إجاباتك في آخر 12 أسبوعًا من الحفظ والأدعية والكلمات والتحدي والاختبار. تبقى البيانات على هذا الجهاز.';
+
+  @override
+  String get statsWeekly => 'الإجابات في كل أسبوع';
+
+  @override
+  String get statsByArea => 'حسب المجال (12 أسبوعًا)';
+
+  @override
+  String get statsNoData => 'لا توجد إجابات في آخر 12 أسبوعًا بعد.';
+
+  @override
+  String statsAreaLine(int answers, int rate) {
+    return '$answers إجابة · $rate٪ صحيحة';
+  }
+
+  @override
+  String statsWeekOf(String date, int answers) {
+    return 'أسبوع $date: $answers إجابة';
+  }
+
+  @override
+  String get statsKept => 'يحفظ سراج إجابات آخر 90 يومًا.';
 }

@@ -2797,4 +2797,319 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get studioPrivacy =>
       'Regjistrimet nuk ngarkohen kurrë. “Fshi të gjitha të dhënat” i heq edhe ato. Në shfletues zgjasin deri në rifreskim.';
+
+  @override
+  String get proTitle => 'SIRAJ Pro';
+
+  @override
+  String get proTagline =>
+      'Mbështet SIRAJ dhe merr analiza shtesë për mësimin tënd.';
+
+  @override
+  String get proFreeStays =>
+      'Gjithçka falas mbetet falas – Kurani, kohët e namazit, lutjet, hifzi dhe mësimi.';
+
+  @override
+  String get proIncludes => 'Përfshihet në Pro';
+
+  @override
+  String get proFeatureStats =>
+      'Statistika e mësimit: përgjigjet dhe saktësia sipas fushës për 12 javë';
+
+  @override
+  String get proFeatureSupport =>
+      'Mbështet zhvillimin e mëtejshëm dhe shqyrtimin shkencor të përmbajtjes';
+
+  @override
+  String get proActive => 'Pro është aktiv';
+
+  @override
+  String proRenewsOn(String date) {
+    return 'Rinovohet më $date';
+  }
+
+  @override
+  String proEndsOn(String date) {
+    return 'Anuluar – Pro mbetet aktiv deri më $date';
+  }
+
+  @override
+  String get proPlanMonthly => 'Abonim mujor';
+
+  @override
+  String get proPlanYearly => 'Abonim vjetor';
+
+  @override
+  String proPlanOther(String plan) {
+    return 'Abonim ($plan)';
+  }
+
+  @override
+  String get proTestPurchase => 'Blerje provë (testues licence)';
+
+  @override
+  String get proGrace =>
+      'Pagesa e fundit dështoi. Pro mbetet aktiv për momentin – përditëso mënyrën e pagesës në Google Play.';
+
+  @override
+  String get proOnHold =>
+      'Pro është pezulluar sepse pagesa dështoi. Përditëso mënyrën e pagesës në Google Play dhe Pro aktivizohet sërish automatikisht.';
+
+  @override
+  String get proPending =>
+      'Pagesa është ende në pritje. Pro zhbllokohet sapo Google Play ta konfirmojë.';
+
+  @override
+  String get proExpired => 'Abonimi yt Pro ka skaduar.';
+
+  @override
+  String get proRevoked => 'Kjo blerje u rimbursua ose u revokua.';
+
+  @override
+  String get proChoosePlan => 'Zgjidh abonimin';
+
+  @override
+  String get proSubscribe => 'Abonohu';
+
+  @override
+  String get proRestore => 'Rikthe blerjet';
+
+  @override
+  String get proManage => 'Menaxho abonimin';
+
+  @override
+  String get proLoadingOffers => 'Po ngarkohen ofertat nga Google Play …';
+
+  @override
+  String get proNoOffers =>
+      'Abonimi ende nuk është i disponueshëm në Google Play.';
+
+  @override
+  String get proOffersError =>
+      'Ofertat nuk mund të ngarkoheshin nga Google Play.';
+
+  @override
+  String get proRetry => 'Provo përsëri';
+
+  @override
+  String proUnitShortDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ditë',
+      one: 'ditë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count javë',
+      one: 'javë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count muaj',
+      one: 'muaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vite',
+      one: 'vit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ditë',
+      one: '1 ditë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count javë',
+      one: '1 javë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count muaj',
+      one: '1 muaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vite',
+      one: '1 vit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proPricePer(String price, String period) {
+    return '$price / $period';
+  }
+
+  @override
+  String proFreeFor(String duration) {
+    return '$duration falas';
+  }
+
+  @override
+  String proIntroFor(String price, String period, String duration) {
+    return '$price / $period për $duration';
+  }
+
+  @override
+  String proThen(String price) {
+    return 'pastaj $price';
+  }
+
+  @override
+  String get proLegal =>
+      'Abonimi rinovohet automatikisht me çmimin e treguar derisa ta anulosh. Mund ta anulosh kurdo në Google Play te “Abonimet”; Pro mbetet aktiv deri në fund të periudhës së paguar. Çmimet dhe monedha vijnë drejtpërdrejt nga Google Play.';
+
+  @override
+  String get proSignInNeeded =>
+      'Hyr që Pro të lidhet me llogarinë tënde SIRAJ dhe të rikthehet në pajisje të tjera.';
+
+  @override
+  String get proSignIn => 'Hyr';
+
+  @override
+  String get proNoBackend =>
+      'Ky version u ndërtua pa server. Pro nuk është i disponueshëm këtu; të gjitha funksionet e tjera punojnë pa internet.';
+
+  @override
+  String get proNotConfigured =>
+      'Pro ende nuk është konfiguruar në këtë version.';
+
+  @override
+  String get proAndroidOnly =>
+      'Pro aktualisht mund të blihet vetëm në aplikacionin Android përmes Google Play. Një abonim ekzistues vlen edhe këtu pas hyrjes.';
+
+  @override
+  String get proStoreUnavailable =>
+      'Google Play nuk është i disponueshëm në këtë pajisje.';
+
+  @override
+  String get proPhasePurchasing => 'Po hapet Google Play …';
+
+  @override
+  String get proPhaseVerifying => 'Blerja po konfirmohet me Google Play …';
+
+  @override
+  String get proPhaseSuccess => 'Faleminderit! SIRAJ Pro tani është aktiv.';
+
+  @override
+  String get proPhaseCanceled => 'Blerja u anulua. Nuk u tarifua asgjë.';
+
+  @override
+  String get proPhaseFailed => 'Blerja nuk mund të përfundohej.';
+
+  @override
+  String get proPhaseRestoring => 'Po rikthehen blerjet …';
+
+  @override
+  String get proPhaseRestored => 'Pro u rikthye.';
+
+  @override
+  String get proPhaseRestoredNone => 'Nuk u gjet asnjë abonim aktiv Pro.';
+
+  @override
+  String get proErrNetwork =>
+      'Nuk ka lidhje me serverin. Blerja jote nuk humbet – SIRAJ e kontrollon sërish në nisjen e ardhshme.';
+
+  @override
+  String get proErrOtherAccount =>
+      'Ky abonim i përket një llogarie tjetër SIRAJ. Hyr me llogarinë me të cilën u abonove.';
+
+  @override
+  String proErrCode(String code) {
+    return 'Kodi i gabimit: $code';
+  }
+
+  @override
+  String proOffline(String date) {
+    return 'Pa internet – konfirmuar së fundi më $date';
+  }
+
+  @override
+  String get proStatusError => 'Statusi Pro nuk mund të kontrollohej tani.';
+
+  @override
+  String get proLocked => 'Ky funksion është pjesë e SIRAJ Pro.';
+
+  @override
+  String get proLearnMore => 'Shiko SIRAJ Pro';
+
+  @override
+  String get proProfileSubtitle => 'Statistika e mësimit dhe mbështetje';
+
+  @override
+  String get proAccountDeleteWarning =>
+      'Shënim: fshirja e llogarisë nuk e anulon abonimin aktiv në Google Play. Anuloje më parë te “Menaxho abonimin”.';
+
+  @override
+  String get statsTitle => 'Statistika e mësimit';
+
+  @override
+  String get statsDesc =>
+      'Përgjigjet e tua të 12 javëve të fundit nga hifzi, lutjet, fjalët, sfida dhe provimi. Të dhënat mbeten në këtë pajisje.';
+
+  @override
+  String get statsWeekly => 'Përgjigje në javë';
+
+  @override
+  String get statsByArea => 'Sipas fushës (12 javë)';
+
+  @override
+  String get statsNoData => 'Ende asnjë përgjigje në 12 javët e fundit.';
+
+  @override
+  String statsAreaLine(int answers, int rate) {
+    return '$answers përgjigje · $rate % të sakta';
+  }
+
+  @override
+  String statsWeekOf(String date, int answers) {
+    return 'Java nga $date: $answers përgjigje';
+  }
+
+  @override
+  String get statsKept => 'SIRAJ ruan përgjigjet e 90 ditëve të fundit.';
 }

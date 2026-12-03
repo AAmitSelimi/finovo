@@ -2,6 +2,6 @@
   "name": "siraj-db-tests",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node rls_test.mjs && node sync_test.mjs" },
+  "scripts": { "test": "node rls_test.mjs && node sync_test.mjs && node billing_db_test.mjs && node --experimental-strip-types --no-warnings billing_edge_test.mjs" },
   "devDependencies": { "@electric-sql/pglite": "0.3.16" }
 }

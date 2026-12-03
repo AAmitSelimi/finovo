@@ -9,6 +9,8 @@ import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/theme_controller.dart';
 import 'features/notifications/notification_scheduler.dart';
+import 'features/pro/pro_billing.dart';
+import 'features/pro/pro_entitlement.dart';
 
 class SirajApp extends ConsumerStatefulWidget {
   const SirajApp({super.key});
@@ -31,6 +33,12 @@ class _SirajAppState extends ConsumerState<SirajApp> with WidgetsBindingObserver
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Picks up renewals, cancellations and refunds while the app was away.
+    if (state == AppLifecycleState.resumed) ref.read(entitlementProvider.notifier).refresh();
+  }
+
+  @override
   void didChangePlatformBrightness() {
     ref.read(platformBrightnessProvider.notifier)
         .set(WidgetsBinding.instance.platformDispatcher.platformBrightness);
@@ -42,6 +50,7 @@ class _SirajAppState extends ConsumerState<SirajApp> with WidgetsBindingObserver
     final tokens = SirajTokens.of(themeId);
     final chosenLocale = ref.watch(localeProvider);
     ref.watch(notificationSchedulerProvider);
+    ref.watch(proBootstrapProvider);
     return MaterialApp.router(
       title: 'SIRAJ',
       debugShowCheckedModeBanner: false,

@@ -22,7 +22,7 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build web --release --no-web-resources-cdn --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+      - run: flutter build web --release --no-web-resources-cdn --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} --dart-define=ENTITLEMENT_PUBLIC_KEY=${{ secrets.ENTITLEMENT_PUBLIC_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: siraj-web
@@ -46,14 +46,35 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)" --licenses > /dev/null || true
       - run: flutter pub get
-      # Signed with the debug key (no release keystore yet) – installable for testing.
+      # Upload key for Google Play, only when the repository secrets exist;
+      # otherwise the APK is signed with the debug key (installable for testing).
+      - name: Upload key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/upload.jks
+            printf 'storeFile=upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+            echo "SIGNED=1" >> "$GITHUB_ENV"
+          fi
       # Supabase is optional: without these repository secrets the app runs offline and says so.
-      - run: flutter build apk --release --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+      - run: flutter build apk --release --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} --dart-define=ENTITLEMENT_PUBLIC_KEY=${{ secrets.ENTITLEMENT_PUBLIC_KEY }}
       - run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/SIRAJ.apk
       - uses: actions/upload-artifact@v4
         with:
           name: SIRAJ-apk
           path: siraj/build/app/outputs/flutter-apk/SIRAJ.apk
+      # App bundle for the Play Console (internal testing track), only with the upload key.
+      - if: env.SIGNED == '1'
+        run: flutter build appbundle --release --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} --dart-define=ENTITLEMENT_PUBLIC_KEY=${{ secrets.ENTITLEMENT_PUBLIC_KEY }}
+      - if: env.SIGNED == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIRAJ-aab
+          path: siraj/build/app/outputs/bundle/release/app-release.aab
 
   database:
     runs-on: ubuntu-latest

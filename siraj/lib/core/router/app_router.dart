@@ -32,6 +32,8 @@ import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/prayer/presentation/qibla_screen.dart';
 import '../../features/account/account_screen.dart';
 import '../../features/calendar/calendar_screen.dart';
+import '../../features/pro/learning_stats.dart';
+import '../../features/pro/pro_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
@@ -71,6 +73,7 @@ abstract final class Routes {
   static String topic(String id) => '/lernen/themen/$id';
   static const challenge = '/lernen/challenge';
   static const studyPlan = '/lernen/plan';
+  static const learningStats = '/lernen/statistik';
   static const prayer = '/gebet';
   static const prayerLocation = '/gebet/location';
   static const prayerSettings = '/gebet/settings';
@@ -105,6 +108,7 @@ abstract final class Routes {
   static const privacy = '/profil/privacy';
   static const sources = '/profil/sources';
   static const account = '/profil/account';
+  static const pro = '/profil/pro';
   static const journal = '/profil/journal';
   static const debts = '/profil/debts';
   static const sadaqah = '/profil/sadaqah';
@@ -256,6 +260,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
                 GoRoute(path: 'challenge', builder: (_, _) => const DailyChallengeScreen()),
                 GoRoute(path: 'plan', builder: (_, _) => const StudyPlanScreen()),
+                GoRoute(path: 'statistik', builder: (_, _) => const LearningStatsScreen()),
                 GoRoute(path: 'nawawi', builder: (_, _) => const NawawiScreen()),
                 GoRoute(path: 'prophets', builder: (_, _) => const ProphetsScreen()),
                 GoRoute(path: 'ramadan', builder: (_, _) => const RamadanScreen()),
@@ -275,6 +280,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
                 GoRoute(path: 'sources', builder: (_, _) => const SourcesScreen()),
                 GoRoute(path: 'account', builder: (_, _) => const AccountScreen()),
+                GoRoute(path: 'pro', builder: (_, _) => const ProScreen()),
                 GoRoute(path: 'journal', builder: (_, _) => const JournalScreen()),
                 GoRoute(path: 'debts', builder: (_, _) => const DebtsScreen()),
                 GoRoute(path: 'sadaqah', builder: (_, _) => const SadaqahScreen()),

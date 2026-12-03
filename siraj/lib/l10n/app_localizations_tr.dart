@@ -2785,4 +2785,290 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get studioPrivacy =>
       'Kayıtlar asla yüklenmez. “Tüm verileri sil” onları da kaldırır. Tarayıcıda yalnızca yenilemeye kadar kalır.';
+
+  @override
+  String get proTitle => 'SIRAJ Pro';
+
+  @override
+  String get proTagline => 'SIRAJ’ı destekle ve öğrenmen için ek analizler al.';
+
+  @override
+  String get proFreeStays =>
+      'Ücretsiz olan her şey ücretsiz kalır: Kur’an, namaz vakitleri, dualar, hıfz ve öğrenme.';
+
+  @override
+  String get proIncludes => 'Pro’ya dahil';
+
+  @override
+  String get proFeatureStats =>
+      'Öğrenme istatistiği: 12 hafta boyunca alan başına cevaplar ve doğruluk';
+
+  @override
+  String get proFeatureSupport =>
+      'Uygulamanın gelişimini ve içeriklerin ilmî incelemesini desteklersin';
+
+  @override
+  String get proActive => 'Pro etkin';
+
+  @override
+  String proRenewsOn(String date) {
+    return '$date tarihinde yenilenir';
+  }
+
+  @override
+  String proEndsOn(String date) {
+    return 'İptal edildi – Pro $date tarihine kadar etkin';
+  }
+
+  @override
+  String get proPlanMonthly => 'Aylık abonelik';
+
+  @override
+  String get proPlanYearly => 'Yıllık abonelik';
+
+  @override
+  String proPlanOther(String plan) {
+    return 'Abonelik ($plan)';
+  }
+
+  @override
+  String get proTestPurchase => 'Test satın alımı (lisans test kullanıcısı)';
+
+  @override
+  String get proGrace =>
+      'Son ödeme başarısız oldu. Pro şimdilik etkin – lütfen Google Play’de ödeme yöntemini güncelle.';
+
+  @override
+  String get proOnHold =>
+      'Ödeme başarısız olduğu için Pro beklemede. Google Play’de ödeme yöntemini güncelle, Pro otomatik olarak yeniden etkinleşir.';
+
+  @override
+  String get proPending =>
+      'Ödeme hâlâ beklemede. Google Play ödemeyi onayladığında Pro açılır.';
+
+  @override
+  String get proExpired => 'Pro aboneliğinin süresi doldu.';
+
+  @override
+  String get proRevoked => 'Bu satın alma iade edildi veya iptal edildi.';
+
+  @override
+  String get proChoosePlan => 'Abonelik seç';
+
+  @override
+  String get proSubscribe => 'Abone ol';
+
+  @override
+  String get proRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get proManage => 'Aboneliği yönet';
+
+  @override
+  String get proLoadingOffers => 'Teklifler Google Play’den yükleniyor …';
+
+  @override
+  String get proNoOffers => 'Abonelik henüz Google Play’de mevcut değil.';
+
+  @override
+  String get proOffersError => 'Teklifler Google Play’den yüklenemedi.';
+
+  @override
+  String get proRetry => 'Tekrar dene';
+
+  @override
+  String proUnitShortDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+      one: 'gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hafta',
+      one: 'hafta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ay',
+      one: 'ay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitShortYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yıl',
+      one: 'yıl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proUnitDay(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String proUnitWeek(int count) {
+    return '$count hafta';
+  }
+
+  @override
+  String proUnitMonth(int count) {
+    return '$count ay';
+  }
+
+  @override
+  String proUnitYear(int count) {
+    return '$count yıl';
+  }
+
+  @override
+  String proPricePer(String price, String period) {
+    return '$price / $period';
+  }
+
+  @override
+  String proFreeFor(String duration) {
+    return '$duration ücretsiz';
+  }
+
+  @override
+  String proIntroFor(String price, String period, String duration) {
+    return '$duration boyunca $price / $period';
+  }
+
+  @override
+  String proThen(String price) {
+    return 'sonra $price';
+  }
+
+  @override
+  String get proLegal =>
+      'Abonelik, iptal edene kadar gösterilen fiyattan otomatik olarak yenilenir. İstediğin zaman Google Play’de “Abonelikler” bölümünden iptal edebilirsin; Pro ödenen dönemin sonuna kadar etkin kalır. Fiyatlar ve para birimi doğrudan Google Play’den gelir.';
+
+  @override
+  String get proSignInNeeded =>
+      'Pro’nun SIRAJ hesabına bağlanması ve diğer cihazlarda geri yüklenebilmesi için giriş yap.';
+
+  @override
+  String get proSignIn => 'Giriş yap';
+
+  @override
+  String get proNoBackend =>
+      'Bu sürüm sunucusuz derlendi. Pro burada kullanılamaz; diğer tüm özellikler çevrimdışı çalışır.';
+
+  @override
+  String get proNotConfigured => 'Pro bu sürümde henüz yapılandırılmadı.';
+
+  @override
+  String get proAndroidOnly =>
+      'Pro şu anda yalnızca Android uygulamasında Google Play üzerinden alınabilir. Mevcut abonelik giriş yaptıktan sonra burada da geçerlidir.';
+
+  @override
+  String get proStoreUnavailable => 'Google Play bu cihazda kullanılamıyor.';
+
+  @override
+  String get proPhasePurchasing => 'Google Play açılıyor …';
+
+  @override
+  String get proPhaseVerifying => 'Satın alma Google Play ile doğrulanıyor …';
+
+  @override
+  String get proPhaseSuccess => 'Teşekkürler! SIRAJ Pro artık etkin.';
+
+  @override
+  String get proPhaseCanceled => 'Satın alma iptal edildi. Ücret alınmadı.';
+
+  @override
+  String get proPhaseFailed => 'Satın alma tamamlanamadı.';
+
+  @override
+  String get proPhaseRestoring => 'Satın alımlar geri yükleniyor …';
+
+  @override
+  String get proPhaseRestored => 'Pro geri yüklendi.';
+
+  @override
+  String get proPhaseRestoredNone => 'Etkin Pro aboneliği bulunamadı.';
+
+  @override
+  String get proErrNetwork =>
+      'Sunucuya bağlantı yok. Satın alman kaybolmaz – SIRAJ bir sonraki açılışta tekrar kontrol eder.';
+
+  @override
+  String get proErrOtherAccount =>
+      'Bu abonelik başka bir SIRAJ hesabına ait. Abone olduğun hesapla giriş yap.';
+
+  @override
+  String proErrCode(String code) {
+    return 'Hata kodu: $code';
+  }
+
+  @override
+  String proOffline(String date) {
+    return 'Çevrimdışı – son onay $date';
+  }
+
+  @override
+  String get proStatusError => 'Pro durumu şu anda kontrol edilemedi.';
+
+  @override
+  String get proLocked => 'Bu özellik SIRAJ Pro’ya dahildir.';
+
+  @override
+  String get proLearnMore => 'SIRAJ Pro’yu incele';
+
+  @override
+  String get proProfileSubtitle => 'Öğrenme istatistiği ve destek';
+
+  @override
+  String get proAccountDeleteWarning =>
+      'Not: Hesabı silmek devam eden Google Play aboneliğini iptal etmez. Önce “Aboneliği yönet” bölümünden iptal et.';
+
+  @override
+  String get statsTitle => 'Öğrenme istatistiği';
+
+  @override
+  String get statsDesc =>
+      'Son 12 haftadaki hıfz, dua, kelime, meydan okuma ve sınav cevapların. Veriler bu cihazda kalır.';
+
+  @override
+  String get statsWeekly => 'Haftalık cevaplar';
+
+  @override
+  String get statsByArea => 'Alana göre (12 hafta)';
+
+  @override
+  String get statsNoData => 'Son 12 haftada henüz cevap yok.';
+
+  @override
+  String statsAreaLine(int answers, int rate) {
+    return '$answers cevap · %$rate doğru';
+  }
+
+  @override
+  String statsWeekOf(String date, int answers) {
+    return '$date haftası: $answers cevap';
+  }
+
+  @override
+  String get statsKept => 'SIRAJ son 90 günün cevaplarını saklar.';
 }

@@ -8,6 +8,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/widgets/components.dart';
 import '../account/account_service.dart';
+import '../pro/pro_entitlement.dart';
 import '../prayer/data/prayer_providers.dart';
 import '../prayer/presentation/prayer_labels.dart';
 import 'profile_providers.dart';
@@ -97,6 +98,16 @@ class ProfileScreen extends ConsumerWidget {
                 ? l.accountOffline
                 : (ref.watch(authUserProvider).value?.email ?? l.accountSignedOut),
             Routes.account,
+          ),
+        ),
+        const SizedBox(height: SirajSpace.s),
+        SirajCard(
+          padding: EdgeInsets.zero,
+          child: tile(
+            ref.watch(isProProvider) ? Icons.workspace_premium : Icons.workspace_premium_outlined,
+            l.proTitle,
+            ref.watch(isProProvider) ? l.proActive : l.proProfileSubtitle,
+            Routes.pro,
           ),
         ),
         const SizedBox(height: SirajSpace.xl),

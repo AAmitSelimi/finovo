@@ -5001,6 +5001,426 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Aufnahmen werden nicht hochgeladen. „Alle Daten löschen“ entfernt sie ebenfalls. Im Browser gelten sie nur bis zum Neuladen.'**
   String get studioPrivacy;
+
+  /// No description provided for @proTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ Pro'**
+  String get proTitle;
+
+  /// No description provided for @proTagline.
+  ///
+  /// In de, this message translates to:
+  /// **'Unterstütze SIRAJ und erhalte zusätzliche Auswertungen für dein Lernen.'**
+  String get proTagline;
+
+  /// No description provided for @proFreeStays.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bisherigen Funktionen bleiben kostenlos – Quran, Gebetszeiten, Duas, Hifz und Lernen.'**
+  String get proFreeStays;
+
+  /// No description provided for @proIncludes.
+  ///
+  /// In de, this message translates to:
+  /// **'In Pro enthalten'**
+  String get proIncludes;
+
+  /// No description provided for @proFeatureStats.
+  ///
+  /// In de, this message translates to:
+  /// **'Lernstatistik: Antworten und Trefferquote je Bereich über 12 Wochen'**
+  String get proFeatureStats;
+
+  /// No description provided for @proFeatureSupport.
+  ///
+  /// In de, this message translates to:
+  /// **'Du unterstützt die Weiterentwicklung und die fachliche Prüfung der Inhalte'**
+  String get proFeatureSupport;
+
+  /// No description provided for @proActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Pro ist aktiv'**
+  String get proActive;
+
+  /// No description provided for @proRenewsOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Verlängert sich am {date}'**
+  String proRenewsOn(String date);
+
+  /// No description provided for @proEndsOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Gekündigt – Pro bleibt bis {date} aktiv'**
+  String proEndsOn(String date);
+
+  /// No description provided for @proPlanMonthly.
+  ///
+  /// In de, this message translates to:
+  /// **'Monatsabo'**
+  String get proPlanMonthly;
+
+  /// No description provided for @proPlanYearly.
+  ///
+  /// In de, this message translates to:
+  /// **'Jahresabo'**
+  String get proPlanYearly;
+
+  /// No description provided for @proPlanOther.
+  ///
+  /// In de, this message translates to:
+  /// **'Abo ({plan})'**
+  String proPlanOther(String plan);
+
+  /// No description provided for @proTestPurchase.
+  ///
+  /// In de, this message translates to:
+  /// **'Testkauf (Lizenztester)'**
+  String get proTestPurchase;
+
+  /// No description provided for @proGrace.
+  ///
+  /// In de, this message translates to:
+  /// **'Die letzte Zahlung ist fehlgeschlagen. Pro bleibt vorerst aktiv – bitte aktualisiere deine Zahlungsmethode in Google Play.'**
+  String get proGrace;
+
+  /// No description provided for @proOnHold.
+  ///
+  /// In de, this message translates to:
+  /// **'Pro ist pausiert, weil die Zahlung fehlgeschlagen ist. Aktualisiere deine Zahlungsmethode in Google Play, dann wird Pro automatisch wieder aktiv.'**
+  String get proOnHold;
+
+  /// No description provided for @proPending.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zahlung ist noch ausstehend. Pro wird freigeschaltet, sobald Google Play die Zahlung bestätigt.'**
+  String get proPending;
+
+  /// No description provided for @proExpired.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Pro-Abo ist abgelaufen.'**
+  String get proExpired;
+
+  /// No description provided for @proRevoked.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Kauf wurde erstattet oder widerrufen.'**
+  String get proRevoked;
+
+  /// No description provided for @proChoosePlan.
+  ///
+  /// In de, this message translates to:
+  /// **'Abo wählen'**
+  String get proChoosePlan;
+
+  /// No description provided for @proSubscribe.
+  ///
+  /// In de, this message translates to:
+  /// **'Abonnieren'**
+  String get proSubscribe;
+
+  /// No description provided for @proRestore.
+  ///
+  /// In de, this message translates to:
+  /// **'Käufe wiederherstellen'**
+  String get proRestore;
+
+  /// No description provided for @proManage.
+  ///
+  /// In de, this message translates to:
+  /// **'Abo verwalten'**
+  String get proManage;
+
+  /// No description provided for @proLoadingOffers.
+  ///
+  /// In de, this message translates to:
+  /// **'Angebote werden von Google Play geladen …'**
+  String get proLoadingOffers;
+
+  /// No description provided for @proNoOffers.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Abo ist in Google Play noch nicht verfügbar.'**
+  String get proNoOffers;
+
+  /// No description provided for @proOffersError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Angebote konnten nicht von Google Play geladen werden.'**
+  String get proOffersError;
+
+  /// No description provided for @proRetry.
+  ///
+  /// In de, this message translates to:
+  /// **'Erneut versuchen'**
+  String get proRetry;
+
+  /// No description provided for @proUnitShortDay.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{Tag} other{{count} Tage}}'**
+  String proUnitShortDay(int count);
+
+  /// No description provided for @proUnitShortWeek.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{Woche} other{{count} Wochen}}'**
+  String proUnitShortWeek(int count);
+
+  /// No description provided for @proUnitShortMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{Monat} other{{count} Monate}}'**
+  String proUnitShortMonth(int count);
+
+  /// No description provided for @proUnitShortYear.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{Jahr} other{{count} Jahre}}'**
+  String proUnitShortYear(int count);
+
+  /// No description provided for @proUnitDay.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Tag} other{{count} Tage}}'**
+  String proUnitDay(int count);
+
+  /// No description provided for @proUnitWeek.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Woche} other{{count} Wochen}}'**
+  String proUnitWeek(int count);
+
+  /// No description provided for @proUnitMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Monat} other{{count} Monate}}'**
+  String proUnitMonth(int count);
+
+  /// No description provided for @proUnitYear.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Jahr} other{{count} Jahre}}'**
+  String proUnitYear(int count);
+
+  /// No description provided for @proPricePer.
+  ///
+  /// In de, this message translates to:
+  /// **'{price} / {period}'**
+  String proPricePer(String price, String period);
+
+  /// No description provided for @proFreeFor.
+  ///
+  /// In de, this message translates to:
+  /// **'{duration} kostenlos'**
+  String proFreeFor(String duration);
+
+  /// No description provided for @proIntroFor.
+  ///
+  /// In de, this message translates to:
+  /// **'{price} / {period} für {duration}'**
+  String proIntroFor(String price, String period, String duration);
+
+  /// No description provided for @proThen.
+  ///
+  /// In de, this message translates to:
+  /// **'danach {price}'**
+  String proThen(String price);
+
+  /// No description provided for @proLegal.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Abo verlängert sich automatisch zum angezeigten Preis, bis du es kündigst. Kündigen kannst du jederzeit in Google Play unter „Abos“; Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv. Preise und Währung kommen direkt von Google Play.'**
+  String get proLegal;
+
+  /// No description provided for @proSignInNeeded.
+  ///
+  /// In de, this message translates to:
+  /// **'Melde dich an, damit Pro deinem SIRAJ-Konto zugeordnet wird und auf anderen Geräten wiederhergestellt werden kann.'**
+  String get proSignInNeeded;
+
+  /// No description provided for @proSignIn.
+  ///
+  /// In de, this message translates to:
+  /// **'Anmelden'**
+  String get proSignIn;
+
+  /// No description provided for @proNoBackend.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese App-Version wurde ohne Server gebaut. Pro ist hier nicht verfügbar; alle anderen Funktionen funktionieren offline.'**
+  String get proNoBackend;
+
+  /// No description provided for @proNotConfigured.
+  ///
+  /// In de, this message translates to:
+  /// **'Pro ist in dieser App-Version noch nicht eingerichtet.'**
+  String get proNotConfigured;
+
+  /// No description provided for @proAndroidOnly.
+  ///
+  /// In de, this message translates to:
+  /// **'Pro kann derzeit nur in der Android-App über Google Play abgeschlossen werden. Ein bestehendes Abo gilt nach der Anmeldung auch hier.'**
+  String get proAndroidOnly;
+
+  /// No description provided for @proStoreUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Google Play ist auf diesem Gerät nicht verfügbar.'**
+  String get proStoreUnavailable;
+
+  /// No description provided for @proPhasePurchasing.
+  ///
+  /// In de, this message translates to:
+  /// **'Google Play wird geöffnet …'**
+  String get proPhasePurchasing;
+
+  /// No description provided for @proPhaseVerifying.
+  ///
+  /// In de, this message translates to:
+  /// **'Kauf wird bei Google Play bestätigt …'**
+  String get proPhaseVerifying;
+
+  /// No description provided for @proPhaseSuccess.
+  ///
+  /// In de, this message translates to:
+  /// **'Danke! SIRAJ Pro ist jetzt aktiv.'**
+  String get proPhaseSuccess;
+
+  /// No description provided for @proPhaseCanceled.
+  ///
+  /// In de, this message translates to:
+  /// **'Kauf abgebrochen. Es wurde nichts berechnet.'**
+  String get proPhaseCanceled;
+
+  /// No description provided for @proPhaseFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kauf konnte nicht abgeschlossen werden.'**
+  String get proPhaseFailed;
+
+  /// No description provided for @proPhaseRestoring.
+  ///
+  /// In de, this message translates to:
+  /// **'Käufe werden wiederhergestellt …'**
+  String get proPhaseRestoring;
+
+  /// No description provided for @proPhaseRestored.
+  ///
+  /// In de, this message translates to:
+  /// **'Pro wurde wiederhergestellt.'**
+  String get proPhaseRestored;
+
+  /// No description provided for @proPhaseRestoredNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein aktives Pro-Abo gefunden.'**
+  String get proPhaseRestoredNone;
+
+  /// No description provided for @proErrNetwork.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung zum Server. Dein Kauf geht nicht verloren – SIRAJ prüft ihn beim nächsten Start erneut.'**
+  String get proErrNetwork;
+
+  /// No description provided for @proErrOtherAccount.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Abo gehört zu einem anderen SIRAJ-Konto. Melde dich mit dem Konto an, mit dem du es abgeschlossen hast.'**
+  String get proErrOtherAccount;
+
+  /// No description provided for @proErrCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehlercode: {code}'**
+  String proErrCode(String code);
+
+  /// No description provided for @proOffline.
+  ///
+  /// In de, this message translates to:
+  /// **'Offline – zuletzt bestätigt am {date}'**
+  String proOffline(String date);
+
+  /// No description provided for @proStatusError.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Pro-Status konnte gerade nicht geprüft werden.'**
+  String get proStatusError;
+
+  /// No description provided for @proLocked.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Funktion gehört zu SIRAJ Pro.'**
+  String get proLocked;
+
+  /// No description provided for @proLearnMore.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ Pro ansehen'**
+  String get proLearnMore;
+
+  /// No description provided for @proProfileSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Lernstatistik und Unterstützung'**
+  String get proProfileSubtitle;
+
+  /// No description provided for @proAccountDeleteWarning.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinweis: Ein laufendes Google-Play-Abo wird durch das Löschen des Kontos nicht gekündigt. Kündige es vorher unter „Abo verwalten“.'**
+  String get proAccountDeleteWarning;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Lernstatistik'**
+  String get statsTitle;
+
+  /// No description provided for @statsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Antworten der letzten 12 Wochen aus Hifz, Duas, Wörtern, Challenge und Prüfung. Die Daten bleiben auf diesem Gerät.'**
+  String get statsDesc;
+
+  /// No description provided for @statsWeekly.
+  ///
+  /// In de, this message translates to:
+  /// **'Antworten pro Woche'**
+  String get statsWeekly;
+
+  /// No description provided for @statsByArea.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Bereich (12 Wochen)'**
+  String get statsByArea;
+
+  /// No description provided for @statsNoData.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Antworten in den letzten 12 Wochen.'**
+  String get statsNoData;
+
+  /// No description provided for @statsAreaLine.
+  ///
+  /// In de, this message translates to:
+  /// **'{answers} Antworten · {rate} % richtig'**
+  String statsAreaLine(int answers, int rate);
+
+  /// No description provided for @statsWeekOf.
+  ///
+  /// In de, this message translates to:
+  /// **'Woche ab {date}: {answers} Antworten'**
+  String statsWeekOf(String date, int answers);
+
+  /// No description provided for @statsKept.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ speichert die Antworten der letzten 90 Tage.'**
+  String get statsKept;
 }
 
 class _AppLocalizationsDelegate

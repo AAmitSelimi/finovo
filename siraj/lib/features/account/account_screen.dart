@@ -189,7 +189,7 @@ class _SignedInState extends ConsumerState<_SignedIn> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l.deleteAccount),
-        content: Text(l.deleteAccountBody),
+        content: Text('${l.deleteAccountBody}\n\n${l.proAccountDeleteWarning}'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
           FilledButton(

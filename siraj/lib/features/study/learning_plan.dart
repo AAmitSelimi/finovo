@@ -170,14 +170,6 @@ class StudyPlanScreen extends ConsumerWidget {
     ];
     final weakAreas = [for (final (a, r) in areaStats) if (r < 0.7) a];
 
-    String studyAreaLabel(StudyArea a) => switch (a) {
-          StudyArea.hifz => l.hifzTitle,
-          StudyArea.duas => l.duaMemoTitle,
-          StudyArea.words => l.wordCards,
-          StudyArea.challenge => l.challengeTitle,
-          StudyArea.exam => l.examTitle,
-        };
-
     return SirajPage(title: l.planTitle, showBack: true, children: [
       Text(l.planDesc, style: tt.bodyMedium),
       const SizedBox(height: SirajSpace.m),
@@ -251,7 +243,7 @@ class StudyPlanScreen extends ConsumerWidget {
       const SizedBox(height: SirajSpace.s),
       SirajCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final (a, r) in areaStats) Text('${studyAreaLabel(a)}: ${(r * 100).round()} %', style: tt.bodyMedium?.copyWith(color: r < 0.7 ? t.danger : null)),
+          for (final (a, r) in areaStats) Text('${studyAreaLabel(l, a)}: ${(r * 100).round()} %', style: tt.bodyMedium?.copyWith(color: r < 0.7 ? t.danger : null)),
           if (areaStats.isEmpty) Text(l.planNoData, style: tt.bodyMedium),
           for (final a in PlanArea.values)
             if ((weak[a] ?? 0) > 0) Text(l.planWeakCards(areaLabel(a), weak[a]!), style: tt.bodySmall),
@@ -260,6 +252,17 @@ class StudyPlanScreen extends ConsumerWidget {
             Text(l.planWeakHint, style: tt.bodySmall?.copyWith(color: t.textSecondary)),
           ],
         ]),
+      ),
+      const SizedBox(height: SirajSpace.s),
+      SirajCard(
+        padding: EdgeInsets.zero,
+        child: ListTile(
+          leading: Icon(Icons.insights_outlined, color: t.primary),
+          title: Text(l.statsTitle),
+          subtitle: Text(l.proTitle),
+          trailing: const Icon(Icons.workspace_premium_outlined),
+          onTap: () => context.push(Routes.learningStats),
+        ),
       ),
       const SizedBox(height: SirajSpace.m),
       Text(l.planPrivacy, style: tt.labelSmall?.copyWith(color: t.textSecondary)),
@@ -295,3 +298,11 @@ class _AddNewWords extends ConsumerWidget {
     );
   }
 }
+
+String studyAreaLabel(AppLocalizations l, StudyArea a) => switch (a) {
+      StudyArea.hifz => l.hifzTitle,
+      StudyArea.duas => l.duaMemoTitle,
+      StudyArea.words => l.wordCards,
+      StudyArea.challenge => l.challengeTitle,
+      StudyArea.exam => l.examTitle,
+    };
