@@ -1936,4 +1936,109 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get icsNote =>
       'تتبع الأوقات موقعك وطريقة الحساب. إذا تغيرت فأنشئ الملف من جديد.';
+
+  @override
+  String get hifzSabaq => 'السبق (جديد)';
+
+  @override
+  String get hifzSabqi => 'السبقي (قريب)';
+
+  @override
+  String get hifzManzil => 'المنزل (راسخ)';
+
+  @override
+  String get hifzSabaqDesc => 'آيات جديدة لم تُستذكر بعد';
+
+  @override
+  String get hifzSabqiDesc => 'آيات حُفظت مؤخرًا';
+
+  @override
+  String get hifzManzilDesc => 'آيات ثبتت ثلاثة أسابيع';
+
+  @override
+  String get hifzGroupsNote =>
+      'تتبع المجموعات الثلاث التقسيم المعروف في حلقات التحفيظ: السبق = الدرس الجديد، السبقي = المراجعة القريبة، المنزل = مراجعة المحفوظ الراسخ. اضغط على مجموعة لمراجعتها وحدها (المستحق / الكل).';
+
+  @override
+  String get hifzReminderTitle => 'تذكير الحفظ';
+
+  @override
+  String get hifzReminderDesc => 'فقط في الأيام التي تستحق فيها آيات المراجعة';
+
+  @override
+  String get hifzReminderTime => 'الوقت';
+
+  @override
+  String notifHifzBody(int count) {
+    return 'لديك اليوم $count آيات للمراجعة.';
+  }
+
+  @override
+  String get calendarExport => 'الأيام الإسلامية إلى التقويم (3 سنوات)';
+
+  @override
+  String get duaMemoTitle => 'حفظ الأدعية';
+
+  @override
+  String get duaMemoEmpty => 'اضغط على أيقونة القبعة في الدعاء لحفظه.';
+
+  @override
+  String get duaMemoHow =>
+      'يعرض سراج المعنى، فتقرأ الدعاء من حفظك ثم تكشفه. الأدعية المحفوظة تعود أقل، والضعيفة أكثر.';
+
+  @override
+  String duaMemoDue(int count) {
+    return 'المستحق اليوم: $count أدعية';
+  }
+
+  @override
+  String get duaMemoAdd => 'احفظه';
+
+  @override
+  String get duaMemoRemove => 'إزالة من قائمة الحفظ';
+
+  @override
+  String get duaMemoPrompt => 'اقرأ الدعاء بهذا المعنى من حفظك ثم اكشفه.';
+
+  @override
+  String get habitsTitle => 'العادات';
+
+  @override
+  String get habitsDesc =>
+      'عادات حسنة لنفسك – بلا سلاسل ولا ترتيب، على هذا الجهاز فقط.';
+
+  @override
+  String get habitsEmpty => 'لا توجد عادات بعد.';
+
+  @override
+  String get habitAdd => 'إضافة عادة';
+
+  @override
+  String get habitName => 'الاسم';
+
+  @override
+  String habitSummary(int week, int month) {
+    return 'في $week من آخر 7 أيام · في $month من آخر 30 يومًا';
+  }
+
+  @override
+  String habitDeleteConfirm(String name) {
+    return 'حذف «$name» مع سجله؟';
+  }
+
+  @override
+  String get habitsNote =>
+      'بلا عدّاد سلاسل عن قصد: اليوم الفائت لا يُصفّر شيئًا.';
+
+  @override
+  String get habitSugQuran => 'قراءة القرآن';
+
+  @override
+  String get habitSugMorning => 'أذكار الصباح';
+
+  @override
+  String get habitSugEvening => 'أذكار المساء';
+
+  @override
+  String get habitSugSadaqah => 'إخراج صدقة';
 }

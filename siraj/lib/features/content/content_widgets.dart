@@ -11,6 +11,7 @@ import '../quran/data/quran_repository.dart';
 import '../quran/data/quran_user_state.dart';
 import 'content_models.dart';
 import 'content_repository.dart';
+import '../learn/dua_memo.dart';
 import 'learn_state.dart';
 
 /// Renders [builder] once the content library is loaded.
@@ -250,6 +251,7 @@ class _DuaCardState extends ConsumerState<DuaCard> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: SourceChips(refs, lib: widget.lib)),
+          DuaMemoButton(duaId: d.id),
           IconButton(
             tooltip: fav ? l.removeFavorite : l.addFavorite,
             onPressed: () => ref.read(learnProvider.notifier).toggleFavorite(d.id),

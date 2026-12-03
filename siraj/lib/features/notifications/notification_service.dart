@@ -73,8 +73,8 @@ class NotificationService {
         androidScheduleMode: exact ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            n.sound ? 'prayer_times' : 'prayer_times_silent',
-            n.sound ? 'Gebetszeiten' : 'Gebetszeiten (lautlos)',
+            n.prayer == null ? 'hifz' : (n.sound ? 'prayer_times' : 'prayer_times_silent'),
+            n.prayer == null ? 'Hifz' : (n.sound ? 'Gebetszeiten' : 'Gebetszeiten (lautlos)'),
             importance: Importance.high,
             priority: Priority.high,
             playSound: n.sound,

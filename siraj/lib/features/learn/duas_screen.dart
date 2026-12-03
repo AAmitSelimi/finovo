@@ -7,6 +7,7 @@ import '../../core/l10n/locale_controller.dart';
 import '../../core/router/app_router.dart';
 import '../../core/widgets/components.dart';
 import '../content/content_widgets.dart';
+import 'dua_memo.dart';
 import '../content/learn_state.dart';
 
 const _categoryIcons = <String, IconData>{
@@ -49,6 +50,8 @@ class DuasScreen extends ConsumerWidget {
                 const CircleChevron(),
               ]),
             ),
+            const SizedBox(height: SirajSpace.s),
+            DuaMemoCard(lib: lib, onOpen: () => context.push(Routes.duaMemo)),
             const SizedBox(height: SirajSpace.m),
             GridView.count(
               crossAxisCount: 2,

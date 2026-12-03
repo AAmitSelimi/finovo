@@ -1953,4 +1953,111 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get icsNote =>
       'Times follow your location and calculation method. If they change, create the file again.';
+
+  @override
+  String get hifzSabaq => 'Sabaq (new)';
+
+  @override
+  String get hifzSabqi => 'Sabqi (recent)';
+
+  @override
+  String get hifzManzil => 'Manzil (established)';
+
+  @override
+  String get hifzSabaqDesc => 'New verses not yet recalled';
+
+  @override
+  String get hifzSabqiDesc => 'Recently memorised verses';
+
+  @override
+  String get hifzManzilDesc => 'Verses that held for three weeks';
+
+  @override
+  String get hifzGroupsNote =>
+      'The three groups follow the classic division used in hifz schools: sabaq = new lesson, sabqi = recent revision, manzil = revision of what is established. Tap a group to revise only that group (due / total).';
+
+  @override
+  String get hifzReminderTitle => 'Hifz reminder';
+
+  @override
+  String get hifzReminderDesc =>
+      'Only on days when verses are due for revision';
+
+  @override
+  String get hifzReminderTime => 'Time';
+
+  @override
+  String notifHifzBody(int count) {
+    return '$count verses are due for revision today.';
+  }
+
+  @override
+  String get calendarExport => 'Islamic days to your calendar (3 years)';
+
+  @override
+  String get duaMemoTitle => 'Learn duas by heart';
+
+  @override
+  String get duaMemoEmpty => 'Tap the cap icon on a dua to learn it.';
+
+  @override
+  String get duaMemoHow =>
+      'SIRAJ shows the meaning, you recite the dua from memory and then reveal it. Duas you know come back less often, weak ones more often.';
+
+  @override
+  String duaMemoDue(int count) {
+    return 'Due today: $count duas';
+  }
+
+  @override
+  String get duaMemoAdd => 'Learn by heart';
+
+  @override
+  String get duaMemoRemove => 'Remove from learning list';
+
+  @override
+  String get duaMemoPrompt =>
+      'Recite the dua with this meaning from memory, then reveal it.';
+
+  @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String get habitsDesc =>
+      'Good habits for yourself – no streaks, no rankings, only on this device.';
+
+  @override
+  String get habitsEmpty => 'No habits yet.';
+
+  @override
+  String get habitAdd => 'Add habit';
+
+  @override
+  String get habitName => 'Name';
+
+  @override
+  String habitSummary(int week, int month) {
+    return 'On $week of the last 7 days · on $month of the last 30 days';
+  }
+
+  @override
+  String habitDeleteConfirm(String name) {
+    return 'Delete “$name” and its history?';
+  }
+
+  @override
+  String get habitsNote =>
+      'Deliberately without streak counters: a missed day resets nothing.';
+
+  @override
+  String get habitSugQuran => 'Read Quran';
+
+  @override
+  String get habitSugMorning => 'Morning adhkar';
+
+  @override
+  String get habitSugEvening => 'Evening adhkar';
+
+  @override
+  String get habitSugSadaqah => 'Give sadaqah';
 }

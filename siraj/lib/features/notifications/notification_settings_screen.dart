@@ -99,6 +99,39 @@ class NotificationSettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: SirajSpace.s),
         ],
+        const SizedBox(height: SirajSpace.s),
+        SirajCard(
+          padding: EdgeInsets.zero,
+          child: Column(children: [
+            SwitchListTile(
+              secondary: const Icon(Icons.psychology_outlined),
+              value: s.hifzReminder != null,
+              title: Text(l.hifzReminderTitle),
+              subtitle: Text(l.hifzReminderDesc),
+              onChanged: (v) => ctrl.setHifzReminder(v ? 20 * 60 : null),
+            ),
+            if (s.hifzReminder != null)
+              ListTile(
+                leading: const Icon(Icons.schedule),
+                title: Text(l.hifzReminderTime),
+                trailing: Text(
+                  MaterialLocalizations.of(context).formatTimeOfDay(
+                    TimeOfDay(hour: s.hifzReminder! ~/ 60, minute: s.hifzReminder! % 60),
+                    alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+                  ),
+                  style: tt.titleMedium,
+                ),
+                onTap: () async {
+                  final t = await showTimePicker(
+                    context: context,
+                    initialTime: TimeOfDay(hour: s.hifzReminder! ~/ 60, minute: s.hifzReminder! % 60),
+                  );
+                  if (t != null) await ctrl.setHifzReminder(t.hour * 60 + t.minute);
+                },
+              ),
+          ]),
+        ),
+        const SizedBox(height: SirajSpace.m),
         Text(l.notificationsNote, style: tt.labelSmall?.copyWith(color: t.textSecondary)),
       ],
     );

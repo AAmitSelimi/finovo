@@ -416,7 +416,7 @@ Rule applied: build only what works reliably on the device with the verified dat
 | More hadith collections, topic index | #7, #17, #24 | Needs complete graded collections with licence; SIRAJ only shows hadith with source and grading. |
 | Fiqh-heavy tools | #18, #35, #57, #59, B6, B12 inheritance, B13 kaffarah, B14 wasiyyah, B17 haid, B19, B29, makruh time windows of B1 | Rulings differ by madhab and must be reviewed by a scholar before release. |
 | External services | #55, #56, #60, #71–#74, B7, B11, B15, B18, B20, B28 | Need live APIs (maps, mosque data, stock data, sighting announcements). Not built without a reliable, contracted source. |
-| Hifz extras not yet built | sabaq/sabqi/manzil split | Possible locally, planned. ("Hide every second word" is built in Wave 2.) |
+| Hifz extras | – | "Hide every second word" (Wave 2) and the sabaq/sabqi/manzil split (Wave 3) are built. |
 
 ## Part E – Wave 2 (built and tested)
 
@@ -432,3 +432,13 @@ Same rule as Wave 1: only local features whose religious content is verbatim Qur
 | 75 / B23 | Prayer times to calendar | .ics file with the fard prayers for 7–365 days, 10–30 minutes each, selected prayers only, optional neutral title "Busy"; shared via the system share sheet. | Times are the same calculation the app shows (location + method). | unit test (events, times, escaping, unique UIDs) + widget test |
 
 Fixed along the way (found by the new tests): input dialogs disposed their text field during the closing animation (qada count, khatm page, repayment) – replaced by one dialog that owns its controller; the debt row overflowed on narrow screens – actions now wrap; saving right after typing could read a stale amount – the amount is now read when "Save" is tapped.
+
+## Part F – Wave 3 (built and tested)
+
+| # | Feature | What exactly | How it stays trustworthy | Tests |
+|---|---|---|---|---|
+| 1 (extra) | Hifz: sabaq / sabqi / manzil | Every memorised ayah falls in one group: sabaq (never recalled yet), sabqi (recent), manzil (held for three weeks). Due / total per group; tapping a group revises only that group. | Only a view on the user's own schedule; the verse text is unchanged. | unit test (grouping, filtered due list), widget test (group review) |
+| 69 | Hifz reminder | Optional daily notification at a chosen time, only on days with due verses ("N verses due today"). Re-planned whenever the schedule changes. | Local notification, no server. | unit test (planner: days, counts, past times, ids), widget test (switch + time) |
+| 75 | Islamic days to calendar | All-day events for Islamic New Year, ʿAshura, start of Ramadan, Eid al-Fitr, ʿArafah, Eid al-Adha for three Hijri years, with the user's Hijri offset and the moon-sighting note in each event. | Same Umm al-Qura dates as the in-app calendar; only generally agreed days. | unit test (18 events, dates equal the calendar, escaping), widget test |
+| 48 | Learn duas by heart | Cap icon on every dua adds it to a spaced-repetition list. Revision shows the meaning, the user recites, then the full dua card is revealed exactly as in the library (verbatim text with its sources). | Nothing is generated: the prompt is the existing translation/meaning, the answer is the bundled dua. | unit + widget test |
+| 77 | Habits | User-defined private habits with a 7-day check grid; "on X of the last 7 / 30 days"; deleting a habit deletes its history. Suggestions: Quran, morning/evening adhkar, sadaqah. | Deliberately no streaks, no rankings, device only. | unit + widget test |

@@ -37,7 +37,11 @@ class PrayerAlert {
 const endWarningPrayers = [PrayerName.fajr, PrayerName.asr];
 
 class NotificationSettings {
-  const NotificationSettings({this.enabled = false, this.alerts = const {}, this.endWarnings = const {}});
+  const NotificationSettings({this.enabled = false, this.alerts = const {}, this.endWarnings = const {}, this.hifzReminder});
+
+  /// Daily Hifz reminder at this minute of the day (e.g. 1200 = 20:00),
+  /// sent only on days when memorised verses are due. Null = off.
+  final int? hifzReminder;
 
   static const endWarningOptions = [0, 15, 20, 30, 45];
 
@@ -52,21 +56,31 @@ class NotificationSettings {
 
   PrayerAlert alert(PrayerName p) => alerts[p] ?? (p == PrayerName.sunrise ? const PrayerAlert(enabled: false) : const PrayerAlert());
 
-  NotificationSettings copyWith({bool? enabled, Map<PrayerName, PrayerAlert>? alerts, Map<PrayerName, int>? endWarnings}) =>
-      NotificationSettings(enabled: enabled ?? this.enabled, alerts: alerts ?? this.alerts, endWarnings: endWarnings ?? this.endWarnings);
+  NotificationSettings copyWith({bool? enabled, Map<PrayerName, PrayerAlert>? alerts, Map<PrayerName, int>? endWarnings}) => NotificationSettings(
+        enabled: enabled ?? this.enabled,
+        alerts: alerts ?? this.alerts,
+        endWarnings: endWarnings ?? this.endWarnings,
+        hifzReminder: hifzReminder,
+      );
+
+  NotificationSettings withHifzReminder(int? minuteOfDay) =>
+      NotificationSettings(enabled: enabled, alerts: alerts, endWarnings: endWarnings, hifzReminder: minuteOfDay);
 
   Map<String, dynamic> toJson() => {
         'enabled': enabled,
         'alerts': {for (final p in PrayerName.values) p.name: alert(p).toJson()},
         'endWarn': {for (final p in endWarningPrayers) p.name: endWarning(p)},
+        if (hifzReminder != null) 'hifz': hifzReminder,
       };
 
   static NotificationSettings fromJson(Map<String, dynamic>? j) {
     if (j == null) return const NotificationSettings();
     final a = j['alerts'];
     final w = j['endWarn'];
+    final hz = j['hifz'];
     return NotificationSettings(
       enabled: j['enabled'] == true,
+      hifzReminder: hz is int && hz >= 0 && hz < 1440 ? hz : null,
       endWarnings: {
         if (w is Map)
           for (final p in endWarningPrayers)
@@ -94,6 +108,7 @@ class NotificationSettingsController extends Notifier<NotificationSettings> {
   Future<void> setEnabled(bool v) => _save(state.copyWith(enabled: v));
   Future<void> setAlert(PrayerName p, PrayerAlert a) => _save(state.copyWith(alerts: {...state.alerts, p: a}));
   Future<void> setEndWarning(PrayerName p, int minutes) => _save(state.copyWith(endWarnings: {...state.endWarnings, p: minutes}));
+  Future<void> setHifzReminder(int? minuteOfDay) => _save(state.withHifzReminder(minuteOfDay));
 }
 
 final notificationSettingsProvider =
@@ -101,13 +116,24 @@ final notificationSettingsProvider =
 
 /// One notification to schedule.
 class PlannedNotification {
-  const PlannedNotification({required this.id, required this.time, required this.prayer, required this.reminderMinutes, required this.sound, this.endsAt});
+  const PlannedNotification({
+    required this.id,
+    required this.time,
+    required this.prayer,
+    required this.reminderMinutes,
+    required this.sound,
+    this.endsAt,
+    this.hifzDue,
+  });
+
+  /// Set for the Hifz reminder: number of verses due that day ([prayer] is null).
+  final int? hifzDue;
 
   /// Set for "time is ending" warnings: when the prayer's time ends.
   final DateTime? endsAt;
   final int id;
   final DateTime time;
-  final PrayerName prayer;
+  final PrayerName? prayer;
 
   /// 0 for the prayer time itself, otherwise minutes before.
   final int reminderMinutes;
@@ -153,4 +179,27 @@ List<PlannedNotification> planNotifications({
   }
   out.sort((a, b) => a.time.compareTo(b.time));
   return out.take(max).toList();
+}
+
+/// Hifz reminders for the next [days] days at [minuteOfDay], only on days
+/// when cards are due (counting from the current schedule, i.e. assuming no
+/// revision in between – the plan is rebuilt whenever the schedule changes).
+/// Ids start at 9000; prayer ids stay below 9000 for the planned week.
+List<PlannedNotification> planHifzReminders({
+  required Iterable<DateTime> dueDates,
+  required int minuteOfDay,
+  required DateTime now,
+  int days = 7,
+}) {
+  final out = <PlannedNotification>[];
+  final dues = [for (final d in dueDates) DateTime(d.year, d.month, d.day)];
+  for (var d = 0; d < days; d++) {
+    final day = DateTime(now.year, now.month, now.day + d);
+    final at = day.add(Duration(minutes: minuteOfDay));
+    if (!at.isAfter(now)) continue;
+    final count = dues.where((x) => !x.isAfter(day)).length;
+    if (count == 0) continue;
+    out.add(PlannedNotification(id: 9000 + d, time: at, prayer: null, reminderMinutes: 0, sound: true, hifzDue: count));
+  }
+  return out;
 }

@@ -1951,4 +1951,111 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get icsNote =>
       'Kohët ndjekin vendin dhe metodën tënde. Nëse ndryshojnë, krijoje skedarin sërish.';
+
+  @override
+  String get hifzSabaq => 'Sabak (i ri)';
+
+  @override
+  String get hifzSabqi => 'Sabki (i afërt)';
+
+  @override
+  String get hifzManzil => 'Menzil (i ngulitur)';
+
+  @override
+  String get hifzSabaqDesc => 'Ajete të reja ende të pambajtura';
+
+  @override
+  String get hifzSabqiDesc => 'Ajete të mësuara së fundmi';
+
+  @override
+  String get hifzManzilDesc => 'Ajete që mbajtën tri javë';
+
+  @override
+  String get hifzGroupsNote =>
+      'Tri grupet ndjekin ndarjen klasike të shkollave të hifzit: sabak = mësim i ri, sabki = përsëritje e afërt, menzil = përsëritje e asaj që është ngulitur. Prek një grup për ta përsëritur vetëm atë (në radhë / gjithsej).';
+
+  @override
+  String get hifzReminderTitle => 'Kujtues për hifz';
+
+  @override
+  String get hifzReminderDesc => 'Vetëm në ditët kur ka ajete për përsëritje';
+
+  @override
+  String get hifzReminderTime => 'Ora';
+
+  @override
+  String notifHifzBody(int count) {
+    return 'Sot ke $count ajete për përsëritje.';
+  }
+
+  @override
+  String get calendarExport => 'Ditët islame në kalendar (3 vjet)';
+
+  @override
+  String get duaMemoTitle => 'Mëso lutjet përmendsh';
+
+  @override
+  String get duaMemoEmpty =>
+      'Prek ikonën e kapelës te një lutje për ta mësuar.';
+
+  @override
+  String get duaMemoHow =>
+      'SIRAJ të tregon kuptimin, ti e thua lutjen përmendsh dhe pastaj e zbulon. Lutjet që i di vijnë më rrallë, të dobëtat më shpesh.';
+
+  @override
+  String duaMemoDue(int count) {
+    return 'Sot në radhë: $count lutje';
+  }
+
+  @override
+  String get duaMemoAdd => 'Mësoje përmendsh';
+
+  @override
+  String get duaMemoRemove => 'Hiqe nga lista e mësimit';
+
+  @override
+  String get duaMemoPrompt =>
+      'Thuaje përmendsh lutjen me këtë kuptim, pastaj zbuloje.';
+
+  @override
+  String get habitsTitle => 'Zakonet';
+
+  @override
+  String get habitsDesc =>
+      'Zakone të mira për veten – pa seri, pa renditje, vetëm në këtë pajisje.';
+
+  @override
+  String get habitsEmpty => 'Ende pa zakone.';
+
+  @override
+  String get habitAdd => 'Shto zakon';
+
+  @override
+  String get habitName => 'Emri';
+
+  @override
+  String habitSummary(int week, int month) {
+    return 'Në $week nga 7 ditët e fundit · në $month nga 30 ditët e fundit';
+  }
+
+  @override
+  String habitDeleteConfirm(String name) {
+    return 'Ta fshij “$name” bashkë me historikun?';
+  }
+
+  @override
+  String get habitsNote =>
+      'Qëllimisht pa numërues serish: një ditë e humbur nuk rivendos asgjë.';
+
+  @override
+  String get habitSugQuran => 'Lexo Kuran';
+
+  @override
+  String get habitSugMorning => 'Dhikri i mëngjesit';
+
+  @override
+  String get habitSugEvening => 'Dhikri i mbrëmjes';
+
+  @override
+  String get habitSugSadaqah => 'Jep sadaka';
 }

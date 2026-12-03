@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:siraj/app.dart';
 import 'package:siraj/core/clock.dart';
 import 'package:siraj/core/router/app_router.dart';
+import 'package:siraj/core/widgets/components.dart';
 import 'package:siraj/core/design/siraj_tokens.dart';
 import 'package:siraj/core/storage/prefs.dart';
 import 'package:siraj/features/content/content_models.dart';
@@ -553,6 +554,97 @@ void main() {
     await settle(tester);
     expect(find.text(de.icsShare), findsOneWidget);
     expect(find.text(de.icsDaysValue(30)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('hifz groups: tapping a group revises only that group', (tester) async {
+    await pumpApp(tester, {
+      PrefKeys.locale: 'de',
+      PrefKeys.hifz: jsonEncode({
+        'ranges': ['112:1-4'],
+        'cards': {
+          '112:1': {'d': '2026-12-01', 'i': 0, 'e': 2.5, 'r': 0, 'l': 0},
+          '112:3': {'d': '2026-12-02', 'i': 25, 'e': 2.5, 'r': 5, 'l': 0},
+        },
+      }),
+    });
+    go(tester, Routes.hifz);
+    await settle(tester);
+    expect(find.text('${de.hifzManzil} · 1/1'), findsOneWidget);
+    await tester.tap(find.text('${de.hifzManzil} · 1/1'));
+    await settle(tester);
+    expect(find.text(de.surahRef('Al-Ikhlas', 112, 3)), findsOneWidget);
+    await tester.tap(find.text(de.hifzReveal));
+    await settle(tester);
+    await tester.tap(find.text(de.recallGood));
+    await settle(tester);
+    expect(find.text(de.hifzSessionDone(1)), findsOneWidget); // 112:1 (sabaq) was not part of it
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('hifz reminder can be switched on with a time', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.notifications);
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text(de.hifzReminderTitle), 300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+    await settle(tester, 2);
+    await tester.tap(find.text(de.hifzReminderTitle));
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.notifications)!)['hifz'], 1200);
+    expect(find.text(de.hifzReminderTime), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('dua memorisation: add a dua, reveal it verbatim, rate it', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    await openLearnTile(tester, de.duasTitle);
+    expect(find.text(de.duaMemoEmpty), findsOneWidget);
+    await tester.tap(find.byType(SirajCard).at(3)); // first category tile
+    await settle(tester);
+    await tester.tap(find.byTooltip(de.duaMemoAdd).first);
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    final id = (jsonDecode(prefs.getString(PrefKeys.duaMemo)!) as Map).keys.single;
+    go(tester, Routes.duaMemo);
+    await settle(tester);
+    expect(find.text(de.duaMemoPrompt), findsOneWidget);
+    await tester.tap(find.text(de.hifzReveal));
+    await settle(tester);
+    expect(find.byTooltip(de.duaMemoRemove), findsOneWidget); // the full dua card is shown
+    await tester.scrollUntilVisible(find.text(de.recallGood), 300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300)); // clear the floating navigation
+    await settle(tester, 2);
+    await tester.tap(find.text(de.recallGood));
+    await settle(tester);
+    expect((jsonDecode(prefs.getString(PrefKeys.duaMemo)!) as Map)[id]['d'], '2026-12-04');
+    expect(find.text(de.hifzSessionDone(1)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('habits: add a suggestion and tick today', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.habits);
+    await settle(tester);
+    expect(find.text(de.habitsEmpty), findsOneWidget);
+    await tester.tap(find.text(de.habitSugMorning));
+    await settle(tester);
+    expect(find.text(de.habitSummary(0, 0)), findsOneWidget);
+    await tester.tap(find.byType(Checkbox).last); // today is the last column
+    await settle(tester);
+    expect(find.text(de.habitSummary(1, 1)), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(PrefKeys.habits), contains('2026-12-03'));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Islamic calendar offers the calendar export', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.calendar);
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text(de.calendarExport), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text(de.calendarExport), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

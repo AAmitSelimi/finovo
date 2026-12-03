@@ -1,6 +1,10 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/clock.dart';
 import '../../core/design/siraj_tokens.dart';
@@ -8,6 +12,7 @@ import '../../core/l10n/locale_controller.dart';
 import '../../core/widgets/components.dart';
 import 'hijri.dart';
 import 'islamic_calendar.dart';
+import 'islamic_ics.dart';
 
 /// Hijri month view with Gregorian dates and the year's important days.
 class CalendarScreen extends ConsumerStatefulWidget {
@@ -109,6 +114,25 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 subtitle: Text(DateFormat.yMMMMEEEEd(lang).format(g)),
               ),
           ]),
+        ),
+        const SizedBox(height: SirajSpace.s),
+        OutlinedButton.icon(
+          onPressed: () {
+            final ics = islamicDaysIcs(
+              fromYear: h.year,
+              years: 3,
+              offsetDays: offset,
+              title: _dayName,
+              note: l.calendarNote,
+              stamp: ref.read(clockProvider)(),
+            );
+            SharePlus.instance.share(ShareParams(
+              files: [XFile.fromData(Uint8List.fromList(utf8.encode(ics)), mimeType: 'text/calendar', name: 'siraj-islamic-days.ics')],
+              fileNameOverrides: ['siraj-islamic-days.ics'],
+            ));
+          },
+          icon: const Icon(Icons.event_available_outlined),
+          label: Text(l.calendarExport),
         ),
         const SizedBox(height: SirajSpace.m),
         Text(l.calendarNote, style: tt.bodySmall?.copyWith(color: t.textSecondary)),

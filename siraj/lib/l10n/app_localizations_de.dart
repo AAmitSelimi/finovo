@@ -1962,4 +1962,113 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get icsNote =>
       'Die Zeiten folgen deinem Ort und deiner Berechnungsmethode. Ändern sich diese, erstelle die Datei neu.';
+
+  @override
+  String get hifzSabaq => 'Sabaq (neu)';
+
+  @override
+  String get hifzSabqi => 'Sabqi (kürzlich)';
+
+  @override
+  String get hifzManzil => 'Manzil (gefestigt)';
+
+  @override
+  String get hifzSabaqDesc => 'Neue Verse, die noch nicht sicher sitzen';
+
+  @override
+  String get hifzSabqiDesc => 'Kürzlich gelernte Verse';
+
+  @override
+  String get hifzManzilDesc =>
+      'Verse, die drei Wochen Abstand überstanden haben';
+
+  @override
+  String get hifzGroupsNote =>
+      'Die drei Gruppen folgen der klassischen Einteilung der Hifz-Schulen: Sabaq = neue Lektion, Sabqi = jüngste Wiederholung, Manzil = Wiederholung des Gefestigten. Tippe auf eine Gruppe, um nur sie zu wiederholen (fällig / gesamt).';
+
+  @override
+  String get hifzReminderTitle => 'Hifz-Erinnerung';
+
+  @override
+  String get hifzReminderDesc =>
+      'Nur an Tagen, an denen Verse zur Wiederholung fällig sind';
+
+  @override
+  String get hifzReminderTime => 'Uhrzeit';
+
+  @override
+  String notifHifzBody(int count) {
+    return 'Heute sind $count Verse zur Wiederholung fällig.';
+  }
+
+  @override
+  String get calendarExport => 'Islamische Tage in den Kalender (3 Jahre)';
+
+  @override
+  String get duaMemoTitle => 'Duas auswendig lernen';
+
+  @override
+  String get duaMemoEmpty =>
+      'Tippe bei einem Dua auf das Hut-Symbol, um es zu lernen.';
+
+  @override
+  String get duaMemoHow =>
+      'SIRAJ zeigt dir die Bedeutung, du sprichst das Dua auswendig und deckst es dann auf. Sichere Duas kommen seltener, schwache öfter.';
+
+  @override
+  String duaMemoDue(int count) {
+    return 'Heute fällig: $count Duas';
+  }
+
+  @override
+  String get duaMemoAdd => 'Auswendig lernen';
+
+  @override
+  String get duaMemoRemove => 'Aus der Lernliste entfernen';
+
+  @override
+  String get duaMemoPrompt =>
+      'Sprich das Dua mit dieser Bedeutung auswendig, dann decke es auf.';
+
+  @override
+  String get habitsTitle => 'Gewohnheiten';
+
+  @override
+  String get habitsDesc =>
+      'Gute Gewohnheiten für dich – ohne Serien, ohne Rangliste, nur auf diesem Gerät.';
+
+  @override
+  String get habitsEmpty => 'Noch keine Gewohnheiten.';
+
+  @override
+  String get habitAdd => 'Gewohnheit hinzufügen';
+
+  @override
+  String get habitName => 'Name';
+
+  @override
+  String habitSummary(int week, int month) {
+    return 'An $week der letzten 7 Tage · an $month der letzten 30 Tage';
+  }
+
+  @override
+  String habitDeleteConfirm(String name) {
+    return '„$name“ samt Verlauf löschen?';
+  }
+
+  @override
+  String get habitsNote =>
+      'Bewusst ohne Serien-Zähler: ein verpasster Tag setzt nichts zurück.';
+
+  @override
+  String get habitSugQuran => 'Quran lesen';
+
+  @override
+  String get habitSugMorning => 'Morgen-Adhkar';
+
+  @override
+  String get habitSugEvening => 'Abend-Adhkar';
+
+  @override
+  String get habitSugSadaqah => 'Sadaqa geben';
 }

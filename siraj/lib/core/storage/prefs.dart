@@ -35,6 +35,8 @@ abstract final class PrefKeys {
   static const debts = '${kPrefsPrefix}debts';
   static const sadaqah = '${kPrefsPrefix}sadaqah';
   static const hifzHideMode = '${kPrefsPrefix}hifz.hide';
+  static const duaMemo = '${kPrefsPrefix}dua.memo';
+  static const habits = '${kPrefsPrefix}habits';
 }
 
 /// Reads a JSON map stored under [key]; returns null if absent or corrupt.

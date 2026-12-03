@@ -184,3 +184,25 @@ class HifzHideModeController extends Notifier<bool> {
 }
 
 final hifzHideModeProvider = NotifierProvider<HifzHideModeController, bool>(HifzHideModeController.new);
+
+/// Traditional revision groups: sabaq – new lesson (never recalled
+/// successfully yet), sabqi – recent memorisation, manzil – established
+/// memorisation (survived three weeks).
+enum HifzGroup { sabaq, sabqi, manzil }
+
+HifzGroup hifzGroupOf(HifzCard c) => c.reps == 0 ? HifzGroup.sabaq : (c.strong ? HifzGroup.manzil : HifzGroup.sabqi);
+
+extension HifzStateGroups on HifzState {
+  /// Due ayahs of one group (or all when [group] is null), in mushaf order.
+  List<AyahRef> dueIn(DateTime today, HifzGroup? group) =>
+      [for (final a in due(today)) if (group == null || hifzGroupOf(cards[a.key]!) == group) a];
+
+  /// All memorised ayahs per group.
+  Map<HifzGroup, int> groupCounts() {
+    final out = {for (final g in HifzGroup.values) g: 0};
+    for (final c in cards.values) {
+      out[hifzGroupOf(c)] = out[hifzGroupOf(c)]! + 1;
+    }
+    return out;
+  }
+}

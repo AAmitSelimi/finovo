@@ -106,6 +106,7 @@ class ProfileScreen extends ConsumerWidget {
           padding: EdgeInsets.zero,
           child: Column(children: [
             tile(Icons.book_outlined, l.journalTitle, l.journalDesc, Routes.journal),
+            tile(Icons.checklist, l.habitsTitle, null, Routes.habits),
             tile(Icons.handshake_outlined, l.debtsTitle, null, Routes.debts),
             tile(Icons.volunteer_activism_outlined, l.sadaqahTitle, null, Routes.sadaqah),
           ]),

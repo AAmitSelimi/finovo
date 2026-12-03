@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/prayer/tracker/prayer_log_screen.dart';
 import '../../features/hifz/hifz_screens.dart';
+import '../../features/hifz/hifz_state.dart';
 import '../../features/ai/ai_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/kids/kids_screens.dart';
 import '../../features/kids/kids_state.dart';
+import '../../features/learn/dua_memo.dart';
 import '../../features/learn/duas_screen.dart';
 import '../../features/notifications/notification_settings_screen.dart';
 import '../../features/learn/learn_screen.dart';
@@ -27,6 +29,7 @@ import '../../features/quran/presentation/surah_reader_screen.dart';
 import '../../features/settings/dashboard_settings_screen.dart';
 import '../../features/settings/language_screen.dart';
 import '../../features/settings/privacy_screen.dart';
+import '../../features/personal/habits.dart';
 import '../../features/personal/personal_screens.dart';
 import '../../features/quran/khatm/khatm_screen.dart';
 import '../../features/settings/sources_screen.dart';
@@ -40,6 +43,7 @@ abstract final class Routes {
   static String surah(int n, {int? ayah}) => '/quran/surah/$n${ayah != null ? '?ayah=$ayah' : ''}';
   static const hifz = '/quran/hifz';
   static const hifzReview = '/quran/hifz/review';
+  static String hifzReviewGroup(String group) => '/quran/hifz/review?g=$group';
   static const hifzTest = '/quran/hifz/test';
   static const khatm = '/quran/khatm';
   static const prayer = '/gebet';
@@ -52,6 +56,8 @@ abstract final class Routes {
   static const learn = '/lernen';
   static const tasbih = '/lernen/tasbih';
   static const duas = '/lernen/duas';
+  static const duaMemo = '/lernen/dua-memo';
+  static const habits = '/profil/habits';
   static String duaCategory(String id) => '/lernen/duas/$id';
   static String lesson(String id) => '/lernen/lesson/$id';
   static const nawawi = '/lernen/nawawi';
@@ -128,7 +134,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   path: 'hifz',
                   builder: (_, _) => const HifzScreen(),
                   routes: [
-                    GoRoute(path: 'review', builder: (_, _) => const HifzReviewScreen()),
+                    GoRoute(path: 'review', builder: (_, s) => HifzReviewScreen(group: HifzGroup.values.asNameMap()[s.uri.queryParameters['g']])),
                     GoRoute(path: 'test', builder: (_, _) => const HifzTestScreen()),
                   ],
                 ),
@@ -173,6 +179,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ],
                 ),
                 GoRoute(path: 'lesson/:id', builder: (_, s) => LessonScreen(lessonId: s.pathParameters['id'] ?? '')),
+                GoRoute(path: 'dua-memo', builder: (_, _) => const DuaMemoScreen()),
                 GoRoute(path: 'nawawi', builder: (_, _) => const NawawiScreen()),
                 GoRoute(path: 'prophets', builder: (_, _) => const ProphetsScreen()),
                 GoRoute(path: 'ramadan', builder: (_, _) => const RamadanScreen()),
@@ -195,6 +202,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'journal', builder: (_, _) => const JournalScreen()),
                 GoRoute(path: 'debts', builder: (_, _) => const DebtsScreen()),
                 GoRoute(path: 'sadaqah', builder: (_, _) => const SadaqahScreen()),
+                GoRoute(path: 'habits', builder: (_, _) => const HabitsScreen()),
               ],
             ),
           ]),

@@ -41,6 +41,16 @@ class HifzScreen extends ConsumerWidget {
             color: t.heroBackground,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(due.isEmpty ? l.hifzNothingDue : l.hifzDue(due.length), style: tt.titleMedium?.copyWith(color: t.heroForeground)),
+              const SizedBox(height: SirajSpace.s),
+              Wrap(spacing: 6, runSpacing: 4, children: [
+                for (final g in HifzGroup.values)
+                  ActionChip(
+                    avatar: Icon(_groupIcon(g), size: 18),
+                    label: Text('${hifzGroupLabel(l, g)} · ${hifz.dueIn(today, g).length}/${hifz.groupCounts()[g]}'),
+                    tooltip: hifzGroupDesc(l, g),
+                    onPressed: hifz.dueIn(today, g).isEmpty ? null : () => context.push(Routes.hifzReviewGroup(g.name)),
+                  ),
+              ]),
               const SizedBox(height: SirajSpace.m),
               Row(children: [
                 Expanded(
@@ -108,9 +118,26 @@ class HifzScreen extends ConsumerWidget {
         ),
         const SizedBox(height: SirajSpace.m),
         Text(l.hifzScheduleNote, style: tt.labelSmall?.copyWith(color: t.textSecondary)),
+        const SizedBox(height: SirajSpace.s),
+        Text(l.hifzGroupsNote, style: tt.labelSmall?.copyWith(color: t.textSecondary)),
+        if (hifz.ranges.isNotEmpty)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => context.go(Routes.notifications),
+              icon: const Icon(Icons.notifications_active_outlined),
+              label: Text(l.hifzReminderTitle),
+            ),
+          ),
       ],
     );
   }
+
+  static IconData _groupIcon(HifzGroup g) => switch (g) {
+        HifzGroup.sabaq => Icons.fiber_new_outlined,
+        HifzGroup.sabqi => Icons.history_edu_outlined,
+        HifzGroup.manzil => Icons.verified_outlined,
+      };
 
   Future<void> _addRange(BuildContext context, WidgetRef ref, QuranMeta meta) async {
     final r = await showDialog<HifzRange>(context: context, builder: (_) => _AddRangeDialog(meta: meta));
@@ -201,13 +228,16 @@ class _AddRangeDialogState extends State<_AddRangeDialog> {
 
 /// Revision session: recall each due ayah from memory, reveal, rate.
 class HifzReviewScreen extends ConsumerStatefulWidget {
-  const HifzReviewScreen({super.key});
+  const HifzReviewScreen({super.key, this.group});
+
+  /// Only this revision group, or everything due when null.
+  final HifzGroup? group;
   @override
   ConsumerState<HifzReviewScreen> createState() => _HifzReviewScreenState();
 }
 
 class _HifzReviewScreenState extends ConsumerState<HifzReviewScreen> {
-  late final List<AyahRef> _queue = ref.read(hifzProvider).due(ref.read(todayProvider)).take(30).toList();
+  late final List<AyahRef> _queue = ref.read(hifzProvider).dueIn(ref.read(todayProvider), widget.group).take(30).toList();
   int _i = 0;
   bool _revealed = false;
   int _done = 0;
@@ -465,3 +495,15 @@ class _HifzTestScreenState extends ConsumerState<HifzTestScreen> {
     );
   }
 }
+
+String hifzGroupLabel(AppLocalizations l, HifzGroup g) => switch (g) {
+      HifzGroup.sabaq => l.hifzSabaq,
+      HifzGroup.sabqi => l.hifzSabqi,
+      HifzGroup.manzil => l.hifzManzil,
+    };
+
+String hifzGroupDesc(AppLocalizations l, HifzGroup g) => switch (g) {
+      HifzGroup.sabaq => l.hifzSabaqDesc,
+      HifzGroup.sabqi => l.hifzSabqiDesc,
+      HifzGroup.manzil => l.hifzManzilDesc,
+    };

@@ -3531,6 +3531,192 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Die Zeiten folgen deinem Ort und deiner Berechnungsmethode. Ändern sich diese, erstelle die Datei neu.'**
   String get icsNote;
+
+  /// No description provided for @hifzSabaq.
+  ///
+  /// In de, this message translates to:
+  /// **'Sabaq (neu)'**
+  String get hifzSabaq;
+
+  /// No description provided for @hifzSabqi.
+  ///
+  /// In de, this message translates to:
+  /// **'Sabqi (kürzlich)'**
+  String get hifzSabqi;
+
+  /// No description provided for @hifzManzil.
+  ///
+  /// In de, this message translates to:
+  /// **'Manzil (gefestigt)'**
+  String get hifzManzil;
+
+  /// No description provided for @hifzSabaqDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Verse, die noch nicht sicher sitzen'**
+  String get hifzSabaqDesc;
+
+  /// No description provided for @hifzSabqiDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Kürzlich gelernte Verse'**
+  String get hifzSabqiDesc;
+
+  /// No description provided for @hifzManzilDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse, die drei Wochen Abstand überstanden haben'**
+  String get hifzManzilDesc;
+
+  /// No description provided for @hifzGroupsNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Die drei Gruppen folgen der klassischen Einteilung der Hifz-Schulen: Sabaq = neue Lektion, Sabqi = jüngste Wiederholung, Manzil = Wiederholung des Gefestigten. Tippe auf eine Gruppe, um nur sie zu wiederholen (fällig / gesamt).'**
+  String get hifzGroupsNote;
+
+  /// No description provided for @hifzReminderTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Hifz-Erinnerung'**
+  String get hifzReminderTitle;
+
+  /// No description provided for @hifzReminderDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur an Tagen, an denen Verse zur Wiederholung fällig sind'**
+  String get hifzReminderDesc;
+
+  /// No description provided for @hifzReminderTime.
+  ///
+  /// In de, this message translates to:
+  /// **'Uhrzeit'**
+  String get hifzReminderTime;
+
+  /// No description provided for @notifHifzBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute sind {count} Verse zur Wiederholung fällig.'**
+  String notifHifzBody(int count);
+
+  /// No description provided for @calendarExport.
+  ///
+  /// In de, this message translates to:
+  /// **'Islamische Tage in den Kalender (3 Jahre)'**
+  String get calendarExport;
+
+  /// No description provided for @duaMemoTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Duas auswendig lernen'**
+  String get duaMemoTitle;
+
+  /// No description provided for @duaMemoEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe bei einem Dua auf das Hut-Symbol, um es zu lernen.'**
+  String get duaMemoEmpty;
+
+  /// No description provided for @duaMemoHow.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ zeigt dir die Bedeutung, du sprichst das Dua auswendig und deckst es dann auf. Sichere Duas kommen seltener, schwache öfter.'**
+  String get duaMemoHow;
+
+  /// No description provided for @duaMemoDue.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute fällig: {count} Duas'**
+  String duaMemoDue(int count);
+
+  /// No description provided for @duaMemoAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Auswendig lernen'**
+  String get duaMemoAdd;
+
+  /// No description provided for @duaMemoRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Lernliste entfernen'**
+  String get duaMemoRemove;
+
+  /// No description provided for @duaMemoPrompt.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprich das Dua mit dieser Bedeutung auswendig, dann decke es auf.'**
+  String get duaMemoPrompt;
+
+  /// No description provided for @habitsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewohnheiten'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Gute Gewohnheiten für dich – ohne Serien, ohne Rangliste, nur auf diesem Gerät.'**
+  String get habitsDesc;
+
+  /// No description provided for @habitsEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Gewohnheiten.'**
+  String get habitsEmpty;
+
+  /// No description provided for @habitAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewohnheit hinzufügen'**
+  String get habitAdd;
+
+  /// No description provided for @habitName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name'**
+  String get habitName;
+
+  /// No description provided for @habitSummary.
+  ///
+  /// In de, this message translates to:
+  /// **'An {week} der letzten 7 Tage · an {month} der letzten 30 Tage'**
+  String habitSummary(int week, int month);
+
+  /// No description provided for @habitDeleteConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'„{name}“ samt Verlauf löschen?'**
+  String habitDeleteConfirm(String name);
+
+  /// No description provided for @habitsNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Bewusst ohne Serien-Zähler: ein verpasster Tag setzt nichts zurück.'**
+  String get habitsNote;
+
+  /// No description provided for @habitSugQuran.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran lesen'**
+  String get habitSugQuran;
+
+  /// No description provided for @habitSugMorning.
+  ///
+  /// In de, this message translates to:
+  /// **'Morgen-Adhkar'**
+  String get habitSugMorning;
+
+  /// No description provided for @habitSugEvening.
+  ///
+  /// In de, this message translates to:
+  /// **'Abend-Adhkar'**
+  String get habitSugEvening;
+
+  /// No description provided for @habitSugSadaqah.
+  ///
+  /// In de, this message translates to:
+  /// **'Sadaqa geben'**
+  String get habitSugSadaqah;
 }
 
 class _AppLocalizationsDelegate

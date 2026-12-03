@@ -1937,4 +1937,109 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get icsNote =>
       'Vakitler konumuna ve hesaplama yöntemine göre. Bunlar değişirse dosyayı yeniden oluştur.';
+
+  @override
+  String get hifzSabaq => 'Sebak (yeni)';
+
+  @override
+  String get hifzSabqi => 'Sebkî (yakın)';
+
+  @override
+  String get hifzManzil => 'Menzil (pekişmiş)';
+
+  @override
+  String get hifzSabaqDesc => 'Henüz ezberlenmemiş yeni ayetler';
+
+  @override
+  String get hifzSabqiDesc => 'Yakında ezberlenen ayetler';
+
+  @override
+  String get hifzManzilDesc => 'Üç hafta dayanan ayetler';
+
+  @override
+  String get hifzGroupsNote =>
+      'Üç grup, hafızlık okullarının klasik ayrımını izler: sebak = yeni ders, sebkî = yakın tekrar, menzil = pekişenin tekrarı. Yalnızca o grubu tekrarlamak için bir gruba dokun (vadesi gelen / toplam).';
+
+  @override
+  String get hifzReminderTitle => 'Hafızlık hatırlatıcısı';
+
+  @override
+  String get hifzReminderDesc => 'Yalnızca tekrar edilecek ayet olan günlerde';
+
+  @override
+  String get hifzReminderTime => 'Saat';
+
+  @override
+  String notifHifzBody(int count) {
+    return 'Bugün tekrar edilecek $count ayet var.';
+  }
+
+  @override
+  String get calendarExport => 'İslami günleri takvime ekle (3 yıl)';
+
+  @override
+  String get duaMemoTitle => 'Duaları ezberle';
+
+  @override
+  String get duaMemoEmpty => 'Ezberlemek için bir duadaki kep simgesine dokun.';
+
+  @override
+  String get duaMemoHow =>
+      'SIRAJ anlamını gösterir, sen duayı ezberden okursun ve sonra açarsın. Bildiğin dualar daha seyrek, zayıf olanlar daha sık gelir.';
+
+  @override
+  String duaMemoDue(int count) {
+    return 'Bugün: $count dua';
+  }
+
+  @override
+  String get duaMemoAdd => 'Ezberle';
+
+  @override
+  String get duaMemoRemove => 'Ezber listesinden çıkar';
+
+  @override
+  String get duaMemoPrompt => 'Bu anlamdaki duayı ezberden oku, sonra aç.';
+
+  @override
+  String get habitsTitle => 'Alışkanlıklar';
+
+  @override
+  String get habitsDesc =>
+      'Kendin için güzel alışkanlıklar – seri yok, sıralama yok, yalnızca bu cihazda.';
+
+  @override
+  String get habitsEmpty => 'Henüz alışkanlık yok.';
+
+  @override
+  String get habitAdd => 'Alışkanlık ekle';
+
+  @override
+  String get habitName => 'Ad';
+
+  @override
+  String habitSummary(int week, int month) {
+    return 'Son 7 günün $week gününde · son 30 günün $month gününde';
+  }
+
+  @override
+  String habitDeleteConfirm(String name) {
+    return '“$name” geçmişiyle birlikte silinsin mi?';
+  }
+
+  @override
+  String get habitsNote =>
+      'Bilerek seri sayacı yok: kaçırılan bir gün hiçbir şeyi sıfırlamaz.';
+
+  @override
+  String get habitSugQuran => 'Kur’an oku';
+
+  @override
+  String get habitSugMorning => 'Sabah zikirleri';
+
+  @override
+  String get habitSugEvening => 'Akşam zikirleri';
+
+  @override
+  String get habitSugSadaqah => 'Sadaka ver';
 }

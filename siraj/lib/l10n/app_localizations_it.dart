@@ -1958,4 +1958,112 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get icsNote =>
       'Gli orari seguono la tua posizione e il metodo di calcolo. Se cambiano, ricrea il file.';
+
+  @override
+  String get hifzSabaq => 'Sabaq (nuovo)';
+
+  @override
+  String get hifzSabqi => 'Sabqi (recente)';
+
+  @override
+  String get hifzManzil => 'Manzil (consolidato)';
+
+  @override
+  String get hifzSabaqDesc => 'Versetti nuovi non ancora ricordati';
+
+  @override
+  String get hifzSabqiDesc => 'Versetti memorizzati di recente';
+
+  @override
+  String get hifzManzilDesc => 'Versetti tenuti per tre settimane';
+
+  @override
+  String get hifzGroupsNote =>
+      'I tre gruppi seguono la divisione classica delle scuole di hifz: sabaq = nuova lezione, sabqi = ripasso recente, manzil = ripasso di ciò che è consolidato. Tocca un gruppo per ripassare solo quello (da ripassare / totale).';
+
+  @override
+  String get hifzReminderTitle => 'Promemoria hifz';
+
+  @override
+  String get hifzReminderDesc =>
+      'Solo nei giorni in cui ci sono versetti da ripassare';
+
+  @override
+  String get hifzReminderTime => 'Orario';
+
+  @override
+  String notifHifzBody(int count) {
+    return 'Oggi hai $count versetti da ripassare.';
+  }
+
+  @override
+  String get calendarExport => 'Giorni islamici nel calendario (3 anni)';
+
+  @override
+  String get duaMemoTitle => 'Imparare le duʿā a memoria';
+
+  @override
+  String get duaMemoEmpty =>
+      'Tocca l’icona del tocco su una duʿā per impararla.';
+
+  @override
+  String get duaMemoHow =>
+      'SIRAJ mostra il significato, tu reciti la duʿā a memoria e poi la scopri. Quelle che sai tornano meno spesso, quelle deboli più spesso.';
+
+  @override
+  String duaMemoDue(int count) {
+    return 'Da ripassare oggi: $count duʿā';
+  }
+
+  @override
+  String get duaMemoAdd => 'Impara a memoria';
+
+  @override
+  String get duaMemoRemove => 'Rimuovi dall’elenco';
+
+  @override
+  String get duaMemoPrompt =>
+      'Recita a memoria la duʿā con questo significato, poi scoprila.';
+
+  @override
+  String get habitsTitle => 'Abitudini';
+
+  @override
+  String get habitsDesc =>
+      'Buone abitudini per te – senza serie né classifiche, solo su questo dispositivo.';
+
+  @override
+  String get habitsEmpty => 'Ancora nessuna abitudine.';
+
+  @override
+  String get habitAdd => 'Aggiungi abitudine';
+
+  @override
+  String get habitName => 'Nome';
+
+  @override
+  String habitSummary(int week, int month) {
+    return 'In $week degli ultimi 7 giorni · in $month degli ultimi 30 giorni';
+  }
+
+  @override
+  String habitDeleteConfirm(String name) {
+    return 'Eliminare “$name” e la sua cronologia?';
+  }
+
+  @override
+  String get habitsNote =>
+      'Volutamente senza contatori di serie: un giorno saltato non azzera nulla.';
+
+  @override
+  String get habitSugQuran => 'Leggere il Corano';
+
+  @override
+  String get habitSugMorning => 'Adhkār del mattino';
+
+  @override
+  String get habitSugEvening => 'Adhkār della sera';
+
+  @override
+  String get habitSugSadaqah => 'Dare sadaqa';
 }

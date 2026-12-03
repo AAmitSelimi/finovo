@@ -1061,5 +1061,67 @@
   "icsNeutralDesc": "Kollegen sehen nur, dass du beschäftigt bist.",
   "icsBusy": "Beschäftigt",
   "icsShare": "Kalenderdatei teilen",
-  "icsNote": "Die Zeiten folgen deinem Ort und deiner Berechnungsmethode. Ändern sich diese, erstelle die Datei neu."
+  "icsNote": "Die Zeiten folgen deinem Ort und deiner Berechnungsmethode. Ändern sich diese, erstelle die Datei neu.",
+  "hifzSabaq": "Sabaq (neu)",
+  "hifzSabqi": "Sabqi (kürzlich)",
+  "hifzManzil": "Manzil (gefestigt)",
+  "hifzSabaqDesc": "Neue Verse, die noch nicht sicher sitzen",
+  "hifzSabqiDesc": "Kürzlich gelernte Verse",
+  "hifzManzilDesc": "Verse, die drei Wochen Abstand überstanden haben",
+  "hifzGroupsNote": "Die drei Gruppen folgen der klassischen Einteilung der Hifz-Schulen: Sabaq = neue Lektion, Sabqi = jüngste Wiederholung, Manzil = Wiederholung des Gefestigten. Tippe auf eine Gruppe, um nur sie zu wiederholen (fällig / gesamt).",
+  "hifzReminderTitle": "Hifz-Erinnerung",
+  "hifzReminderDesc": "Nur an Tagen, an denen Verse zur Wiederholung fällig sind",
+  "hifzReminderTime": "Uhrzeit",
+  "notifHifzBody": "Heute sind {count} Verse zur Wiederholung fällig.",
+  "@notifHifzBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarExport": "Islamische Tage in den Kalender (3 Jahre)",
+  "duaMemoTitle": "Duas auswendig lernen",
+  "duaMemoEmpty": "Tippe bei einem Dua auf das Hut-Symbol, um es zu lernen.",
+  "duaMemoHow": "SIRAJ zeigt dir die Bedeutung, du sprichst das Dua auswendig und deckst es dann auf. Sichere Duas kommen seltener, schwache öfter.",
+  "duaMemoDue": "Heute fällig: {count} Duas",
+  "@duaMemoDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duaMemoAdd": "Auswendig lernen",
+  "duaMemoRemove": "Aus der Lernliste entfernen",
+  "duaMemoPrompt": "Sprich das Dua mit dieser Bedeutung auswendig, dann decke es auf.",
+  "habitsTitle": "Gewohnheiten",
+  "habitsDesc": "Gute Gewohnheiten für dich – ohne Serien, ohne Rangliste, nur auf diesem Gerät.",
+  "habitsEmpty": "Noch keine Gewohnheiten.",
+  "habitAdd": "Gewohnheit hinzufügen",
+  "habitName": "Name",
+  "habitSummary": "An {week} der letzten 7 Tage · an {month} der letzten 30 Tage",
+  "@habitSummary": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "habitDeleteConfirm": "„{name}“ samt Verlauf löschen?",
+  "@habitDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitsNote": "Bewusst ohne Serien-Zähler: ein verpasster Tag setzt nichts zurück.",
+  "habitSugQuran": "Quran lesen",
+  "habitSugMorning": "Morgen-Adhkar",
+  "habitSugEvening": "Abend-Adhkar",
+  "habitSugSadaqah": "Sadaqa geben"
 }
