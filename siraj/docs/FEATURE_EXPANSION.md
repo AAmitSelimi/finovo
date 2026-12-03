@@ -1,0 +1,387 @@
+# SIRAJ – Functionality Expansion
+
+This document covers functional capabilities only. It assesses the 90 requested features against what SIRAJ already does, and proposes 30 additional features.
+
+**Legend – "Runs on"**
+- **Local** – works on the device with data SIRAJ already ships or can compute (astronomy, the verified Quran text, the five bundled translations, bundled hadith).
+- **Data** – needs an additional source text that is licensed and verified (tafsir, word-by-word, morphology, timing data). It runs locally once bundled.
+- **AI** – needs a speech, vision or language model, either on the device or as a service.
+- **API** – needs a live external service (maps, product databases, events, prices).
+
+**Legend – "Verification"**
+- **Q** – the Quran text must come verbatim from the verified Tanzil asset. It is never generated or edited.
+- **H** – the hadith must carry its source and grading from the bundled collections.
+- **S** – it is an editorial or legal (fiqh) text: a scholar must review it before release, and differences between the madhahib are shown, not hidden.
+- **—** – no religious content.
+
+**Already in SIRAJ** (marked ✅ when a feature builds on it):
+- Verified Quran text with five translations and per-ayah audio from five reciters.
+- Quran search, bookmarks and favourites.
+- Prayer times for eight methods plus the Asr school, Qibla and Adhan notifications.
+- Islamic calendar with an offset.
+- 46 duas, 43 bundled hadiths, the 40 hadiths of an-Nawawi, and the prophets named in the Quran.
+- 10 lessons in six languages.
+- Tasbih counter.
+- Ramadan centre with qada tracking and goals.
+- Zakat calculator with both gold and silver nisab.
+- Kids mode with a PIN and a quiz.
+- Offline SIRAJ AI that cites its sources and says when it cannot answer.
+- Cloud sync, data export and account deletion.
+
+---
+
+## Part A – The 90 requested features
+
+### Quran
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 1 | Hifz assistant | The user picks a range. SIRAJ hides the ayah (or every second word), loops the per-ayah audio N times with gaps, and records new lessons (sabaq), recent revision (sabqi) and older revision (manzil). | Local ✅ audio | Q |
+| 2 | Intelligent revision scheduling | Spaced repetition per ayah, weighted by self-rated strength and test errors. A weak passage comes back sooner, and a daily revision load is capped. | Local | Q |
+| 3 | Recitation recording & analysis | Records the user, then shows the recorded length and the pauses against the reference ayah. Analysis beyond that needs #4. | Local (recording) / AI | Q |
+| 4 | Tajweed mistake detection | A Quran-specific speech model aligns the recitation with the reference text and flags missing, added or substituted words. Phoneme-level rules (madd, ghunnah, qalqalah) only where the model is reliable, and every flag is shown as a hint, never a verdict. | AI | Q + teacher review of model accuracy |
+| 5 | Word-by-word learning | Each word with its meaning, root and grammatical form. | Data (word-by-word translation and morphology; licence check needed, e.g. Quranic Arabic Corpus is GPL) | Q + S for the meanings |
+| 6 | Quran vocabulary memorisation | The most frequent Quranic words, roots first; one word covers many occurrences. Uses #48 flashcards. | Data (#5) | Q |
+| 7 | Thematic search | Topic index (e.g. patience, parents, mercy) mapped to ayah references. | Data (curated index) | Q + S for the curation |
+| 8 | Quran page scanner | Photo of a mushaf page → recognised page/surah/ayah → opens it in SIRAJ. Never replaces the text with the OCR result. | AI (OCR) | Q |
+| 9 | Ayah recognition from audio | Listens to a recitation and identifies surah and ayah by matching it against the verified text. | AI (ASR) | Q |
+| 10 | Reflection & personal notes | Private notes per ayah, tags, searchable, included in the export, never public. | Local | — |
+| 11 | Compare tafsir sources | Two or more tafsirs side by side for one ayah, each labelled with author, school and edition. | Data (e.g. Ibn Kathir Arabic, as-Sa'di; translated tafsirs need licences) | S |
+| 12 | Synchronised highlighting | Highlights the ayah currently playing. Feasible now, because the audio is already per ayah. Word-level highlighting needs timing data. | Local ✅ / Data (word timings) | Q |
+| 13 | Personal learning plans | Goal (khatm by a date, a juz in hifz, understanding a surah) turned into daily portions that re-plan after missed days. | Local | — |
+| 14 | Memorisation tests | "Continue from here", "Which surah?", "What comes before/after?" and "Fill the missing word" tests, drawn from the user's own hifz range. | Local | Q |
+| 15 | Reading comprehension exercises | Questions on the meaning of an ayah, answered from the user's chosen translation, with the translation cited. | Local (with #7 / #11 for depth) | Q + S for the question text |
+
+### Islamic knowledge
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 16 | Verified AI question answering | ✅ exists offline. Extend the library it retrieves from. An online model, if added, may only phrase answers drawn from retrieved verified passages, and must say "no source found" otherwise. | Local ✅ / AI | Q H S |
+| 17 | Hadith authenticity & source explorer | For each hadith: collection, number, book, grading by the named muhaddith, and other narrations of it. | Data (graded collections) | H |
+| 18 | Compare scholarly opinions | Per question, the position of each madhab with its evidence and source. Extends the madhab notes already in the lessons. | Data | S (mandatory) |
+| 19 | Terminology encyclopedia | Islamic terms in six languages, each with Arabic, transliteration, definition and source. | Local (curated) | S |
+| 20 | Interactive Islamic history | Timeline of events, each with a date (Hijri and Gregorian), place and source. | Local (curated) | S |
+| 21 | Prophets' stories | ✅ the list of 25 prophets with Quran references exists. Add a story built only from the cited ayahs plus the sahih hadith about each prophet. | Local | Q H S |
+| 22 | Knowledge quizzes | ✅ kids quiz exists. Add quizzes for adults, generated only from lessons, duas and hadith metadata. | Local | S |
+| 23 | Research assistant | Collects ayahs, hadith and lesson passages on a question into a dossier with full citations. Exportable. | Local / AI (#83) | Q H |
+| 24 | Quran–hadith cross-reference | An ayah shows the hadith that cite it, and a hadith shows the ayahs it explains. | Data | Q H |
+| 25 | Knowledge relationship explorer | Links between prophets, places, events, ayahs and hadith ("everything about Musa"). | Local (graph of curated links) | S |
+
+### Worship & daily life
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 26 | Personal worship planner | Daily plan: fard, sunnah prayers, Quran portion, adhkar, fasts, each with an optional reminder. | Local | S (which sunnahs) |
+| 27 | Prayer consistency tracking | The user ticks each prayer: on time, late or prayed in congregation. Private trends; never shared, never ranked. | Local | — |
+| 28 | Missed prayer (qada) tracking | Count by prayer, a repayment plan of "+N per day", and a counter of progress. | Local ✅ (fasting qada exists) | S |
+| 29 | Personal dhikr goals | Daily targets per dhikr, linked to the Tasbih counter, with streak-free (no pressure) statistics. | Local ✅ tasbih | H |
+| 30 | Morning/evening adhkar automation | A reminder after Fajr and Asr (or Maghrib, depending on the view followed) opens the adhkar set and tracks completion. | Local ✅ duas, notifications | H S (timing) |
+| 31 | Dua organiser | ✅ favourites exist. Add personal collections, the user's own private duas, and occasions. | Local | H for the bundled duas |
+| 32 | Ramadan planning assistant | ✅ exists. Add a khatm split, i'tikaf planning for the last ten nights, and a zakat al-fitr reminder before Eid. | Local | S |
+| 33 | Fasting history | A log of every fast: Ramadan, qada, sunnah, nadhr or kaffarah. | Local ✅ partial | — |
+| 34 | Voluntary fasting recommendations | Mondays, Thursdays, the 13th–15th of each Hijri month, ʿArafah, ʿAshura and six days of Shawwal, each with its hadith. Never suggests a forbidden day (Eid). | Local ✅ calendar | H S |
+| 35 | Zakat approaches | ✅ gold or silver nisab exists. Add debts deductible or not, jewellery by madhab, shares, crypto and business stock, each labelled with its school. | Local + API (live gold/silver prices) | S (mandatory) |
+| 36 | Sadaqah tracking | Private log of giving, recurring pledges and receipts (for German tax returns). | Local | — |
+| 37 | Calendar personalisation | ✅ offset exists. Add personal dates (family, anniversaries) in Hijri or Gregorian, and a choice between the Umm al-Qura calendar and a local moon-sighting authority. | Local | S |
+| 38 | Travel prayer assistant | Detects the distance from home and shows qasr/jamʿ rules per madhab (distance and duration thresholds differ), with a prayer plan for the trip. | Local (GPS) | S |
+| 39 | Hajj & Umrah assistant | Step-by-step rites with the day, place and duas; a tawaf/saʿi counter; and the conditions for each type (tamattuʿ, qiran, ifrad). | Local | Q H S |
+| 40 | Daily reflection journal | Private journal with optional prompts from the ayah of the day. Exportable and deletable. | Local | — |
+
+### Learning & education
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 41 | Arabic speaking practice | Dialogue drills in Modern Standard Arabic. The user speaks and gets a transcript back. | AI (ASR) | — |
+| 42 | Pronunciation analysis | Letter-level feedback for difficult letters (ع ح ق ض ص ط ظ). | AI | — (for the Quran see #4) |
+| 43 | Arabic writing recognition | The user writes letters or words with a finger, and SIRAJ checks the letter shape and its connected forms. | AI (on-device handwriting model) | — |
+| 44 | Quranic grammar training | Iʿrab exercises on real ayahs: identify the verb, subject and object. | Data (#5 morphology) | Q S |
+| 45 | Personalised vocabulary exercises | Draws from the user's hifz range and weak words. | Local (#5, #48) | Q |
+| 46 | Adaptive courses | Course paths through the lessons that skip content the user already knows, based on placement questions. | Local ✅ lessons | S |
+| 47 | Retention testing | Re-tests a lesson after 1, 7 and 30 days and reports what is fading. | Local | — |
+| 48 | Smart flashcards | Spaced-repetition cards (SM-2) for words, duas, terms and hadith texts. | Local | Per card source |
+| 49 | Daily personalised exercises | A 5-minute mix: one due card, one test question, one ayah. | Local | — |
+| 50 | Study plan generator | From the user's goal and minutes per day, an ordered plan over the lessons, Quran and hadith. | Local | — |
+
+### Family & community
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 51 | Children's learning | ✅ kids mode exists. Add levels, short surahs with audio loops, and duas for children. | Local | Q H |
+| 52 | Parent-managed goals | The parent sets goals inside the child's PIN-protected profile; progress stays on the device. | Local ✅ PIN | — |
+| 53 | Family activities | Weekly family tasks (learn a dua together, read a story) with a shared checklist. | Local / sync | S |
+| 54 | New Muslim journey | Shahada, wudu, the first prayer with transliteration, then a gradual 30-day path. | Local ✅ lessons | S |
+| 55 | Mosque event discovery | Events published by the mosques themselves. | API (mosques publish via the admin panel) | Mosque moderation |
+| 56 | Community educational events | Classes and halaqas with a topic, teacher and language. | API | Moderation |
+| 57 | Marriage education | Course on rights and duties, the contract (ʿaqd) and mahr, with madhab differences. | Local | S (mandatory) |
+| 58 | Family quizzes | A quiz played on one device by several family members in turn. | Local | S |
+| 59 | Funeral education | Ghusl, kafan and janazah prayer steps, ʿiddah, condolence duas. | Local | Q H S |
+| 60 | Hajj group tools | A shared itinerary, an emergency card, a meeting point and a group checklist. | API (sync) | — |
+
+### Intelligent & innovative
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 61 | AI Quran study assistant | Explains an ayah using only the bundled translations and licensed tafsir, quoting them. It never paraphrases the Quran text itself. | Local / AI | Q S |
+| 62 | AI quizzes from verified sources | Builds questions only from passages that carry an ID and a source; each question shows the source it came from. | AI (optional) | Q H S |
+| 63 | Learning recommendations | Suggests the next lesson, card or surah from the user's own progress, on the device. | Local | — |
+| 64 | Recitation improvement coach | Turns #4 results over time into a plan ("practise madd in Al-Mulk"). | AI | Teacher review |
+| 65 | Voice assistant | "When is Asr?", "Play Al-Kahf", "Where is the Qibla?". Spoken commands for existing functions. | AI (on-device speech) | — |
+| 66 | Natural-language Quran search | "Verses about patience in hardship" → ranked ayahs by meaning across the bundled translations. | Local (embeddings) / AI | Q |
+| 67 | Quran image recognition | Identifies an ayah from a photo of calligraphy, a poster or a screen. | AI | Q |
+| 68 | Personal knowledge library | Saved ayahs, hadith, notes and research dossiers in one searchable, exportable collection. | Local | — |
+| 69 | Smart revision reminders | Reminds the user only when cards or hifz portions are due, at times they usually read. | Local | — |
+| 70 | Mistake-adaptive learning | Wrong answers raise the frequency of related cards and lessons. | Local | — |
+
+### Everyday tools
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 71 | Halal ingredient scanner | Barcode or ingredient photo → flags E-numbers and ingredients that are haram, doubtful or halal per school. Always shows "check the certificate"; never a guarantee. | API (Open Food Facts) + AI (OCR) | S (mandatory) |
+| 72 | Ingredient & certification info | Who certified a product, the standard used, and the certifier's own listing. | API (certifier data, needs agreements) | Certifier |
+| 73 | Muslim travel assistance | At the destination: prayer times, Qibla, nearby mosques, halal food, and the local calendar authority. | API (maps) | — |
+| 74 | Mosque & prayer-room finder | Nearby mosques and prayer rooms (airports, universities). | API (OpenStreetMap) | — |
+| 75 | Calendar synchronisation | Exports Islamic dates and personal Hijri dates to the device calendar (ICS). | Local | — |
+| 76 | Travel time adjustment | Recalculates prayer times on arrival and warns when the time zone changes. | Local ✅ calculator | — |
+| 77 | Habit tracking | Private habits (siwak, sadaqah, adhkar) without public streaks or rankings. | Local | — |
+| 78 | Offline content | ✅ Quran, translations, lessons and hadith are offline; audio is streamed. Add downloading recitations per surah. | Local + download | Q |
+| 79 | Religious goal tracking | Long-term goals ("memorise Juz ʿAmma by Ramadan") with milestones. | Local | — |
+| 80 | Educational audio playlists | Queues of surahs, duas and lessons; audio needs licensed lecture content. | Local / Data | Q S |
+
+### Advanced (premium)
+
+| # | Feature | What SIRAJ will do | Runs on | Verif. |
+|---|---|---|---|---|
+| 81 | Learning analytics | Charts of minutes, ayahs revised, accuracy and retention, kept on the device. | Local | — |
+| 82 | Personalised hifz coaching | Combines #1, #2, #4 and #14 into a weekly coached plan. | Local / AI | Q + teacher |
+| 83 | AI research with references | An online model may summarise only retrieved, cited passages; every sentence is linked to its source. | AI | Q H S |
+| 84 | Advanced tafsir comparison | #11 plus a summary of the points where the tafsirs agree and differ, each quoted. | Data / AI | S |
+| 85 | Pronunciation training | #42 extended with makharij (points of articulation) lessons and minimal-pair drills. | AI | Teacher review |
+| 86 | Expanded offline library | Downloadable packs (tafsir, more hadith collections, audio). | Data | Per source |
+| 87 | Educational recommendations | #63 across all content types. | Local | — |
+| 88 | Advanced Quran search | By root, lemma, morphological pattern, juz/page range, sajdah ayahs and Meccan/Medinan surahs. | Data (#5) | Q |
+| 89 | Long-term progress analysis | Year-over-year trends for hifz retention and reading volume. | Local | — |
+| 90 | Multi-user family features | Several profiles on one device or in a family group; each profile stays private unless shared. | Local / sync | — |
+
+---
+
+## Part B – 30 additional features
+
+**1. Prayer Window Guard**
+- **What it does:** Warns before the time of the current prayer ends (Fajr before sunrise, Asr before sunset). Also shows the three times when prayer is disliked: sunrise, the zenith and sunset.
+- **Benefit:** Prevents missing a prayer that is still due. Most apps only announce the start.
+- **Runs on:** Local (astronomy SIRAJ already computes).
+- **Verification:** S – the makruh windows and the end of Asr/ʿIsha differ by madhab.
+
+**2. Jumuʿah Companion**
+- **What it does:** A Friday checklist: ghusl, early arrival, reading Al-Kahf (with progress), salawat and the dua hour after Asr. Each item has its hadith and a reminder on Thursday evening.
+- **Benefit:** Turns the Friday sunnahs into a weekly routine.
+- **Runs on:** Local.
+- **Verification:** H S.
+
+**3. Celestial Qibla Check**
+- **What it does:** Computes the moments when the sun (or moon) stands exactly in the Qibla direction, or exactly opposite it, at the user's location. A shadow then points to the Qibla, with no compass needed.
+- **Benefit:** A reliable Qibla where phone compasses fail (steel buildings, cars, magnetic interference).
+- **Runs on:** Local.
+- **Verification:** — (pure astronomy). The method is documented by scholars as valid.
+
+**4. High-Latitude Advisor**
+- **What it does:** For places in the far north (Scandinavia, North Germany in summer), shows when Fajr or ʿIsha cannot be calculated normally. It compares the rules (middle of the night, one-seventh, angle-based, nearest day) with their times side by side.
+- **Benefit:** An informed choice instead of an opaque default.
+- **Runs on:** Local.
+- **Verification:** S.
+
+**5. Mosque Timetable Matcher**
+- **What it does:** The user imports their mosque's timetable (CSV, PDF, or a photo read by OCR). SIRAJ finds the calculation method, angles and offsets that reproduce it, and applies them.
+- **Benefit:** The app's times finally match the local mosque, a frequent complaint.
+- **Runs on:** Local (OCR via AI optional).
+- **Verification:** — (fits the mosque's own published times).
+
+**6. Hilal Visibility Forecast**
+- **What it does:** For the evening of the 29th of a Hijri month, computes moon age, elongation and altitude. It predicts the crescent's visibility by recognised criteria (Odeh, Yallop): naked eye, optical aid only, or not visible.
+- **Benefit:** Understand why communities start Ramadan or Eid on different days.
+- **Runs on:** Local.
+- **Verification:** S – it explains that sighting versus calculation is a juristic question and makes no ruling.
+
+**7. Sighting Announcement Follow**
+- **What it does:** The user follows their mosque or council. Its official announcement ("Ramadan begins tomorrow") adjusts SIRAJ's calendar and notifications.
+- **Benefit:** The app follows the user's community, not a foreign calendar.
+- **Runs on:** API (announcements published through the admin panel).
+- **Verification:** Only verified mosque accounts may publish.
+
+**8. Waqf Sign Trainer**
+- **What it does:** Teaches the pause marks that are already in the verified Uthmani text (ۖ ۗ ۚ ۛ ۘ ۙ). Exercises: where must one stop, may one stop, must one not stop.
+- **Benefit:** Correct pausing changes meaning; this is rarely taught in apps.
+- **Runs on:** Local (the marks are in the asset).
+- **Verification:** Q S.
+
+**9. Sajdat at-Tilawah Companion**
+- **What it does:** When reading or listening reaches one of the sajdah ayahs, SIRAJ shows a notice with the sujud dua and the madhab note on whether the prostration is obligatory or sunnah. Audio can pause automatically.
+- **Benefit:** The user does not miss the prostration of recitation.
+- **Runs on:** Local (sajdah positions are in the metadata).
+- **Verification:** H S.
+
+**10. Mutashabihat Trainer**
+- **What it does:** Finds near-identical ayahs across the Quran by comparing the verified text. It shows them side by side with the differing words highlighted, then tests "which surah has which wording".
+- **Benefit:** The biggest source of mix-ups for huffaz, handled systematically.
+- **Runs on:** Local.
+- **Verification:** Q (computed from the verified text only).
+
+**11. Group Khatm**
+- **What it does:** A private invitation link lets family or friends split the 30 juz (or 604 pages) for a shared completion, for example for Ramadan or for a deceased person. Each person ticks their part.
+- **Benefit:** A common practice in many communities, coordinated without WhatsApp lists.
+- **Runs on:** API (SIRAJ sync).
+- **Verification:** — (only members see the group).
+
+**12. Mirath (Inheritance) Calculator**
+- **What it does:** The user enters the heirs. SIRAJ computes the fixed shares (Quran 4:11, 4:12, 4:176), residuaries and exclusions, plus ʿawl and radd, with the steps shown and the differences between the madhahib.
+- **Benefit:** A complex, frequently needed calculation, made transparent.
+- **Runs on:** Local.
+- **Verification:** Q S (mandatory). It is not legal advice; the user is pointed to a scholar or court.
+
+**13. Kaffarah & Fidyah Calculator**
+- **What it does:** Computes the fidyah for fasts that cannot be made up, the kaffarah for a broken fast or a broken oath, and the fitrah amounts. Amounts come from the user's local authority or the scholar's figure.
+- **Benefit:** Clear answers to a confusing set of obligations.
+- **Runs on:** Local.
+- **Verification:** S (mandatory). Regional amounts are entered, not invented.
+
+**14. Wasiyyah Planner**
+- **What it does:** A checklist and a draft for an Islamic will: bequests to non-heirs at most one third, debts first, burial wishes and a guardian for children. Exported as a document for a lawyer.
+- **Benefit:** Prepares one of the most neglected obligations.
+- **Runs on:** Local.
+- **Verification:** S plus a local legal note (German inheritance law applies alongside).
+
+**15. Halal Stock Screener**
+- **What it does:** Screens shares and ETFs against recognised standards (AAOIFI: debt ratio, interest income, haram revenue) and shows the purification amount for dividends.
+- **Benefit:** Ethical investing without guesswork.
+- **Runs on:** API (financial data).
+- **Verification:** S – the standard used is named.
+
+**16. Dayn Ledger (Quran 2:282)**
+- **What it does:** A private record of debts owed and owing, with date, witness, due date and reminders, and an option to forgive (sadaqah).
+- **Benefit:** Follows the Quranic instruction to write debts down and prevents disputes.
+- **Runs on:** Local.
+- **Verification:** Q (the cited ayah).
+
+**17. Haid & Nifas Helper**
+- **What it does:** A private log of menstrual and post-natal bleeding. Derives which prayers are excused and which fasts must be made up, per madhab, including the minimum and maximum durations of each school.
+- **Benefit:** A sensitive, frequently asked area with no reliable app support.
+- **Runs on:** Local only. It is never synced unless the user explicitly chooses to.
+- **Verification:** S (mandatory). Privacy is critical.
+
+**18. Miqat & In-Flight Prayer**
+- **What it does:** On a flight to Makkah, warns before the plane crosses the miqat for ihram. On any flight, computes prayer times along the route from the aircraft's position and time.
+- **Benefit:** Solves two real travel problems: ihram at the right place, and prayer in the air.
+- **Runs on:** Local (GPS or the entered route).
+- **Verification:** S (miqat boundaries, rulings on praying on a plane).
+
+**19. Newborn Sunnah Guide & Names**
+- **What it does:**
+  - A checklist for a newborn: adhan in the ear (with its grading discussed), tahnik, ʿaqiqah on day 7 and the head shaving.
+  - A names list from the Quran and the companions, with meanings and sources.
+- **Benefit:** Parents get the sunnah with sources, not folklore.
+- **Runs on:** Local.
+- **Verification:** H S.
+
+**20. Iqamah Sync**
+- **What it does:** The user follows a mosque, and SIRAJ shows that mosque's iqamah (congregation) times, published by the mosque. Reminders are set relative to the iqamah, not the adhan.
+- **Benefit:** The user knows when to leave home for prayer in congregation.
+- **Runs on:** API (mosque admin panel).
+- **Verification:** Only verified mosques may publish.
+
+**21. Salah Focus Mode**
+- **What it does:** Turns on Do Not Disturb automatically for a chosen time from the adhan (or iqamah), or when the user is at a saved mosque location. It turns off afterwards.
+- **Benefit:** Fewer phone interruptions during prayer.
+- **Runs on:** Local (Android DND permission).
+- **Verification:** —
+
+**22. Quran Braille Export**
+- **What it does:** Converts an ayah or a surah from the verified text into Arabic Braille (Unicode Braille, by the published Arabic Braille code). It can be sent to refreshable Braille displays.
+- **Benefit:** Access to the Quran for blind users.
+- **Runs on:** Local (deterministic mapping).
+- **Verification:** Q – the output is checked by a Braille Quran reader before release.
+
+**23. Prayer-Aware Calendar Blocks**
+- **What it does:** Exports the prayer times at work or school as "busy" blocks to the user's work calendar. Optional; only the time is shared, not the reason.
+- **Benefit:** Colleagues stop booking meetings over prayer time.
+- **Runs on:** Local (ICS export or calendar API).
+- **Verification:** —
+
+**24. Prayer Accommodation Letter**
+- **What it does:** Generates a polite, factual letter to an employer or school explaining the prayer needs. It includes the actual time windows for the season and the short duration needed.
+- **Benefit:** Makes a common, awkward conversation easier.
+- **Runs on:** Local (templates in six languages).
+- **Verification:** —
+
+**25. Asbab an-Nuzul**
+- **What it does:** The occasions of revelation for an ayah, from a classical source (al-Wahidi), with the grading of each report.
+- **Benefit:** Context that prevents misreading an ayah.
+- **Runs on:** Data (licensed or public-domain edition).
+- **Verification:** Q H S.
+
+**26. Rakʿah Counter & Sahw Guide**
+- **What it does:** The phone lies at the prayer place and counts the sujud using the proximity sensor. If the user is unsure of the count, it shows how many rakʿahs they prayed. A decision guide then gives the sujud as-sahw rule for the situation, per madhab.
+- **Benefit:** Helps the elderly, the forgetful and new Muslims.
+- **Runs on:** Local (sensors).
+- **Verification:** S (sahw rulings). The count is an aid; doubt rules still apply.
+
+**27. Live Khutbah Translation**
+- **What it does:** Live transcription and translation of an Arabic or Turkish khutbah into the user's language. Quran quotations are recognised and replaced by the verified text and translation instead of the machine translation.
+- **Benefit:** The user understands the Friday sermon.
+- **Runs on:** AI (speech and translation).
+- **Verification:** Q (quotations swapped for verified text). The rest is labelled "machine translation".
+
+**28. Halaqa & Ijazah Tracker**
+- **What it does:**
+  - A teacher assigns a portion; the student recites.
+  - The teacher marks mistakes at their exact positions in the text and signs off completed ranges (by QR code or an account).
+  - Builds a verified record towards an ijazah.
+- **Benefit:** Connects self-study with a real teacher, which no automatic tajweed tool replaces.
+- **Runs on:** API (sync between teacher and student).
+- **Verification:** The teacher is the verifier.
+
+**29. Rukhsah Guide**
+- **What it does:** Situational rulings with sources:
+  - praying while ill (sitting, lying);
+  - tayammum when there is no water or using it would harm;
+  - wiping over socks or a bandage;
+  - praying on a moving vehicle;
+  - fasting during illness or pregnancy.
+- **Benefit:** The easements Islam grants, found when they are needed.
+- **Runs on:** Local.
+- **Verification:** Q H S (mandatory).
+
+**30. Translation Comparator**
+- **What it does:** Shows one ayah in all bundled translations (German, English, Albanian, Italian, Turkish) at once, with each translator named. Optionally highlights words where the translations diverge.
+- **Benefit:** Shows the range of meaning of the Arabic, helps multilingual families and teachers, and works offline today.
+- **Runs on:** Local (all data is already bundled).
+- **Verification:** Q (the translations are verified as bundled).
+
+---
+
+## Part C – What can be built when
+
+**Wave 1 – local only, no new sources needed (can start immediately)**
+- Quran: #1, #2, #10, #12 (ayah level), #13, #14
+- Worship: #26–#30, #33, #34, #36, #38, #40
+- Learning: #46–#50, #63, #68–#70, #75–#77, #79, #81, #89
+- New features: B1–B5, B8–B10, B16, B21, B23, B24, B30
+
+**Wave 2 – needs licensed and verified source data**
+- Word-by-word and morphology: #5, #6, #44, #45, #88
+- Tafsir: #11, #84; asbab an-nuzul: B25
+- Graded hadith collections: #17, #24
+- Curated topic index: #7
+
+**Wave 3 – needs scholar sign-off before release**
+- Fiqh-heavy tools: #18, #35, #57, #59, B6, B12–B14, B17, B19, B26, B29
+- These can be built in Wave 1 or 2, but stay marked "review pending" until a scholar signs off.
+
+**Wave 4 – needs AI models or external services**
+- Recitation and speech: #3, #4, #8, #9, #41–#43, #64, #65, #67, #85, B27
+- External data: #55, #56, #60, #71–#74, B7, B11, B15, B18 (route data), B20, B28
+
+**Rules that apply to every wave**
+- Quran text is shown only verbatim from the verified asset. AI never writes, completes or "corrects" an ayah.
+- Every religious statement carries its source. Without a source, the answer is "no reliable source found".
+- Personal worship data (prayers, fasts, journal, haid log, debts) stays on the device by default. It is never ranked or compared, and is shared only when the user explicitly chooses to.
+- Detection features (tajweed, halal scanner, rakʿah counter) present results as aids with their uncertainty, never as rulings.
