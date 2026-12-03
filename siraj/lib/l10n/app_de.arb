@@ -740,6 +740,162 @@
   "bgSand": "Sand",
   "bgCream": "Creme",
   "bgBlack": "Schwarz",
+  "ayahTools": "Mehr zu diesem Vers",
+  "ayahToolsTitle": "Vers {key}",
+  "@ayahToolsTitle": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "personalNote": "Persönliche Notiz",
+  "notePrivateHint": "Nur auf diesem Gerät gespeichert. Wird nie geteilt oder synchronisiert; im Datenexport enthalten.",
+  "noteHint": "Deine Gedanken zu diesem Vers …",
+  "noteSaved": "Gespeichert",
+  "myNotes": "Meine Notizen",
+  "compareTranslations": "Übersetzungen",
+  "similarVerses": "Ähnliche Verse",
+  "similarVersesNone": "Zu diesem Vers gibt es keinen fast gleichlautenden Vers.",
+  "similarVersesNote": "Automatisch aus dem geprüften Quran-Text ermittelt. Markiert sind die Wörter, die sich unterscheiden – hilfreich beim Auswendiglernen.",
+  "openVerse": "Öffnen",
+  "hifzTitle": "Hifz – Auswendiglernen",
+  "hifzIntro": "Wähle die Verse, die du auswendig lernst. SIRAJ plant die Wiederholungen, spielt die Rezitation in Schleife ab und testet dich – alles auf deinem Gerät.",
+  "hifzCardEmpty": "Lernplan für dein Auswendiglernen anlegen",
+  "hifzEmpty": "Füge zuerst einen Abschnitt hinzu, den du auswendig lernst.",
+  "hifzAdd": "Abschnitt hinzufügen",
+  "hifzRanges": "Meine Abschnitte",
+  "hifzSurah": "Sure",
+  "hifzFrom": "Von Vers",
+  "hifzTo": "Bis Vers",
+  "hifzInvalidRange": "Bitte einen gültigen Versbereich eingeben.",
+  "hifzDue": "Heute fällig: {count} Verse",
+  "@hifzDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzNothingDue": "Heute ist keine Wiederholung fällig.",
+  "hifzStartReview": "Wiederholen",
+  "hifzStartTest": "Test",
+  "hifzStrong": "{strong} von {total} Versen gefestigt",
+  "@hifzStrong": {
+    "placeholders": {
+      "strong": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzListen": "Anhören (3× pro Vers)",
+  "hifzRemove": "Abschnitt entfernen",
+  "hifzScheduleNote": "Wiederholungen folgen dem Prinzip der verteilten Wiederholung: Verse, die du sicher kannst, kommen seltener, schwache Verse öfter. Ein Vers gilt als gefestigt, wenn er drei Wochen Abstand übersteht.",
+  "hifzRecallPrompt": "Sage den Vers auswendig auf und decke ihn dann auf.",
+  "hifzPrevious": "Vorheriger Vers",
+  "hifzSurahStart": "Anfang der Sure",
+  "hifzReveal": "Aufdecken",
+  "recallAgain": "Nochmal",
+  "recallHard": "Schwer",
+  "recallGood": "Gut",
+  "recallEasy": "Leicht",
+  "hifzSessionDone": "Geschafft – {count} Wiederholungen heute.",
+  "@hifzSessionDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzQuestionNext": "Welcher Vers kommt als Nächstes?",
+  "hifzQuestionSurah": "Aus welcher Sure ist dieser Vers?",
+  "hifzQuestionWord": "Welches Wort fehlt?",
+  "hifzCorrect": "Richtig!",
+  "hifzWrong": "Nicht ganz – die richtige Antwort ist markiert.",
+  "hifzScore": "Ergebnis: {score} von {total}",
+  "@hifzScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizRestart": "Neuer Test",
+  "tomorrow": "Morgen",
+  "sunset": "Sonnenuntergang",
+  "endWarningOff": "Keine Warnung vor Ende der Gebetszeit",
+  "endWarningBefore": "Warnung {minutes} Min. vor Ende ({end})",
+  "@endWarningBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEndBody": "Die Zeit für {prayer} endet um {time}. Falls du noch nicht gebetet hast: jetzt ist die Gelegenheit.",
+  "@notifEndBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sunQiblaTitle": "Qibla mit der Sonne finden",
+  "sunQiblaDesc": "Ohne Kompass: Zu diesen Zeiten steht die Sonne an deinem Ort genau in Richtung Qibla oder genau gegenüber. Berechnet aus dem Sonnenstand – unabhängig vom Handy-Kompass.",
+  "sunQiblaNone": "Heute und morgen steht die Sonne an deinem Ort nicht hoch genug in Qibla-Richtung.",
+  "sunQiblaFacing": "Blicke zur Sonne – das ist die Qibla.",
+  "sunQiblaShadow": "Die Sonne steht genau hinter der Qibla-Richtung: Der Schatten eines senkrechten Stabs zeigt zur Qibla.",
+  "prayerLogTitle": "Gebets-Tagebuch",
+  "prayerLogDesc": "Privat festhalten, wie du gebetet hast – mit Qada-Zähler",
+  "prayerLogPrivacy": "Nur für dich: wird nur auf diesem Gerät gespeichert, nie geteilt, verglichen oder bewertet.",
+  "prayerNotYet": "Die Zeit hat noch nicht begonnen.",
+  "markJamaah": "In Gemeinschaft",
+  "markOnTime": "Pünktlich",
+  "markLate": "Später",
+  "markMissed": "Verpasst",
+  "prayerLogOverview": "Überblick",
+  "last30Days": "Letzte 30 Tage",
+  "logSummary": "{prayed} von {logged} eingetragenen Gebeten verrichtet, davon {onTime} pünktlich",
+  "@logSummary": {
+    "placeholders": {
+      "prayed": {
+        "type": "int"
+      },
+      "logged": {
+        "type": "int"
+      },
+      "onTime": {
+        "type": "int"
+      }
+    }
+  },
+  "logSummaryEmpty": "Noch nichts eingetragen.",
+  "qadaTitle": "Nachzuholende Gebete (Qada)",
+  "prayerQadaOpen": "Offen: {count}",
+  "@prayerQadaOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qadaMadeUpOne": "+1 nachgeholt",
+  "qadaUndo": "Rückgängig",
+  "qadaEarlier": "Frühere offene Gebete",
+  "qadaEarlierDesc": "Anzahl der Gebete, die du schon vor SIRAJ nachholen wolltest. Tippe auf ein Gebet, um die Zahl zu ändern.",
+  "qadaNote": "Als „verpasst“ eingetragene Gebete werden automatisch mitgezählt. Tippe auf ein Gebet, um frühere offene Gebete einzutragen. Für deine persönliche Situation frage bitte einen Gelehrten.",
   "calendarNote": "Berechnet nach dem Umm-al-Qura-Kalender. Nach örtlicher Mondsichtung kann ein Tag abweichen – anpassbar unter Gebet → Einstellungen.",
   "previousMonth": "Vorheriger Monat",
   "nextMonth": "Nächster Monat",

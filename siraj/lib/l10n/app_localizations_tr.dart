@@ -1395,6 +1395,259 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bgBlack => 'Siyah';
 
   @override
+  String get ayahTools => 'Bu ayet hakkında daha fazla';
+
+  @override
+  String ayahToolsTitle(String key) {
+    return 'Ayet $key';
+  }
+
+  @override
+  String get personalNote => 'Kişisel not';
+
+  @override
+  String get notePrivateHint =>
+      'Yalnızca bu cihazda saklanır. Asla paylaşılmaz veya eşitlenmez; veri dışa aktarımına dahildir.';
+
+  @override
+  String get noteHint => 'Bu ayet hakkındaki düşüncelerin …';
+
+  @override
+  String get noteSaved => 'Kaydedildi';
+
+  @override
+  String get myNotes => 'Notlarım';
+
+  @override
+  String get compareTranslations => 'Mealler';
+
+  @override
+  String get similarVerses => 'Benzer ayetler';
+
+  @override
+  String get similarVersesNone => 'Bu ayete neredeyse aynı olan bir ayet yok.';
+
+  @override
+  String get similarVersesNote =>
+      'Doğrulanmış Kur’an metninden otomatik bulunur. Farklı kelimeler işaretlidir – ezber için faydalı.';
+
+  @override
+  String get openVerse => 'Aç';
+
+  @override
+  String get hifzTitle => 'Hıfz – ezber';
+
+  @override
+  String get hifzIntro =>
+      'Ezberlediğin ayetleri seç. SIRAJ tekrarları planlar, tilaveti döngüde çalar ve seni test eder – hepsi cihazında.';
+
+  @override
+  String get hifzCardEmpty => 'Ezberin için bir plan oluştur';
+
+  @override
+  String get hifzEmpty => 'Önce ezberlediğin bir bölüm ekle.';
+
+  @override
+  String get hifzAdd => 'Bölüm ekle';
+
+  @override
+  String get hifzRanges => 'Bölümlerim';
+
+  @override
+  String get hifzSurah => 'Sure';
+
+  @override
+  String get hifzFrom => 'Ayetten';
+
+  @override
+  String get hifzTo => 'Ayete kadar';
+
+  @override
+  String get hifzInvalidRange => 'Lütfen geçerli bir ayet aralığı girin.';
+
+  @override
+  String hifzDue(int count) {
+    return 'Bugün tekrar: $count ayet';
+  }
+
+  @override
+  String get hifzNothingDue => 'Bugün tekrar edilecek bir şey yok.';
+
+  @override
+  String get hifzStartReview => 'Tekrar et';
+
+  @override
+  String get hifzStartTest => 'Test';
+
+  @override
+  String hifzStrong(int strong, int total) {
+    return '$total ayetten $strong tanesi pekişti';
+  }
+
+  @override
+  String get hifzListen => 'Dinle (her ayet 3 kez)';
+
+  @override
+  String get hifzRemove => 'Bölümü kaldır';
+
+  @override
+  String get hifzScheduleNote =>
+      'Tekrarlar aralıklı tekrar ilkesine göre yapılır: iyi bildiğin ayetler daha seyrek, zayıf olanlar daha sık gelir. Bir ayet üç haftalık arayı atlattığında pekişmiş sayılır.';
+
+  @override
+  String get hifzRecallPrompt => 'Ayeti ezberden oku, sonra göster.';
+
+  @override
+  String get hifzPrevious => 'Önceki ayet';
+
+  @override
+  String get hifzSurahStart => 'Surenin başı';
+
+  @override
+  String get hifzReveal => 'Göster';
+
+  @override
+  String get recallAgain => 'Tekrar';
+
+  @override
+  String get recallHard => 'Zor';
+
+  @override
+  String get recallGood => 'İyi';
+
+  @override
+  String get recallEasy => 'Kolay';
+
+  @override
+  String hifzSessionDone(int count) {
+    return 'Tamam – bugün $count tekrar.';
+  }
+
+  @override
+  String get hifzQuestionNext => 'Sonraki ayet hangisi?';
+
+  @override
+  String get hifzQuestionSurah => 'Bu ayet hangi sureden?';
+
+  @override
+  String get hifzQuestionWord => 'Hangi kelime eksik?';
+
+  @override
+  String get hifzCorrect => 'Doğru!';
+
+  @override
+  String get hifzWrong => 'Tam değil – doğru cevap işaretlendi.';
+
+  @override
+  String hifzScore(int score, int total) {
+    return 'Sonuç: $total soruda $score';
+  }
+
+  @override
+  String get quizRestart => 'Yeni test';
+
+  @override
+  String get tomorrow => 'Yarın';
+
+  @override
+  String get sunset => 'gün batımı';
+
+  @override
+  String get endWarningOff => 'Vakit çıkmadan uyarı yok';
+
+  @override
+  String endWarningBefore(int minutes, String end) {
+    return 'Vakit çıkmadan $minutes dk önce uyar ($end)';
+  }
+
+  @override
+  String notifEndBody(String prayer, String time) {
+    return '$prayer vakti $time’de çıkıyor. Henüz kılmadıysan şimdi tam zamanı.';
+  }
+
+  @override
+  String get sunQiblaTitle => 'Güneşle kıbleyi bul';
+
+  @override
+  String get sunQiblaDesc =>
+      'Pusula gerekmez: Bu saatlerde güneş bulunduğun yerde tam kıble yönünde ya da tam karşısındadır. Güneşin konumundan hesaplanır – telefon pusulasından bağımsızdır.';
+
+  @override
+  String get sunQiblaNone =>
+      'Bugün ve yarın güneş bulunduğun yerde kıble yönünde yeterince yüksek değil.';
+
+  @override
+  String get sunQiblaFacing => 'Güneşe dön – kıble orasıdır.';
+
+  @override
+  String get sunQiblaShadow =>
+      'Güneş tam karşıda: Dik duran bir çubuğun gölgesi kıbleyi gösterir.';
+
+  @override
+  String get prayerLogTitle => 'Namaz günlüğü';
+
+  @override
+  String get prayerLogDesc => 'Namazlarını gizlice kaydet – kaza sayacıyla';
+
+  @override
+  String get prayerLogPrivacy =>
+      'Sadece senin için: yalnızca bu cihazda saklanır; asla paylaşılmaz, karşılaştırılmaz veya puanlanmaz.';
+
+  @override
+  String get prayerNotYet => 'Vakit henüz girmedi.';
+
+  @override
+  String get markJamaah => 'Cemaatle';
+
+  @override
+  String get markOnTime => 'Vaktinde';
+
+  @override
+  String get markLate => 'Geç';
+
+  @override
+  String get markMissed => 'Kaçırıldı';
+
+  @override
+  String get prayerLogOverview => 'Genel bakış';
+
+  @override
+  String get last30Days => 'Son 30 gün';
+
+  @override
+  String logSummary(int prayed, int logged, int onTime) {
+    return 'Kaydedilen $logged namazdan $prayed tanesi kılındı, $onTime tanesi vaktinde';
+  }
+
+  @override
+  String get logSummaryEmpty => 'Henüz kayıt yok.';
+
+  @override
+  String get qadaTitle => 'Kaza namazları';
+
+  @override
+  String prayerQadaOpen(int count) {
+    return 'Kalan: $count';
+  }
+
+  @override
+  String get qadaMadeUpOne => '+1 kaza';
+
+  @override
+  String get qadaUndo => 'Geri al';
+
+  @override
+  String get qadaEarlier => 'Önceki kaza borcu';
+
+  @override
+  String get qadaEarlierDesc =>
+      'SIRAJ’dan önce kaza etmen gereken namaz sayısı. Değiştirmek için bir namaza dokun.';
+
+  @override
+  String get qadaNote =>
+      '“Kaçırıldı” olarak işaretlenen namazlar otomatik sayılır. Önceki kazaları girmek için bir namaza dokun. Kişisel durumun için bir âlime danış.';
+
+  @override
   String get calendarNote =>
       'Ümmü’l-Kurâ takvimine göre hesaplanır. Yerel hilal gözlemine göre bir gün fark olabilir – Namaz → Ayarlar’dan ayarlanabilir.';
 

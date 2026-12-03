@@ -385,3 +385,35 @@ This document covers functional capabilities only. It assesses the 90 requested 
 - Every religious statement carries its source. Without a source, the answer is "no reliable source found".
 - Personal worship data (prayers, fasts, journal, haid log, debts) stays on the device by default. It is never ranked or compared, and is shared only when the user explicitly chooses to.
 - Detection features (tajweed, halal scanner, rakʿah counter) present results as aids with their uncertainty, never as rulings.
+
+---
+
+## Part D – Status after Wave 1 (built vs. deliberately not built)
+
+Rule applied: build only what works reliably on the device with the verified data SIRAJ already ships, and whose religious content is either verbatim Quran or needs no ruling. Everything else is left out on purpose rather than shipped half-working or unverified.
+
+### Built and tested
+
+| # | Feature | What exactly | How it stays trustworthy | Tests |
+|---|---|---|---|---|
+| 1 + 2 | Hifz assistant with spaced revision | User picks surah ranges. Each ayah gets a revision card (SM-2 style: again / hard / good / easy). Review shows the previous ayah and the first word as a hint, then reveals the verse. "Listen" loops the range with 3× repetition per ayah using the existing reciter audio. | Verses are shown verbatim from the Tanzil asset; the first-word hint is the original word, not generated. | `wave1_test.dart` (intervals, JSON, range add/remove), widget test add → review → saved schedule |
+| 14 | Memorisation tests | "Which ayah comes next?", "Which surah?", "Which word is missing?" – built only from the user's own ranges. Similar verses are used as distractors. | Every option is a verbatim verse or word; the test checks that the correct answer equals the source text. | `wave1_test.dart`, widget test |
+| 10 | Private ayah notes | A note per ayah from the reader, listed under "Gespeichert". Stored only on the device and included in the data export. | Personal text, never published, never mixed with Quran text. | unit + widget test |
+| B30 | Translation comparator | All five bundled translations of one ayah side by side, each labelled with its translator from `SOURCES.json`. | Only the already verified, licensed translations. | widget test |
+| B10 | Mutashabihat (similar verses) | 338 pairs of near-identical verses, precomputed from the verified text (`tool/build_similar_ayahs.py`); the differing words are highlighted in both verses. | Computed from the verbatim text only; the words are never altered, only coloured. Exact repeats are excluded. | symmetry / validity / "diff joins back to the original" tests; 2:48 ↔ 2:123 found |
+| 27 | Prayer diary | Per fard prayer: in congregation / on time / later / missed; only once the prayer time has begun. 7- and 30-day summaries. | Device only, no streaks, no ranking, no sharing. | unit + widget test |
+| 28 | Qada counter | Open = earlier missed (entered by the user) + "missed" in the diary − made up. | Only counts what the user enters; it makes no ruling and says to ask a scholar for one's own case. | unit + widget test |
+| B1 (part) | End-of-time warning | Optional warning 15–45 min before Fajr ends (sunrise) and Asr ends (sunset). | Only these two ends are used because they are the same in every madhab. | `planNotifications` test |
+| B3 | Qibla by the sun | Times today/tomorrow when the sun stands exactly in the Qibla direction or exactly opposite (shadow points to the Qibla). NOAA solar algorithm. | Validated against the two yearly "sun over the Kaaba" dates (28 May 09:18 UTC, 16 Jul 09:27 UTC) for Berlin, Tirana, Istanbul; says honestly when the sun is too low (e.g. December in Germany). | `sun_qibla_test.dart` |
+
+### Deliberately not built (and why)
+
+| Area | Features | Reason |
+|---|---|---|
+| Recitation checking / speech AI | #3, #4, #8, #9, #41–#43, #64, #65, #67, #85, B27 | Needs a speech model that judges recitation. Without a validated model and teacher review it would give false "correct/incorrect" verdicts about the Quran. |
+| Text recognition / scanners | Halal scanner, OCR features, B21 detection parts, B26 rakʿah counter | Image/sensor detection is unreliable; a wrong "halal" or rakʿah result is a religious error. |
+| Tafsir, word-by-word, morphology, asbab an-nuzul | #5, #6, #11, #44, #45, #84, #88, B25 | Needs licensed, verified source texts that are not bundled yet. Generating them with AI is not acceptable. |
+| More hadith collections, topic index | #7, #17, #24 | Needs complete graded collections with licence; SIRAJ only shows hadith with source and grading. |
+| Fiqh-heavy tools | #18, #35, #57, #59, B6, B12 inheritance, B13 kaffarah, B14 wasiyyah, B17 haid, B19, B29, makruh time windows of B1 | Rulings differ by madhab and must be reviewed by a scholar before release. |
+| External services | #55, #56, #60, #71–#74, B7, B11, B15, B18, B20, B28 | Need live APIs (maps, mosque data, stock data, sighting announcements). Not built without a reliable, contracted source. |
+| Hifz extras not yet built | Hiding every second word, sabaq/sabqi/manzil split | Possible locally, planned for the next local wave. |

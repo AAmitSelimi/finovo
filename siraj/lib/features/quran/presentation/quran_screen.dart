@@ -11,6 +11,9 @@ import '../data/quran_repository.dart';
 import '../data/quran_user_state.dart';
 import '../domain/quran_models.dart';
 import '../domain/quran_search.dart';
+import '../tools/ayah_notes.dart';
+import '../../../core/clock.dart';
+import '../../hifz/hifz_state.dart';
 
 enum _QuranTab { surahs, juz, bookmarks, search }
 
@@ -37,6 +40,8 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
         error: (e, _) => [InfoState(icon: Icons.error_outline, title: l.errorLoading)],
         data: (meta) => [
           _ContinueCard(meta: meta),
+          const SizedBox(height: SirajSpace.m),
+          const _HifzCard(),
           const SizedBox(height: SirajSpace.l),
           SegmentedButton<_QuranTab>(
             showSelectedIcon: false,
@@ -53,7 +58,13 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
           ...switch (_tab) {
             _QuranTab.surahs => _surahList(meta),
             _QuranTab.juz => _juzList(meta),
-            _QuranTab.bookmarks => [..._bookmarkList(meta), const SizedBox(height: SirajSpace.l), ..._favoriteList(meta)],
+            _QuranTab.bookmarks => [
+              ..._bookmarkList(meta),
+              const SizedBox(height: SirajSpace.l),
+              ..._favoriteList(meta),
+              const SizedBox(height: SirajSpace.l),
+              ..._notesList(meta),
+            ],
             _QuranTab.search => _searchView(meta),
           },
         ],
@@ -157,6 +168,29 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
         ),
       ] else
         Text(l.fullTextSearchDesc, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.textSecondary)),
+    ];
+  }
+
+  List<Widget> _notesList(QuranMeta meta) {
+    final l = context.l10n;
+    final notes = ref.watch(ayahNotesProvider).entries.toList()..sort((a, b) => b.value.updatedAt.compareTo(a.value.updatedAt));
+    if (notes.isEmpty) return const [];
+    return [
+      SectionHeader(l.myNotes, icon: Icons.sticky_note_2_outlined),
+      const SizedBox(height: SirajSpace.s),
+      SirajCard(
+        padding: EdgeInsets.zero,
+        child: Column(children: [
+          for (final e in notes)
+            if (AyahRef.parse(e.key) case final r? when meta.isValid(r))
+              ListTile(
+                leading: Icon(Icons.sticky_note_2, color: context.siraj.accent),
+                title: Text('${meta.surah(r.surah).transliteration} ${r.key}'),
+                subtitle: Text(e.value.text, maxLines: 2, overflow: TextOverflow.ellipsis),
+                onTap: () => context.push(Routes.surah(r.surah, ayah: r.ayah)),
+              ),
+        ]),
+      ),
     ];
   }
 
@@ -288,6 +322,35 @@ class _NumberBadge extends StatelessWidget {
         border: Border.all(color: t.gold.withValues(alpha: 0.5)),
       ),
       child: Text('$n', style: Theme.of(context).textTheme.labelLarge?.copyWith(color: t.navOnSelected)),
+    );
+  }
+}
+
+class _HifzCard extends ConsumerWidget {
+  const _HifzCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final t = context.siraj;
+    final hifz = ref.watch(hifzProvider);
+    final due = hifz.due(ref.watch(todayProvider)).length;
+    return SirajCard(
+      onTap: () => context.push(Routes.hifz),
+      child: Row(children: [
+        Icon(Icons.psychology_outlined, color: t.primary, size: 30),
+        const SizedBox(width: SirajSpace.m),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.hifzTitle, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              hifz.ranges.isEmpty ? l.hifzCardEmpty : (due == 0 ? l.hifzNothingDue : l.hifzDue(due)),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ]),
+        ),
+        const CircleChevron(),
+      ]),
     );
   }
 }

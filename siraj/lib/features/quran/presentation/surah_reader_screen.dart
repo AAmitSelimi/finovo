@@ -15,6 +15,8 @@ import '../data/quran_user_state.dart';
 import '../audio/quran_audio.dart';
 import '../audio/reciters.dart';
 import '../domain/quran_models.dart';
+import '../tools/ayah_notes.dart';
+import '../tools/ayah_tools_sheet.dart';
 
 /// Reads one surah: verified Arabic text, optional transliteration and
 /// translation. The last visible ayah is saved as reading position.
@@ -251,6 +253,14 @@ class _AyahItem extends ConsumerWidget {
               tooltip: bookmarked ? l.removeBookmark : l.addBookmark,
               onPressed: () => ref.read(quranUserProvider.notifier).toggleBookmark(ref0),
               icon: Icon(bookmarked ? Icons.bookmark : Icons.bookmark_border, color: bookmarked ? t.accent : t.textSecondary),
+            ),
+            IconButton(
+              tooltip: l.ayahTools,
+              onPressed: () => showAyahTools(context, ref0),
+              icon: Icon(
+                ref.watch(ayahNotesProvider.select((n) => n.containsKey(ref0.key))) ? Icons.sticky_note_2 : Icons.more_horiz,
+                color: t.textSecondary,
+              ),
             ),
           ]),
           const SizedBox(height: SirajSpace.s),

@@ -61,13 +61,14 @@ class QuranAudioController extends Notifier<QuranAudioState> {
     return p;
   }
 
-  /// Starts playing [surah] from [fromAyah].
-  Future<void> play(int surah, {int fromAyah = 1}) async {
+  /// Starts playing [surah] from [fromAyah] (optionally only up to [toAyah],
+  /// with [repeat] overriding the user's per-ayah repetitions – used by Hifz).
+  Future<void> play(int surah, {int fromAyah = 1, int? toAyah, int? repeat}) async {
     final user = ref.read(quranUserProvider);
     final meta = await ref.read(quranMetaProvider.future);
     final info = meta.surah(surah);
     final reciter = reciterById(user.reciter);
-    _playlist = buildPlaylist(surah, fromAyah, info.ayahCount, user.repeat);
+    _playlist = buildPlaylist(surah, fromAyah, (toAyah ?? info.ayahCount).clamp(fromAyah, info.ayahCount), repeat ?? user.repeat);
     state = QuranAudioState(surah: surah, ayah: fromAyah, loading: true);
     try {
       final p = _ensurePlayer();

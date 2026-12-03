@@ -34,6 +34,10 @@ class QuranRepository {
 
   Future<Map<String, dynamic>> sources() async =>
       jsonDecode(await _bundle.loadString('assets/quran/SOURCES.json')) as Map<String, dynamic>;
+
+  /// Near-identical ayahs (references only), see tool/build_similar_ayahs.py.
+  Future<Map<String, dynamic>> similar() async =>
+      jsonDecode(await _bundle.loadString('assets/quran/similar.json')) as Map<String, dynamic>;
 }
 
 final quranRepositoryProvider = Provider<QuranRepository>((ref) => QuranRepository(rootBundle));

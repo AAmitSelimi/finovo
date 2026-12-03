@@ -143,6 +143,21 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
         Text(l.prayerTimesNote, style: textTheme.bodySmall),
         const SizedBox(height: SirajSpace.l),
         SirajCard(
+          onTap: () => context.push(Routes.prayerLog),
+          child: Row(children: [
+            Icon(Icons.event_available_outlined, color: t.primary, size: 30),
+            const SizedBox(width: SirajSpace.m),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l.prayerLogTitle, style: textTheme.titleMedium),
+                Text(l.prayerLogDesc, style: textTheme.bodySmall),
+              ]),
+            ),
+            const CircleChevron(),
+          ]),
+        ),
+        const SizedBox(height: SirajSpace.m),
+        SirajCard(
           onTap: () => context.go(Routes.qibla),
           child: Row(children: [
             Icon(Icons.explore_outlined, color: t.primary, size: 30),

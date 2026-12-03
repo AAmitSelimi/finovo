@@ -32,8 +32,19 @@ class PrayerAlert {
   }
 }
 
+/// Prayers whose end of time can be warned about: Fajr ends at sunrise and
+/// Asr at sunset – both points on which the schools agree.
+const endWarningPrayers = [PrayerName.fajr, PrayerName.asr];
+
 class NotificationSettings {
-  const NotificationSettings({this.enabled = false, this.alerts = const {}});
+  const NotificationSettings({this.enabled = false, this.alerts = const {}, this.endWarnings = const {}});
+
+  static const endWarningOptions = [0, 15, 20, 30, 45];
+
+  /// Minutes before the end of the prayer's time to warn (0 / absent = off).
+  final Map<PrayerName, int> endWarnings;
+
+  int endWarning(PrayerName p) => endWarnings[p] ?? 0;
 
   /// Master switch – off until the user opts in (and grants permission).
   final bool enabled;
@@ -41,19 +52,26 @@ class NotificationSettings {
 
   PrayerAlert alert(PrayerName p) => alerts[p] ?? (p == PrayerName.sunrise ? const PrayerAlert(enabled: false) : const PrayerAlert());
 
-  NotificationSettings copyWith({bool? enabled, Map<PrayerName, PrayerAlert>? alerts}) =>
-      NotificationSettings(enabled: enabled ?? this.enabled, alerts: alerts ?? this.alerts);
+  NotificationSettings copyWith({bool? enabled, Map<PrayerName, PrayerAlert>? alerts, Map<PrayerName, int>? endWarnings}) =>
+      NotificationSettings(enabled: enabled ?? this.enabled, alerts: alerts ?? this.alerts, endWarnings: endWarnings ?? this.endWarnings);
 
   Map<String, dynamic> toJson() => {
         'enabled': enabled,
         'alerts': {for (final p in PrayerName.values) p.name: alert(p).toJson()},
+        'endWarn': {for (final p in endWarningPrayers) p.name: endWarning(p)},
       };
 
   static NotificationSettings fromJson(Map<String, dynamic>? j) {
     if (j == null) return const NotificationSettings();
     final a = j['alerts'];
+    final w = j['endWarn'];
     return NotificationSettings(
       enabled: j['enabled'] == true,
+      endWarnings: {
+        if (w is Map)
+          for (final p in endWarningPrayers)
+            if (w[p.name] is int && endWarningOptions.contains(w[p.name])) p: w[p.name] as int,
+      },
       alerts: {
         if (a is Map)
           for (final p in PrayerName.values)
@@ -75,6 +93,7 @@ class NotificationSettingsController extends Notifier<NotificationSettings> {
 
   Future<void> setEnabled(bool v) => _save(state.copyWith(enabled: v));
   Future<void> setAlert(PrayerName p, PrayerAlert a) => _save(state.copyWith(alerts: {...state.alerts, p: a}));
+  Future<void> setEndWarning(PrayerName p, int minutes) => _save(state.copyWith(endWarnings: {...state.endWarnings, p: minutes}));
 }
 
 final notificationSettingsProvider =
@@ -82,7 +101,10 @@ final notificationSettingsProvider =
 
 /// One notification to schedule.
 class PlannedNotification {
-  const PlannedNotification({required this.id, required this.time, required this.prayer, required this.reminderMinutes, required this.sound});
+  const PlannedNotification({required this.id, required this.time, required this.prayer, required this.reminderMinutes, required this.sound, this.endsAt});
+
+  /// Set for "time is ending" warnings: when the prayer's time ends.
+  final DateTime? endsAt;
   final int id;
   final DateTime time;
   final PrayerName prayer;
@@ -117,6 +139,16 @@ List<PlannedNotification> planNotifications({
         if (r.isAfter(now)) out.add(PlannedNotification(id: d * 100 + pi * 10 + 1, time: r, prayer: p, reminderMinutes: a.reminderMinutes, sound: a.sound));
       }
       if (t.isAfter(now)) out.add(PlannedNotification(id: d * 100 + pi * 10, time: t, prayer: p, reminderMinutes: 0, sound: a.sound));
+    }
+    for (final p in endWarningPrayers) {
+      final m = settings.endWarning(p);
+      if (m <= 0) continue;
+      final end = times[p == PrayerName.fajr ? PrayerName.sunrise : PrayerName.maghrib];
+      final w = end.subtract(Duration(minutes: m));
+      // Only warn inside the prayer's own time window.
+      if (w.isAfter(now) && w.isAfter(times[p])) {
+        out.add(PlannedNotification(id: d * 100 + PrayerName.values.indexOf(p) * 10 + 2, time: w, prayer: p, reminderMinutes: m, sound: true, endsAt: end));
+      }
     }
   }
   out.sort((a, b) => a.time.compareTo(b.time));

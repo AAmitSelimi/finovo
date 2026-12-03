@@ -1409,6 +1409,262 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bgBlack => 'Black';
 
   @override
+  String get ayahTools => 'More on this verse';
+
+  @override
+  String ayahToolsTitle(String key) {
+    return 'Verse $key';
+  }
+
+  @override
+  String get personalNote => 'Personal note';
+
+  @override
+  String get notePrivateHint =>
+      'Stored only on this device. Never shared or synced; included in your data export.';
+
+  @override
+  String get noteHint => 'Your reflections on this verse …';
+
+  @override
+  String get noteSaved => 'Saved';
+
+  @override
+  String get myNotes => 'My notes';
+
+  @override
+  String get compareTranslations => 'Translations';
+
+  @override
+  String get similarVerses => 'Similar verses';
+
+  @override
+  String get similarVersesNone =>
+      'There is no near-identical verse to this one.';
+
+  @override
+  String get similarVersesNote =>
+      'Found automatically in the verified Quran text. The words that differ are marked – helpful for memorisation.';
+
+  @override
+  String get openVerse => 'Open';
+
+  @override
+  String get hifzTitle => 'Hifz – memorisation';
+
+  @override
+  String get hifzIntro =>
+      'Choose the verses you are memorising. SIRAJ schedules revision, loops the recitation and tests you – all on your device.';
+
+  @override
+  String get hifzCardEmpty => 'Set up a plan for your memorisation';
+
+  @override
+  String get hifzEmpty => 'First add a passage you are memorising.';
+
+  @override
+  String get hifzAdd => 'Add passage';
+
+  @override
+  String get hifzRanges => 'My passages';
+
+  @override
+  String get hifzSurah => 'Surah';
+
+  @override
+  String get hifzFrom => 'From verse';
+
+  @override
+  String get hifzTo => 'To verse';
+
+  @override
+  String get hifzInvalidRange => 'Please enter a valid verse range.';
+
+  @override
+  String hifzDue(int count) {
+    return 'Due today: $count verses';
+  }
+
+  @override
+  String get hifzNothingDue => 'Nothing is due for revision today.';
+
+  @override
+  String get hifzStartReview => 'Revise';
+
+  @override
+  String get hifzStartTest => 'Test';
+
+  @override
+  String hifzStrong(int strong, int total) {
+    return '$strong of $total verses consolidated';
+  }
+
+  @override
+  String get hifzListen => 'Listen (3× per verse)';
+
+  @override
+  String get hifzRemove => 'Remove passage';
+
+  @override
+  String get hifzScheduleNote =>
+      'Revision follows spaced repetition: verses you know well come back less often, weak ones more often. A verse counts as consolidated once it survives a three-week gap.';
+
+  @override
+  String get hifzRecallPrompt =>
+      'Recite the verse from memory, then reveal it.';
+
+  @override
+  String get hifzPrevious => 'Previous verse';
+
+  @override
+  String get hifzSurahStart => 'Beginning of the surah';
+
+  @override
+  String get hifzReveal => 'Reveal';
+
+  @override
+  String get recallAgain => 'Again';
+
+  @override
+  String get recallHard => 'Hard';
+
+  @override
+  String get recallGood => 'Good';
+
+  @override
+  String get recallEasy => 'Easy';
+
+  @override
+  String hifzSessionDone(int count) {
+    return 'Done – $count revisions today.';
+  }
+
+  @override
+  String get hifzQuestionNext => 'Which verse comes next?';
+
+  @override
+  String get hifzQuestionSurah => 'Which surah is this verse from?';
+
+  @override
+  String get hifzQuestionWord => 'Which word is missing?';
+
+  @override
+  String get hifzCorrect => 'Correct!';
+
+  @override
+  String get hifzWrong => 'Not quite – the correct answer is marked.';
+
+  @override
+  String hifzScore(int score, int total) {
+    return 'Score: $score of $total';
+  }
+
+  @override
+  String get quizRestart => 'New test';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get sunset => 'sunset';
+
+  @override
+  String get endWarningOff => 'No warning before the prayer time ends';
+
+  @override
+  String endWarningBefore(int minutes, String end) {
+    return 'Warn $minutes min before it ends ($end)';
+  }
+
+  @override
+  String notifEndBody(String prayer, String time) {
+    return 'The time for $prayer ends at $time. If you have not prayed yet, now is the moment.';
+  }
+
+  @override
+  String get sunQiblaTitle => 'Find the Qibla with the sun';
+
+  @override
+  String get sunQiblaDesc =>
+      'No compass needed: at these times the sun stands exactly in the Qibla direction at your location, or exactly opposite. Calculated from the sun’s position – independent of the phone compass.';
+
+  @override
+  String get sunQiblaNone =>
+      'Today and tomorrow the sun is not high enough in the Qibla direction at your location.';
+
+  @override
+  String get sunQiblaFacing => 'Face the sun – that is the Qibla.';
+
+  @override
+  String get sunQiblaShadow =>
+      'The sun stands exactly opposite: the shadow of an upright stick points to the Qibla.';
+
+  @override
+  String get prayerLogTitle => 'Prayer diary';
+
+  @override
+  String get prayerLogDesc =>
+      'Privately record how you prayed – with a qada counter';
+
+  @override
+  String get prayerLogPrivacy =>
+      'Only for you: stored on this device only, never shared, compared or rated.';
+
+  @override
+  String get prayerNotYet => 'The time has not started yet.';
+
+  @override
+  String get markJamaah => 'In congregation';
+
+  @override
+  String get markOnTime => 'On time';
+
+  @override
+  String get markLate => 'Later';
+
+  @override
+  String get markMissed => 'Missed';
+
+  @override
+  String get prayerLogOverview => 'Overview';
+
+  @override
+  String get last30Days => 'Last 30 days';
+
+  @override
+  String logSummary(int prayed, int logged, int onTime) {
+    return '$prayed of $logged recorded prayers performed, $onTime of them on time';
+  }
+
+  @override
+  String get logSummaryEmpty => 'Nothing recorded yet.';
+
+  @override
+  String get qadaTitle => 'Prayers to make up (qada)';
+
+  @override
+  String prayerQadaOpen(int count) {
+    return 'Outstanding: $count';
+  }
+
+  @override
+  String get qadaMadeUpOne => '+1 made up';
+
+  @override
+  String get qadaUndo => 'Undo';
+
+  @override
+  String get qadaEarlier => 'Earlier missed prayers';
+
+  @override
+  String get qadaEarlierDesc =>
+      'Number of prayers you already needed to make up before SIRAJ. Tap a prayer to change it.';
+
+  @override
+  String get qadaNote =>
+      'Prayers marked “missed” are counted automatically. Tap a prayer to enter earlier missed prayers. For your personal situation, please ask a scholar.';
+
+  @override
   String get calendarNote =>
       'Calculated with the Umm al-Qura calendar. Local moon sighting may differ by a day – adjustable under Prayer → Settings.';
 

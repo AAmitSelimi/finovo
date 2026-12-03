@@ -2560,6 +2560,456 @@ abstract class AppLocalizations {
   /// **'Schwarz'**
   String get bgBlack;
 
+  /// No description provided for @ayahTools.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr zu diesem Vers'**
+  String get ayahTools;
+
+  /// No description provided for @ayahToolsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Vers {key}'**
+  String ayahToolsTitle(String key);
+
+  /// No description provided for @personalNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Persönliche Notiz'**
+  String get personalNote;
+
+  /// No description provided for @notePrivateHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur auf diesem Gerät gespeichert. Wird nie geteilt oder synchronisiert; im Datenexport enthalten.'**
+  String get notePrivateHint;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Gedanken zu diesem Vers …'**
+  String get noteHint;
+
+  /// No description provided for @noteSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Gespeichert'**
+  String get noteSaved;
+
+  /// No description provided for @myNotes.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Notizen'**
+  String get myNotes;
+
+  /// No description provided for @compareTranslations.
+  ///
+  /// In de, this message translates to:
+  /// **'Übersetzungen'**
+  String get compareTranslations;
+
+  /// No description provided for @similarVerses.
+  ///
+  /// In de, this message translates to:
+  /// **'Ähnliche Verse'**
+  String get similarVerses;
+
+  /// No description provided for @similarVersesNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu diesem Vers gibt es keinen fast gleichlautenden Vers.'**
+  String get similarVersesNone;
+
+  /// No description provided for @similarVersesNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Automatisch aus dem geprüften Quran-Text ermittelt. Markiert sind die Wörter, die sich unterscheiden – hilfreich beim Auswendiglernen.'**
+  String get similarVersesNote;
+
+  /// No description provided for @openVerse.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get openVerse;
+
+  /// No description provided for @hifzTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Hifz – Auswendiglernen'**
+  String get hifzTitle;
+
+  /// No description provided for @hifzIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle die Verse, die du auswendig lernst. SIRAJ plant die Wiederholungen, spielt die Rezitation in Schleife ab und testet dich – alles auf deinem Gerät.'**
+  String get hifzIntro;
+
+  /// No description provided for @hifzCardEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Lernplan für dein Auswendiglernen anlegen'**
+  String get hifzCardEmpty;
+
+  /// No description provided for @hifzEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Füge zuerst einen Abschnitt hinzu, den du auswendig lernst.'**
+  String get hifzEmpty;
+
+  /// No description provided for @hifzAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt hinzufügen'**
+  String get hifzAdd;
+
+  /// No description provided for @hifzRanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Abschnitte'**
+  String get hifzRanges;
+
+  /// No description provided for @hifzSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Sure'**
+  String get hifzSurah;
+
+  /// No description provided for @hifzFrom.
+  ///
+  /// In de, this message translates to:
+  /// **'Von Vers'**
+  String get hifzFrom;
+
+  /// No description provided for @hifzTo.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis Vers'**
+  String get hifzTo;
+
+  /// No description provided for @hifzInvalidRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen gültigen Versbereich eingeben.'**
+  String get hifzInvalidRange;
+
+  /// No description provided for @hifzDue.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute fällig: {count} Verse'**
+  String hifzDue(int count);
+
+  /// No description provided for @hifzNothingDue.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute ist keine Wiederholung fällig.'**
+  String get hifzNothingDue;
+
+  /// No description provided for @hifzStartReview.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederholen'**
+  String get hifzStartReview;
+
+  /// No description provided for @hifzStartTest.
+  ///
+  /// In de, this message translates to:
+  /// **'Test'**
+  String get hifzStartTest;
+
+  /// No description provided for @hifzStrong.
+  ///
+  /// In de, this message translates to:
+  /// **'{strong} von {total} Versen gefestigt'**
+  String hifzStrong(int strong, int total);
+
+  /// No description provided for @hifzListen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhören (3× pro Vers)'**
+  String get hifzListen;
+
+  /// No description provided for @hifzRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt entfernen'**
+  String get hifzRemove;
+
+  /// No description provided for @hifzScheduleNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederholungen folgen dem Prinzip der verteilten Wiederholung: Verse, die du sicher kannst, kommen seltener, schwache Verse öfter. Ein Vers gilt als gefestigt, wenn er drei Wochen Abstand übersteht.'**
+  String get hifzScheduleNote;
+
+  /// No description provided for @hifzRecallPrompt.
+  ///
+  /// In de, this message translates to:
+  /// **'Sage den Vers auswendig auf und decke ihn dann auf.'**
+  String get hifzRecallPrompt;
+
+  /// No description provided for @hifzPrevious.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriger Vers'**
+  String get hifzPrevious;
+
+  /// No description provided for @hifzSurahStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Anfang der Sure'**
+  String get hifzSurahStart;
+
+  /// No description provided for @hifzReveal.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufdecken'**
+  String get hifzReveal;
+
+  /// No description provided for @recallAgain.
+  ///
+  /// In de, this message translates to:
+  /// **'Nochmal'**
+  String get recallAgain;
+
+  /// No description provided for @recallHard.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwer'**
+  String get recallHard;
+
+  /// No description provided for @recallGood.
+  ///
+  /// In de, this message translates to:
+  /// **'Gut'**
+  String get recallGood;
+
+  /// No description provided for @recallEasy.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht'**
+  String get recallEasy;
+
+  /// No description provided for @hifzSessionDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft – {count} Wiederholungen heute.'**
+  String hifzSessionDone(int count);
+
+  /// No description provided for @hifzQuestionNext.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Vers kommt als Nächstes?'**
+  String get hifzQuestionNext;
+
+  /// No description provided for @hifzQuestionSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus welcher Sure ist dieser Vers?'**
+  String get hifzQuestionSurah;
+
+  /// No description provided for @hifzQuestionWord.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Wort fehlt?'**
+  String get hifzQuestionWord;
+
+  /// No description provided for @hifzCorrect.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig!'**
+  String get hifzCorrect;
+
+  /// No description provided for @hifzWrong.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht ganz – die richtige Antwort ist markiert.'**
+  String get hifzWrong;
+
+  /// No description provided for @hifzScore.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis: {score} von {total}'**
+  String hifzScore(int score, int total);
+
+  /// No description provided for @quizRestart.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Test'**
+  String get quizRestart;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In de, this message translates to:
+  /// **'Morgen'**
+  String get tomorrow;
+
+  /// No description provided for @sunset.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonnenuntergang'**
+  String get sunset;
+
+  /// No description provided for @endWarningOff.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Warnung vor Ende der Gebetszeit'**
+  String get endWarningOff;
+
+  /// No description provided for @endWarningBefore.
+  ///
+  /// In de, this message translates to:
+  /// **'Warnung {minutes} Min. vor Ende ({end})'**
+  String endWarningBefore(int minutes, String end);
+
+  /// No description provided for @notifEndBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeit für {prayer} endet um {time}. Falls du noch nicht gebetet hast: jetzt ist die Gelegenheit.'**
+  String notifEndBody(String prayer, String time);
+
+  /// No description provided for @sunQiblaTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Qibla mit der Sonne finden'**
+  String get sunQiblaTitle;
+
+  /// No description provided for @sunQiblaDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Kompass: Zu diesen Zeiten steht die Sonne an deinem Ort genau in Richtung Qibla oder genau gegenüber. Berechnet aus dem Sonnenstand – unabhängig vom Handy-Kompass.'**
+  String get sunQiblaDesc;
+
+  /// No description provided for @sunQiblaNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute und morgen steht die Sonne an deinem Ort nicht hoch genug in Qibla-Richtung.'**
+  String get sunQiblaNone;
+
+  /// No description provided for @sunQiblaFacing.
+  ///
+  /// In de, this message translates to:
+  /// **'Blicke zur Sonne – das ist die Qibla.'**
+  String get sunQiblaFacing;
+
+  /// No description provided for @sunQiblaShadow.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sonne steht genau hinter der Qibla-Richtung: Der Schatten eines senkrechten Stabs zeigt zur Qibla.'**
+  String get sunQiblaShadow;
+
+  /// No description provided for @prayerLogTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gebets-Tagebuch'**
+  String get prayerLogTitle;
+
+  /// No description provided for @prayerLogDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Privat festhalten, wie du gebetet hast – mit Qada-Zähler'**
+  String get prayerLogDesc;
+
+  /// No description provided for @prayerLogPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur für dich: wird nur auf diesem Gerät gespeichert, nie geteilt, verglichen oder bewertet.'**
+  String get prayerLogPrivacy;
+
+  /// No description provided for @prayerNotYet.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeit hat noch nicht begonnen.'**
+  String get prayerNotYet;
+
+  /// No description provided for @markJamaah.
+  ///
+  /// In de, this message translates to:
+  /// **'In Gemeinschaft'**
+  String get markJamaah;
+
+  /// No description provided for @markOnTime.
+  ///
+  /// In de, this message translates to:
+  /// **'Pünktlich'**
+  String get markOnTime;
+
+  /// No description provided for @markLate.
+  ///
+  /// In de, this message translates to:
+  /// **'Später'**
+  String get markLate;
+
+  /// No description provided for @markMissed.
+  ///
+  /// In de, this message translates to:
+  /// **'Verpasst'**
+  String get markMissed;
+
+  /// No description provided for @prayerLogOverview.
+  ///
+  /// In de, this message translates to:
+  /// **'Überblick'**
+  String get prayerLogOverview;
+
+  /// No description provided for @last30Days.
+  ///
+  /// In de, this message translates to:
+  /// **'Letzte 30 Tage'**
+  String get last30Days;
+
+  /// No description provided for @logSummary.
+  ///
+  /// In de, this message translates to:
+  /// **'{prayed} von {logged} eingetragenen Gebeten verrichtet, davon {onTime} pünktlich'**
+  String logSummary(int prayed, int logged, int onTime);
+
+  /// No description provided for @logSummaryEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nichts eingetragen.'**
+  String get logSummaryEmpty;
+
+  /// No description provided for @qadaTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachzuholende Gebete (Qada)'**
+  String get qadaTitle;
+
+  /// No description provided for @prayerQadaOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen: {count}'**
+  String prayerQadaOpen(int count);
+
+  /// No description provided for @qadaMadeUpOne.
+  ///
+  /// In de, this message translates to:
+  /// **'+1 nachgeholt'**
+  String get qadaMadeUpOne;
+
+  /// No description provided for @qadaUndo.
+  ///
+  /// In de, this message translates to:
+  /// **'Rückgängig'**
+  String get qadaUndo;
+
+  /// No description provided for @qadaEarlier.
+  ///
+  /// In de, this message translates to:
+  /// **'Frühere offene Gebete'**
+  String get qadaEarlier;
+
+  /// No description provided for @qadaEarlierDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Anzahl der Gebete, die du schon vor SIRAJ nachholen wolltest. Tippe auf ein Gebet, um die Zahl zu ändern.'**
+  String get qadaEarlierDesc;
+
+  /// No description provided for @qadaNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Als „verpasst“ eingetragene Gebete werden automatisch mitgezählt. Tippe auf ein Gebet, um frühere offene Gebete einzutragen. Für deine persönliche Situation frage bitte einen Gelehrten.'**
+  String get qadaNote;
+
   /// No description provided for @calendarNote.
   ///
   /// In de, this message translates to:

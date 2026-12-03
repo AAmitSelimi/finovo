@@ -42,7 +42,11 @@ final notificationSchedulerProvider = Provider<void>((ref) {
   svc
       .schedule(plan, (n) => (
             title: prayerName(l, n.prayer),
-            body: n.reminderMinutes > 0 ? l.notifReminderBody(prayerName(l, n.prayer), n.reminderMinutes) : l.notifPrayerBody(prayerName(l, n.prayer), loc.name),
+            body: n.endsAt != null
+                ? l.notifEndBody(prayerName(l, n.prayer), '${n.endsAt!.hour.toString().padLeft(2, '0')}:${n.endsAt!.minute.toString().padLeft(2, '0')}')
+                : n.reminderMinutes > 0
+                    ? l.notifReminderBody(prayerName(l, n.prayer), n.reminderMinutes)
+                    : l.notifPrayerBody(prayerName(l, n.prayer), loc.name),
           ))
       .catchError((Object e) {
     debugPrint('notifications: $e');

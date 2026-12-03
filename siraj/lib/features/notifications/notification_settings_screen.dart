@@ -76,6 +76,25 @@ class NotificationSettingsScreen extends ConsumerWidget {
                     icon: Icon(s.alert(p).sound ? Icons.volume_up_outlined : Icons.volume_off_outlined),
                   ),
                 ]),
+              if (endWarningPrayers.contains(p))
+                Row(children: [
+                  Icon(Icons.hourglass_bottom, size: 18, color: t.textSecondary),
+                  const SizedBox(width: SirajSpace.s),
+                  Expanded(
+                    child: DropdownButton<int>(
+                      isExpanded: true,
+                      value: s.endWarning(p),
+                      items: [
+                        for (final m in NotificationSettings.endWarningOptions)
+                          DropdownMenuItem(
+                            value: m,
+                            child: Text(m == 0 ? l.endWarningOff : l.endWarningBefore(m, p == PrayerName.fajr ? l.prayerSunrise : l.sunset)),
+                          ),
+                      ],
+                      onChanged: supported ? (m) => ctrl.setEndWarning(p, m ?? 0) : null,
+                    ),
+                  ),
+                ]),
             ]),
           ),
           const SizedBox(height: SirajSpace.s),

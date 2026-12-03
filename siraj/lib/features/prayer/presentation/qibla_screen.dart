@@ -13,6 +13,9 @@ import '../../../core/router/app_router.dart';
 import '../../../core/widgets/components.dart';
 import '../data/prayer_providers.dart';
 import '../domain/prayer_calculator.dart';
+import '../domain/sun_qibla.dart';
+import '../../../core/clock.dart';
+import 'prayer_labels.dart';
 
 /// One reading of the device compass.
 class CompassReading {
@@ -127,6 +130,8 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen> {
           ),
         const SizedBox(height: SirajSpace.s),
         Text(hasSensor ? l.compassHowTo : l.qiblaHowTo, style: textTheme.bodySmall),
+        const SizedBox(height: SirajSpace.l),
+        _SunQiblaCard(lat: loc.latitude, lng: loc.longitude, bearing: bearing),
       ],
     );
   }
@@ -190,4 +195,55 @@ class _DialPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DialPainter old) => old.bearing != bearing || old.t != t || old.heading != heading || old.aligned != aligned;
+}
+
+/// Compass-free Qibla check: when the sun stands in (or opposite to) the
+/// Qibla direction at the user's location.
+class _SunQiblaCard extends ConsumerWidget {
+  const _SunQiblaCard({required this.lat, required this.lng, required this.bearing});
+  final double lat;
+  final double lng;
+  final double bearing;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final t = context.siraj;
+    final tt = Theme.of(context).textTheme;
+    final today = ref.watch(todayProvider);
+    final now = ref.watch(minuteProvider);
+    final days = [today, DateTime(today.year, today.month, today.day + 1)];
+    final moments = [
+      for (final d in days) ...sunQiblaMoments(d, lat, lng, bearing).where((m) => m.time.isAfter(now)),
+    ].take(3).toList();
+    return SirajCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Icon(Icons.wb_sunny_outlined, color: t.accent),
+          const SizedBox(width: SirajSpace.s),
+          Expanded(child: Text(l.sunQiblaTitle, style: tt.titleMedium)),
+        ]),
+        const SizedBox(height: SirajSpace.s),
+        Text(l.sunQiblaDesc, style: tt.bodySmall),
+        const SizedBox(height: SirajSpace.s),
+        if (moments.isEmpty)
+          Text(l.sunQiblaNone, style: tt.bodyMedium)
+        else
+          for (final m in moments)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(
+                  width: 92,
+                  child: Text(
+                    '${m.time.day != today.day ? '${l.tomorrow} ' : ''}${formatTime(context, m.time)}',
+                    style: tt.titleSmall?.copyWith(color: t.primary),
+                  ),
+                ),
+                Expanded(child: Text(m.facing ? l.sunQiblaFacing : l.sunQiblaShadow, style: tt.bodyMedium)),
+              ]),
+            ),
+      ]),
+    );
+  }
 }

@@ -1408,6 +1408,260 @@ class AppLocalizationsSq extends AppLocalizations {
   String get bgBlack => 'E zezë';
 
   @override
+  String get ayahTools => 'Më shumë për këtë ajet';
+
+  @override
+  String ayahToolsTitle(String key) {
+    return 'Ajeti $key';
+  }
+
+  @override
+  String get personalNote => 'Shënim personal';
+
+  @override
+  String get notePrivateHint =>
+      'Ruhet vetëm në këtë pajisje. Nuk ndahet e as sinkronizohet kurrë; përfshihet në eksportin e të dhënave.';
+
+  @override
+  String get noteHint => 'Mendimet e tua për këtë ajet …';
+
+  @override
+  String get noteSaved => 'U ruajt';
+
+  @override
+  String get myNotes => 'Shënimet e mia';
+
+  @override
+  String get compareTranslations => 'Përkthimet';
+
+  @override
+  String get similarVerses => 'Ajete të ngjashme';
+
+  @override
+  String get similarVersesNone => 'Nuk ka ajet pothuajse të njëjtë me këtë.';
+
+  @override
+  String get similarVersesNote =>
+      'Gjetur automatikisht në tekstin e verifikuar të Kuranit. Fjalët që ndryshojnë janë shënuar – e dobishme për hifz.';
+
+  @override
+  String get openVerse => 'Hap';
+
+  @override
+  String get hifzTitle => 'Hifz – mësimi përmendsh';
+
+  @override
+  String get hifzIntro =>
+      'Zgjidh ajetet që po i mëson përmendsh. SIRAJ planifikon përsëritjet, e përsërit recitimin dhe të teston – gjithçka në pajisjen tënde.';
+
+  @override
+  String get hifzCardEmpty => 'Krijo një plan për mësimin përmendsh';
+
+  @override
+  String get hifzEmpty => 'Shto fillimisht një pjesë që po e mëson përmendsh.';
+
+  @override
+  String get hifzAdd => 'Shto pjesë';
+
+  @override
+  String get hifzRanges => 'Pjesët e mia';
+
+  @override
+  String get hifzSurah => 'Sureja';
+
+  @override
+  String get hifzFrom => 'Nga ajeti';
+
+  @override
+  String get hifzTo => 'Deri te ajeti';
+
+  @override
+  String get hifzInvalidRange =>
+      'Ju lutem vendosni një varg të vlefshëm ajetesh.';
+
+  @override
+  String hifzDue(int count) {
+    return 'Për sot: $count ajete';
+  }
+
+  @override
+  String get hifzNothingDue => 'Sot nuk ka përsëritje.';
+
+  @override
+  String get hifzStartReview => 'Përsërit';
+
+  @override
+  String get hifzStartTest => 'Test';
+
+  @override
+  String hifzStrong(int strong, int total) {
+    return '$strong nga $total ajete të përforcuara';
+  }
+
+  @override
+  String get hifzListen => 'Dëgjo (3× për ajet)';
+
+  @override
+  String get hifzRemove => 'Hiq pjesën';
+
+  @override
+  String get hifzScheduleNote =>
+      'Përsëritja ndjek parimin e përsëritjes së shpërndarë: ajetet që i di mirë vijnë më rrallë, të dobëtat më shpesh. Një ajet konsiderohet i përforcuar kur i reziston një pauze tre-javore.';
+
+  @override
+  String get hifzRecallPrompt => 'Recitoje ajetin përmendsh, pastaj zbuloje.';
+
+  @override
+  String get hifzPrevious => 'Ajeti i mëparshëm';
+
+  @override
+  String get hifzSurahStart => 'Fillimi i sures';
+
+  @override
+  String get hifzReveal => 'Zbulo';
+
+  @override
+  String get recallAgain => 'Përsëri';
+
+  @override
+  String get recallHard => 'E vështirë';
+
+  @override
+  String get recallGood => 'Mirë';
+
+  @override
+  String get recallEasy => 'Lehtë';
+
+  @override
+  String hifzSessionDone(int count) {
+    return 'U krye – $count përsëritje sot.';
+  }
+
+  @override
+  String get hifzQuestionNext => 'Cili ajet vjen më pas?';
+
+  @override
+  String get hifzQuestionSurah => 'Nga cila sure është ky ajet?';
+
+  @override
+  String get hifzQuestionWord => 'Cila fjalë mungon?';
+
+  @override
+  String get hifzCorrect => 'Saktë!';
+
+  @override
+  String get hifzWrong => 'Jo plotësisht – përgjigjja e saktë është shënuar.';
+
+  @override
+  String hifzScore(int score, int total) {
+    return 'Rezultati: $score nga $total';
+  }
+
+  @override
+  String get quizRestart => 'Test i ri';
+
+  @override
+  String get tomorrow => 'Nesër';
+
+  @override
+  String get sunset => 'perëndimi i diellit';
+
+  @override
+  String get endWarningOff => 'Pa paralajmërim para mbarimit të kohës';
+
+  @override
+  String endWarningBefore(int minutes, String end) {
+    return 'Paralajmëro $minutes min para mbarimit ($end)';
+  }
+
+  @override
+  String notifEndBody(String prayer, String time) {
+    return 'Koha e $prayer mbaron në $time. Nëse nuk je falur ende, tani është momenti.';
+  }
+
+  @override
+  String get sunQiblaTitle => 'Gjej Kiblen me diellin';
+
+  @override
+  String get sunQiblaDesc =>
+      'Pa busull: në këto kohë dielli në vendin tënd është saktësisht në drejtim të Kibles ose saktësisht përballë. Llogaritur nga pozicioni i diellit – pavarësisht busullës së telefonit.';
+
+  @override
+  String get sunQiblaNone =>
+      'Sot dhe nesër dielli nuk është mjaft lart në drejtim të Kibles në vendin tënd.';
+
+  @override
+  String get sunQiblaFacing => 'Kthehu nga dielli – ajo është Kibla.';
+
+  @override
+  String get sunQiblaShadow =>
+      'Dielli është saktësisht përballë: hija e një shkopi vertikal tregon Kiblen.';
+
+  @override
+  String get prayerLogTitle => 'Ditari i namazit';
+
+  @override
+  String get prayerLogDesc => 'Shëno privatisht si je falur – me numërues kaza';
+
+  @override
+  String get prayerLogPrivacy =>
+      'Vetëm për ty: ruhet vetëm në këtë pajisje, nuk ndahet, krahasohet apo vlerësohet kurrë.';
+
+  @override
+  String get prayerNotYet => 'Koha nuk ka filluar ende.';
+
+  @override
+  String get markJamaah => 'Me xhemat';
+
+  @override
+  String get markOnTime => 'Në kohë';
+
+  @override
+  String get markLate => 'Më vonë';
+
+  @override
+  String get markMissed => 'E humbur';
+
+  @override
+  String get prayerLogOverview => 'Përmbledhje';
+
+  @override
+  String get last30Days => '30 ditët e fundit';
+
+  @override
+  String logSummary(int prayed, int logged, int onTime) {
+    return '$prayed nga $logged namaze të shënuara të falura, $onTime prej tyre në kohë';
+  }
+
+  @override
+  String get logSummaryEmpty => 'Ende asgjë e shënuar.';
+
+  @override
+  String get qadaTitle => 'Namazet për t’u kompensuar (kaza)';
+
+  @override
+  String prayerQadaOpen(int count) {
+    return 'Të mbetura: $count';
+  }
+
+  @override
+  String get qadaMadeUpOne => '+1 kompensuar';
+
+  @override
+  String get qadaUndo => 'Zhbëj';
+
+  @override
+  String get qadaEarlier => 'Namaze të humbura më herët';
+
+  @override
+  String get qadaEarlierDesc =>
+      'Numri i namazeve që duhej t’i kompensoje para SIRAJ. Prek një namaz për ta ndryshuar.';
+
+  @override
+  String get qadaNote =>
+      'Namazet e shënuara “e humbur” numërohen automatikisht. Prek një namaz për të shënuar ato më të hershme. Për situatën tënde personale pyet një dijetar.';
+
+  @override
   String get calendarNote =>
       'Llogaritur sipas kalendarit Umm al-Qura. Sipas shikimit vendor të hënës mund të ndryshojë një ditë – e rregullueshme te Namazi → Cilësimet.';
 

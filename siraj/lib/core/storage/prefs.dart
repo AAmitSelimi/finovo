@@ -27,6 +27,9 @@ abstract final class PrefKeys {
   static const kids = '${kPrefsPrefix}kids';
   static const notifications = '${kPrefsPrefix}notifications';
   static const shareBackground = '${kPrefsPrefix}share.background';
+  static const ayahNotes = '${kPrefsPrefix}quran.notes';
+  static const hifz = '${kPrefsPrefix}hifz';
+  static const prayerLog = '${kPrefsPrefix}prayer.log';
 }
 
 /// Reads a JSON map stored under [key]; returns null if absent or corrupt.

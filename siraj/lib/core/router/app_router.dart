@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/prayer/tracker/prayer_log_screen.dart';
+import '../../features/hifz/hifz_screens.dart';
 import '../../features/ai/ai_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/kids/kids_screens.dart';
@@ -34,12 +36,16 @@ abstract final class Routes {
   static const home = '/home';
   static const quran = '/quran';
   static String surah(int n, {int? ayah}) => '/quran/surah/$n${ayah != null ? '?ayah=$ayah' : ''}';
+  static const hifz = '/quran/hifz';
+  static const hifzReview = '/quran/hifz/review';
+  static const hifzTest = '/quran/hifz/test';
   static const prayer = '/gebet';
   static const prayerLocation = '/gebet/location';
   static const prayerSettings = '/gebet/settings';
   static const qibla = '/gebet/qibla';
   static const notifications = '/gebet/notifications';
   static const calendar = '/gebet/calendar';
+  static const prayerLog = '/gebet/log';
   static const learn = '/lernen';
   static const tasbih = '/lernen/tasbih';
   static const duas = '/lernen/duas';
@@ -113,6 +119,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               builder: (_, _) => const QuranScreen(),
               routes: [
                 GoRoute(
+                  path: 'hifz',
+                  builder: (_, _) => const HifzScreen(),
+                  routes: [
+                    GoRoute(path: 'review', builder: (_, _) => const HifzReviewScreen()),
+                    GoRoute(path: 'test', builder: (_, _) => const HifzTestScreen()),
+                  ],
+                ),
+                GoRoute(
                   path: 'surah/:n',
                   parentNavigatorKey: _rootKey,
                   builder: (_, s) {
@@ -134,6 +148,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'qibla', builder: (_, _) => const QiblaScreen()),
                 GoRoute(path: 'notifications', builder: (_, _) => const NotificationSettingsScreen()),
                 GoRoute(path: 'calendar', builder: (_, _) => const CalendarScreen()),
+                GoRoute(path: 'log', builder: (_, _) => const PrayerLogScreen()),
               ],
             ),
           ]),

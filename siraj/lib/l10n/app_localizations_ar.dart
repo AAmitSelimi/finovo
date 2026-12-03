@@ -1395,6 +1395,259 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bgBlack => 'أسود';
 
   @override
+  String get ayahTools => 'المزيد عن هذه الآية';
+
+  @override
+  String ayahToolsTitle(String key) {
+    return 'الآية $key';
+  }
+
+  @override
+  String get personalNote => 'ملاحظة شخصية';
+
+  @override
+  String get notePrivateHint =>
+      'تُحفظ على هذا الجهاز فقط، ولا تُشارَك أو تُزامَن أبدًا؛ وتُضمَّن في تصدير بياناتك.';
+
+  @override
+  String get noteHint => 'تأملاتك في هذه الآية …';
+
+  @override
+  String get noteSaved => 'تم الحفظ';
+
+  @override
+  String get myNotes => 'ملاحظاتي';
+
+  @override
+  String get compareTranslations => 'الترجمات';
+
+  @override
+  String get similarVerses => 'آيات متشابهة';
+
+  @override
+  String get similarVersesNone => 'لا توجد آية شبه مطابقة لهذه الآية.';
+
+  @override
+  String get similarVersesNote =>
+      'مستخرجة آليًا من نص القرآن الموثَّق، والكلمات المختلفة مُعلَّمة – مفيد للحفظ.';
+
+  @override
+  String get openVerse => 'فتح';
+
+  @override
+  String get hifzTitle => 'الحفظ';
+
+  @override
+  String get hifzIntro =>
+      'اختر الآيات التي تحفظها، ويُنظِّم سراج المراجعة ويكرر التلاوة ويختبرك – كل ذلك على جهازك.';
+
+  @override
+  String get hifzCardEmpty => 'أنشئ خطة لحفظك';
+
+  @override
+  String get hifzEmpty => 'أضف أولًا مقطعًا تحفظه.';
+
+  @override
+  String get hifzAdd => 'إضافة مقطع';
+
+  @override
+  String get hifzRanges => 'مقاطعي';
+
+  @override
+  String get hifzSurah => 'السورة';
+
+  @override
+  String get hifzFrom => 'من الآية';
+
+  @override
+  String get hifzTo => 'إلى الآية';
+
+  @override
+  String get hifzInvalidRange => 'يرجى إدخال نطاق آيات صحيح.';
+
+  @override
+  String hifzDue(int count) {
+    return 'مستحق اليوم: $count آيات';
+  }
+
+  @override
+  String get hifzNothingDue => 'لا توجد مراجعة مستحقة اليوم.';
+
+  @override
+  String get hifzStartReview => 'مراجعة';
+
+  @override
+  String get hifzStartTest => 'اختبار';
+
+  @override
+  String hifzStrong(int strong, int total) {
+    return '$strong من $total آيات مثبتة';
+  }
+
+  @override
+  String get hifzListen => 'استماع (3 مرات لكل آية)';
+
+  @override
+  String get hifzRemove => 'حذف المقطع';
+
+  @override
+  String get hifzScheduleNote =>
+      'تتبع المراجعة مبدأ التكرار المتباعد: الآيات المتقنة تعود أقل، والضعيفة أكثر. تُعدّ الآية مثبتة إذا صمدت ثلاثة أسابيع بين المراجعتين.';
+
+  @override
+  String get hifzRecallPrompt => 'اقرأ الآية من حفظك ثم اكشفها.';
+
+  @override
+  String get hifzPrevious => 'الآية السابقة';
+
+  @override
+  String get hifzSurahStart => 'بداية السورة';
+
+  @override
+  String get hifzReveal => 'إظهار';
+
+  @override
+  String get recallAgain => 'مجددًا';
+
+  @override
+  String get recallHard => 'صعب';
+
+  @override
+  String get recallGood => 'جيد';
+
+  @override
+  String get recallEasy => 'سهل';
+
+  @override
+  String hifzSessionDone(int count) {
+    return 'أحسنت – $count مراجعات اليوم.';
+  }
+
+  @override
+  String get hifzQuestionNext => 'ما الآية التالية؟';
+
+  @override
+  String get hifzQuestionSurah => 'من أي سورة هذه الآية؟';
+
+  @override
+  String get hifzQuestionWord => 'ما الكلمة الناقصة؟';
+
+  @override
+  String get hifzCorrect => 'صحيح!';
+
+  @override
+  String get hifzWrong => 'ليس تمامًا – الإجابة الصحيحة مُعلَّمة.';
+
+  @override
+  String hifzScore(int score, int total) {
+    return 'النتيجة: $score من $total';
+  }
+
+  @override
+  String get quizRestart => 'اختبار جديد';
+
+  @override
+  String get tomorrow => 'غدًا';
+
+  @override
+  String get sunset => 'غروب الشمس';
+
+  @override
+  String get endWarningOff => 'لا تنبيه قبل خروج الوقت';
+
+  @override
+  String endWarningBefore(int minutes, String end) {
+    return 'تنبيه قبل خروج الوقت بـ $minutes دقيقة ($end)';
+  }
+
+  @override
+  String notifEndBody(String prayer, String time) {
+    return 'ينتهي وقت $prayer الساعة $time. إن لم تصلِّ بعد فهذه فرصتك.';
+  }
+
+  @override
+  String get sunQiblaTitle => 'تحديد القبلة بالشمس';
+
+  @override
+  String get sunQiblaDesc =>
+      'بلا بوصلة: في هذه الأوقات تكون الشمس في موقعك باتجاه القبلة تمامًا أو عكسها تمامًا. محسوبة من موقع الشمس – مستقلة عن بوصلة الهاتف.';
+
+  @override
+  String get sunQiblaNone =>
+      'اليوم وغدًا لا تكون الشمس مرتفعة بما يكفي باتجاه القبلة في موقعك.';
+
+  @override
+  String get sunQiblaFacing => 'استقبل الشمس – فهي جهة القبلة.';
+
+  @override
+  String get sunQiblaShadow =>
+      'الشمس في عكس القبلة تمامًا: ظل العصا القائمة يشير إلى القبلة.';
+
+  @override
+  String get prayerLogTitle => 'سجل الصلاة';
+
+  @override
+  String get prayerLogDesc => 'سجّل صلاتك بخصوصية – مع عدّاد القضاء';
+
+  @override
+  String get prayerLogPrivacy =>
+      'لك وحدك: يُحفظ على هذا الجهاز فقط، ولا يُشارَك أو يُقارَن أو يُقيَّم أبدًا.';
+
+  @override
+  String get prayerNotYet => 'لم يدخل الوقت بعد.';
+
+  @override
+  String get markJamaah => 'جماعة';
+
+  @override
+  String get markOnTime => 'في وقتها';
+
+  @override
+  String get markLate => 'متأخرًا';
+
+  @override
+  String get markMissed => 'فائتة';
+
+  @override
+  String get prayerLogOverview => 'نظرة عامة';
+
+  @override
+  String get last30Days => 'آخر 30 يومًا';
+
+  @override
+  String logSummary(int prayed, int logged, int onTime) {
+    return 'أُدّيت $prayed من $logged صلوات مسجلة، منها $onTime في وقتها';
+  }
+
+  @override
+  String get logSummaryEmpty => 'لم يُسجَّل شيء بعد.';
+
+  @override
+  String get qadaTitle => 'صلوات القضاء';
+
+  @override
+  String prayerQadaOpen(int count) {
+    return 'متبقٍ: $count';
+  }
+
+  @override
+  String get qadaMadeUpOne => '+1 قضاء';
+
+  @override
+  String get qadaUndo => 'تراجع';
+
+  @override
+  String get qadaEarlier => 'صلوات فائتة سابقة';
+
+  @override
+  String get qadaEarlierDesc =>
+      'عدد الصلوات التي كان عليك قضاؤها قبل سراج. اضغط على صلاة لتغيير العدد.';
+
+  @override
+  String get qadaNote =>
+      'تُحتسب الصلوات المسجلة «فائتة» تلقائيًا. اضغط على صلاة لإدخال الفوائت السابقة. اسأل عالمًا عن حالتك الخاصة.';
+
+  @override
   String get calendarNote =>
       'محسوب وفق تقويم أم القرى، وقد يختلف يومًا بحسب رؤية الهلال المحلية – قابل للتعديل في الصلاة ← الإعدادات.';
 

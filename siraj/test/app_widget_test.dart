@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:siraj/app.dart';
 import 'package:siraj/core/clock.dart';
+import 'package:siraj/core/router/app_router.dart';
 import 'package:siraj/core/design/siraj_tokens.dart';
 import 'package:siraj/core/storage/prefs.dart';
 import 'package:siraj/features/content/content_models.dart';
@@ -26,10 +27,15 @@ class _TestQuranRepository extends QuranRepository {
   static final Map<String, String> _cache = {};
 
   static Future<void> preload() async {
-    for (final f in ['meta.json', 'quran_uthmani.json', 'SOURCES.json', 'translations/de.json', 'translations/en.json']) {
+    for (final f in [
+      'meta.json', 'quran_uthmani.json', 'SOURCES.json', 'similar.json',
+      for (final l in ['de', 'en', 'sq', 'it', 'tr']) 'translations/$l.json',
+    ]) {
       _cache[f] = await rootBundle.loadString('assets/quran/$f');
     }
   }
+
+  static String verse(int s, int a) => ((jsonDecode(_cache['quran_uthmani.json']!) as List)[s - 1] as List)[a - 1] as String;
 
   List<List<String>> _table(String f) => [
         for (final s in jsonDecode(_cache[f]!) as List) [for (final v in s as List) v as String],
@@ -43,6 +49,8 @@ class _TestQuranRepository extends QuranRepository {
   Future<List<List<String>>> translation(String lang) async => _table('translations/$lang.json');
   @override
   Future<Map<String, dynamic>> sources() async => jsonDecode(_cache['SOURCES.json']!) as Map<String, dynamic>;
+  @override
+  Future<Map<String, dynamic>> similar() async => jsonDecode(_cache['similar.json']!) as Map<String, dynamic>;
 }
 
 /// Content loaded up-front for the same reason.
@@ -343,4 +351,95 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  void go(WidgetTester tester, String route) {
+    ProviderScope.containerOf(tester.element(find.byType(SirajApp))).read(routerProvider).go(route);
+  }
+
+  testWidgets('hifz: add a range, review a verse, and the schedule is saved', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.hifz);
+    await settle(tester);
+    expect(find.text(de.hifzEmpty), findsOneWidget);
+    await tester.tap(find.text(de.hifzAdd));
+    await settle(tester);
+    // Default surah is 114 (An-Nas); take verses 1–3.
+    await tester.enterText(find.widgetWithText(TextField, de.hifzFrom), '1');
+    await tester.enterText(find.widgetWithText(TextField, de.hifzTo), '3');
+    await settle(tester, 2);
+    await tester.tap(find.widgetWithText(FilledButton, de.hifzAdd).last);
+    await settle(tester);
+    expect(find.text(de.hifzDue(3)), findsOneWidget);
+    var prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.hifz)!)['ranges'], ['114:1-3']);
+
+    await tester.tap(find.text(de.hifzStartReview));
+    await settle(tester);
+    expect(find.text(de.hifzSurahStart), findsOneWidget);
+    await tester.tap(find.text(de.hifzReveal));
+    await settle(tester);
+    // The revealed verse is the verified text of 114:1.
+    expect(find.textContaining(_TestQuranRepository.verse(114, 1)), findsWidgets);
+    await tester.tap(find.text(de.recallGood));
+    await settle(tester);
+    prefs = await SharedPreferences.getInstance();
+    final card = (jsonDecode(prefs.getString(PrefKeys.hifz)!)['cards'] as Map)['114:1'] as Map;
+    expect(card['i'], 1);
+    expect(card['d'], '2026-12-04');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('hifz test asks questions built from the memorised verses', (tester) async {
+    await pumpApp(tester, {
+      PrefKeys.locale: 'de',
+      PrefKeys.hifz: jsonEncode({'ranges': ['112:1-4'], 'cards': {}}),
+    });
+    go(tester, Routes.hifzTest);
+    await settle(tester);
+    expect(
+      find.text(de.hifzQuestionNext).evaluate().isNotEmpty ||
+          find.text(de.hifzQuestionSurah).evaluate().isNotEmpty ||
+          find.text(de.hifzQuestionWord).evaluate().isNotEmpty,
+      isTrue,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('ayah tools: a private note is saved and translations are compared', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.surah(1));
+    await settle(tester, 6);
+    await tester.tap(find.byTooltip(de.ayahTools).first);
+    await settle(tester);
+    expect(find.text(de.ayahToolsTitle('1:1')), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'Mit Bismillah beginnen');
+    await tester.tap(find.text(de.save));
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.ayahNotes)!)['1:1']['t'], 'Mit Bismillah beginnen');
+    await tester.tap(find.text(de.compareTranslations));
+    await settle(tester);
+    expect(find.textContaining('Bubenheim'), findsWidgets);
+    await tester.ensureVisible(find.textContaining(de.similarVerses));
+    await settle(tester, 2);
+    await tester.tap(find.textContaining(de.similarVerses));
+    await settle(tester);
+    expect(find.text(de.openVerse), findsOneWidget); // 1:1 is contained in 27:30
+    expect(find.textContaining('An-Naml'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('prayer diary: marking a prayer persists and feeds the qada counter', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de', PrefKeys.prayerLocation: _location});
+    go(tester, Routes.prayerLog);
+    await settle(tester);
+    expect(find.text(de.prayerLogPrivacy), findsOneWidget);
+    await tester.tap(find.text(de.markMissed).first); // Fajr
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(PrefKeys.prayerLog), contains('"2026-12-03"'));
+    await tester.scrollUntilVisible(find.text(de.prayerQadaOpen(1)), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text(de.prayerQadaOpen(1)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
