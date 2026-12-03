@@ -17,6 +17,7 @@ import '../../features/prayer/presentation/location_screen.dart';
 import '../../features/prayer/presentation/prayer_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/prayer/presentation/qibla_screen.dart';
+import '../../features/account/account_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
@@ -61,6 +62,7 @@ abstract final class Routes {
   static const dashboard = '/profil/dashboard';
   static const privacy = '/profil/privacy';
   static const sources = '/profil/sources';
+  static const account = '/profil/account';
 }
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -164,6 +166,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'dashboard', builder: (_, _) => const DashboardSettingsScreen()),
                 GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
                 GoRoute(path: 'sources', builder: (_, _) => const SourcesScreen()),
+                GoRoute(path: 'account', builder: (_, _) => const AccountScreen()),
               ],
             ),
           ]),

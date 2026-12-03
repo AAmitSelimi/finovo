@@ -22,7 +22,7 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build web --release --no-web-resources-cdn
+      - run: flutter build web --release --no-web-resources-cdn --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: siraj-web
@@ -47,7 +47,8 @@ jobs:
         run: yes | "$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)" --licenses > /dev/null || true
       - run: flutter pub get
       # Signed with the debug key (no release keystore yet) – installable for testing.
-      - run: flutter build apk --release
+      # Supabase is optional: without these repository secrets the app runs offline and says so.
+      - run: flutter build apk --release --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
       - run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/SIRAJ.apk
       - uses: actions/upload-artifact@v4
         with:
@@ -64,5 +65,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Generated SQL is up to date with the verified assets
+        working-directory: siraj
+        run: |
+          python3 tool/build_quran_sql.py
+          python3 tool/build_seed_sql.py
+          git diff --exit-code -- supabase/quran_import.sql supabase/seed.sql
       - run: npm install
       - run: npm test
+
+  admin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: siraj/admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test logic.test.mjs
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node ui_smoke_test.mjs
+
+  # Informational: the app streams recitations from EveryAyah. Not reachable from
+  # the development sandbox, so it is checked here. Does not block the build.
+  audio-hosts:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: One ayah per reciter is reachable
+        run: |
+          for r in Alafasy_128kbps Husary_128kbps Abdul_Basit_Murattal_192kbps Minshawy_Murattal_128kbps Abdurrahmaan_As-Sudais_192kbps; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -I "https://everyayah.com/data/$r/001001.mp3")
+            echo "$r -> HTTP $code"
+            [ "$code" = 200 ] || fail=1
+          done
+          exit ${fail:-0}

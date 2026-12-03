@@ -12,6 +12,8 @@ import 'package:siraj/core/design/siraj_tokens.dart';
 import 'package:siraj/core/storage/prefs.dart';
 import 'package:siraj/features/content/content_models.dart';
 import 'package:siraj/features/content/content_repository.dart';
+import 'package:siraj/features/kids/kids_state.dart';
+import 'package:siraj/l10n/app_localizations.dart';
 import 'package:siraj/features/quran/data/quran_repository.dart';
 import 'package:siraj/features/quran/domain/quran_models.dart';
 
@@ -181,5 +183,124 @@ void main() {
     expect(prefs.getString(PrefKeys.theme), 'night');
     final ctx = tester.element(find.byType(Scaffold).first);
     expect(Theme.of(ctx).extension<SirajTokens>()!.id, SirajThemeId.night);
+  });
+
+  final de = lookupAppLocalizations(const Locale('de'));
+
+  Future<void> settle(WidgetTester tester, [int frames = 4]) async {
+    for (var i = 0; i < frames; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+  }
+
+  Future<void> openLearnTile(WidgetTester tester, String label) async {
+    await tester.tap(find.text('LERNEN'));
+    await settle(tester);
+    await tester.tap(find.text(label));
+    await settle(tester);
+  }
+
+  testWidgets('duas: categories open, every dua shows its source and can be favourited', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    await openLearnTile(tester, de.duasTitle);
+    expect(find.text('Morgen & Abend'), findsOneWidget);
+    await tester.tap(find.text('Schlafen & Aufwachen'));
+    await settle(tester);
+    expect(find.textContaining('Sahih'), findsWidgets);
+    await tester.tap(find.byTooltip(de.addFavorite).first);
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect((jsonDecode(prefs.getString(PrefKeys.learn)!)['favoriteDuas'] as List), isNotEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('lesson: wudu steps can be ticked off and show the scholar-review notice', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    await tester.tap(find.text('LERNEN'));
+    await settle(tester);
+    await tester.tap(find.textContaining('Wudu').first);
+    await settle(tester);
+    await tester.tap(find.byType(Checkbox).first);
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect((jsonDecode(prefs.getString(PrefKeys.learn)!)['completed'] as Map)['wudu'], [0]);
+    expect(find.text('1 von 8'), findsOneWidget);
+    for (var i = 0; i < 20 && find.textContaining(de.reviewPending).evaluate().isEmpty; i++) {
+      await tester.dragFrom(const Offset(206, 500), const Offset(0, -400));
+      await settle(tester, 1);
+    }
+    expect(find.textContaining(de.reviewPending), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('ramadan center renders with suhoor/iftar from the saved location', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de', PrefKeys.prayerLocation: _location});
+    await tester.tap(find.text('LERNEN'));
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text(de.ramadanCenter), 300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -250));
+    await settle(tester);
+    await tester.tap(find.text(de.ramadanCenter));
+    await settle(tester);
+    expect(find.textContaining('1448'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('kids mode locks navigation and needs the parent PIN to exit', (tester) async {
+    const salt = 'test-salt';
+    await pumpApp(tester, {
+      PrefKeys.locale: 'de',
+      PrefKeys.kids: jsonEncode({'active': true, 'pinHash': hashPin('1234', salt), 'salt': salt}),
+    });
+    await settle(tester);
+    expect(find.text(de.kidsAlphabet), findsOneWidget);
+    expect(find.text('PROFIL'), findsNothing); // main navigation not reachable
+
+    Future<void> exitWith(String pin) async {
+      await tester.scrollUntilVisible(find.text(de.kidsExit), 300, scrollable: find.byType(Scrollable).last);
+      await tester.tap(find.text(de.kidsExit));
+      await settle(tester);
+      await tester.enterText(find.byType(TextField).last, pin);
+      await tester.tap(find.text(de.ok));
+      await settle(tester);
+    }
+
+    await exitWith('9999');
+    expect(find.text(de.kidsAlphabet), findsOneWidget);
+    var prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.kids)!)['active'], isTrue);
+    await exitWith('1234');
+    prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.kids)!)['active'], isFalse);
+    expect(find.text('PROFIL'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('SIRAJ AI cites sources or admits it has none', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    await openLearnTile(tester, de.moduleAi);
+    await settle(tester, 10);
+    await tester.enterText(find.byType(TextField), 'Rezept für Pizza');
+    await tester.tap(find.byTooltip(de.aiAsk));
+    await settle(tester);
+    expect(find.text(de.aiNoAnswer), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Wie mache ich Wudu?');
+    await tester.tap(find.byTooltip(de.aiAsk));
+    await settle(tester);
+    expect(find.text(de.aiFoundSources), findsWidgets);
+    expect(find.textContaining('Wudu'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('account screen is honest when no backend is configured', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    await tester.tap(find.text('PROFIL'));
+    await settle(tester);
+    expect(find.text(de.accountOffline), findsOneWidget);
+    await tester.tap(find.text(de.accountTitle));
+    await settle(tester);
+    expect(find.text(de.accountNotConfigured), findsOneWidget);
+    expect(find.byType(TextField), findsNothing); // no fake sign-in form
+    expect(tester.takeException(), isNull);
   });
 }

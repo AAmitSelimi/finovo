@@ -1077,7 +1077,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'يجيب SIRAJ الذكي فقط بنصوص من قاعدة المعرفة المعتمدة (القرآن، الحديث، الدروس) مع ذكر المصدر دائمًا، ولا يُنشئ أحكامًا دينية ولا يغني عن الفتوى. لا تُحفظ أسئلتك.';
+      'يجيب SIRAJ الذكي فقط بنصوص من قاعدة معرفة SIRAJ (القرآن، الحديث، الدروس) مع ذكر المصدر دائمًا. نصوص القرآن والحديث دون تغيير من مصادرها، وشروح فريق SIRAJ معلَّمة حتى تراجع من أهل العلم. لا يُنشئ أحكامًا دينية ولا يغني عن الفتوى. لا تُحفظ أسئلتك.';
 
   @override
   String get aiHint => 'اطرح سؤالًا، مثل: كيف أتوضأ؟';
@@ -1102,7 +1102,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا أجد نصًا موثوقًا عن هذا في قاعدة معرفة SIRAJ، ولن أختلق شيئًا – اسأل أهل العلم أو أعد صياغة السؤال.';
 
   @override
-  String get aiFoundSources => 'نصوص مطابقة من مصادر معتمدة:';
+  String get aiFoundSources => 'نصوص مطابقة مع مصادرها:';
 
   @override
   String get aiDifferences => 'في هذه المسألة اختلاف بين المذاهب – انظر الدرس.';
@@ -1240,4 +1240,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noFavoriteAyahs => 'علّم الآيات بالقلب لجمعها هنا.';
+
+  @override
+  String get accountTitle => 'الحساب والمزامنة';
+
+  @override
+  String get accountNotConfigured =>
+      'هذه النسخة من التطبيق بُنيت دون خادم سحابي، لذلك لا يتوفر تسجيل الدخول ولا المزامنة، وتبقى كل البيانات على هذا الجهاز. التصدير والحذف في «الخصوصية والبيانات».';
+
+  @override
+  String get accountSignedOutBody =>
+      'بالحساب يمكنك مزامنة العلامات والمفضلة وسجل التسبيح والإعدادات بين الأجهزة. وبدونه يعمل SIRAJ دون اتصال بالكامل.';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signUp => 'إنشاء حساب';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get invalidEmail => 'يرجى إدخال بريد إلكتروني صالح';
+
+  @override
+  String get passwordTooShort => '8 أحرف على الأقل';
+
+  @override
+  String get signUpConfirm =>
+      'اقتربت: يرجى تأكيد بريدك عبر الرابط المرسل ثم تسجيل الدخول.';
+
+  @override
+  String signedInAs(String email) {
+    return 'مسجَّل الدخول باسم $email';
+  }
+
+  @override
+  String get syncNow => 'زامن الآن';
+
+  @override
+  String syncDone(int bookmarks, int favorites, int tasbih) {
+    return 'تمت المزامنة: $bookmarks علامة، $favorites مفضلة، $tasbih سجل تسبيح';
+  }
+
+  @override
+  String actionFailed(String error) {
+    return 'فشل: $error';
+  }
+
+  @override
+  String get syncScopeNote =>
+      'تتم مزامنة: العلامات، وتقدّم القراءة، والمفضلة (آيات وأدعية)، وسجل التسبيح، وإعدادات الصلاة والتطبيق. يُقرَّب الموقع إلى نحو 100 م. يبقى سجل رمضان وتقدّم التعلم ووضع الأطفال على الجهاز.';
+
+  @override
+  String get exportCloudData => 'تصدير بيانات السحابة';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountBody =>
+      'سيُحذف حسابك وكل البيانات المخزنة في السحابة نهائيًا. تبقى البيانات على هذا الجهاز (ويمكن حذفها من «الخصوصية والبيانات»).';
+
+  @override
+  String get accountDeleted => 'تم حذف الحساب';
+
+  @override
+  String get accountOffline => 'على هذا الجهاز فقط';
+
+  @override
+  String get accountSignedOut => 'غير مسجَّل الدخول';
 }

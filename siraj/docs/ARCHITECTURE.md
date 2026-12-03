@@ -9,15 +9,15 @@
 │ Presentation   screens per feature · SIRAJ design system (tokens → 3 themes)       │
 │ State          Riverpod Notifiers/Providers (pure, testable, injectable clock)     │
 │ Domain         prayer calculation (adhan) · Hijri (Umm al-Qura) · Quran structure  │
-│ Data (offline) bundled verified Quran assets · SharedPreferences (→ Drift, Ph. 9)  │
+│ Data (offline) bundled verified Quran + content assets · SharedPreferences         │
 └───────────────┬─────────────────────────────────────────────────────────────────────┘
-                │ Phase 8: supabase_flutter (Auth, PostgREST, Storage), FCM
+                │ supabase_flutter (Auth, PostgREST) – optional, via --dart-define
 ┌───────────────▼─────────────────────────────────────────────────────────────────────┐
-│ Supabase   PostgreSQL + RLS · Auth · Storage (audio) · Edge Functions (AI, push)    │
+│ Supabase   PostgreSQL + RLS · Auth · RPCs (export, delete account, admin stats)     │
 └───────────────┬─────────────────────────────────────────────────────────────────────┘
                 │
 ┌───────────────▼──────────────┐
-│ Admin dashboard (web, Ph. 8) │  role-based (super_admin, content_editor,
+│ Admin dashboard (admin/)     │  role-based (super_admin, content_editor,
 └──────────────────────────────┘  scholar_reviewer, support, analyst), audited
 ```
 
@@ -36,6 +36,7 @@ audio, managed content and notifications.
 siraj/
 ├── assets/
 │   ├── quran/                  verified Quran text + 5 translations + metadata (+ SOURCES.json checksums)
+│   ├── content/                duas, hadith excerpts, lessons, Nawawi 40, prophets (+ checksums)
 │   ├── data/cities.json        manual city list for prayer times
 │   └── fonts/                  Amiri Quran, Amiri, Noto Naskh Arabic, Cormorant Garamond, Nunito Sans (OFL)
 ├── lib/
@@ -54,21 +55,30 @@ siraj/
 │   │   ├── prayer/             domain (calculator, models) · data (providers, GPS) · presentation (times, location, settings, Qibla)
 │   │   ├── calendar/           Hijri conversion + month names
 │   │   ├── tasbih/             controller + screen
-│   │   ├── learn/              learning hub
+│   │   ├── learn/              learning hub, duas, lessons (posture illustrations), Nawawi, prophets
+│   │   ├── content/            content models, repository, source sheets, dua cards
+│   │   ├── ramadan/            Ramadan range, fasting tracker, qada, Quran plan, goals, Zakat
+│   │   ├── kids/               children's mode (alphabet, surahs, duas, quiz, parent PIN)
+│   │   ├── ai/                 BM25 knowledge index + source-bound answer screen
+│   │   ├── notifications/      Adhan planner (pure), scheduler, settings
+│   │   ├── account/            Supabase auth, sync mapping (pure), account screen
 │   │   ├── profile/            profile + dashboard config
 │   │   └── settings/           theme, language, dashboard, privacy (GDPR), sources
 │   └── l10n/                   ARB files (generated from tool/l10n_source.py)
+├── admin/                      static web admin (index.html, app.mjs, logic.mjs + tests)
 ├── supabase/
-│   ├── migrations/             normalized schema + RLS
-│   └── tests/                  PGlite-based RLS/security tests (npm test)
+│   ├── migrations/             normalized schema + RLS, account/admin RPCs
+│   ├── quran_import.sql        generated canonical Quran import
+│   ├── seed.sql                generated content seed (status in_review)
+│   └── tests/                  PGlite-based RLS/security/import/sync tests (npm test)
 ├── test/                       unit + widget tests (flutter test)
-└── tool/                       build_quran_assets.py, l10n_source.py
+└── tool/                       asset/SQL generators, content_spec.py (editorial spec), l10n
 ```
 
 ## 3. Database schema (Supabase / PostgreSQL)
 
 File: `supabase/migrations/20261203000000_siraj_schema.sql` — validated by
-`supabase/tests/rls_test.mjs` (10 security checks).
+`supabase/tests/rls_test.mjs` and `sync_test.mjs` (16 checks).
 
 | Area | Tables | Access |
 |---|---|---|
@@ -116,31 +126,54 @@ Amiri Quran (Quran text, Uthmani marks), Amiri / Noto Naskh Arabic (Arabic UI).
   the tests also check 114/6236/30/604 structure and verse alignment of every file.
 * UI never contains typed-in Quran text — even the font preview reads verse 1:1 from the asset.
 * "Ayat des Tages" stores only references; text comes from the asset.
-* Modules that need religious content (Wudu, Salah, Duas, lessons, Ramadan
-  duas, AI) are **not shown as functional** until their content is sourced and
-  reviewed; the Learn tab lists them transparently as "in preparation".
+* Hadith texts (Arabic + English) come unchanged from fawazahmed0/hadith-api
+  (public domain). Muslim is cited with Fu'ad ʿAbd al-Baqi numbering.
+  Each dua's Arabic is a verbatim excerpt of its cited hadith (tested; only
+  invisible U+200F direction marks are dropped). Quran duas store only ayah refs.
+* Explanations, transliterations and German meanings are written by the SIRAJ
+  team and carry a visible **"Gelehrtenprüfung ausstehend"** marker until a
+  scholar reviews them; madhab differences are listed per lesson.
+* SIRAJ AI does not generate text: it retrieves passages (BM25) from the bundled
+  library and shows them with citations. A passage must cover ≥ 50 % of the
+  question's information (unknown words count against it); otherwise the app
+  says it has no source. Questions are not stored.
+* In Supabase, seeded content starts as `in_review`; only a `scholar_reviewer`
+  can publish (RLS). The admin UI never sends dua Arabic text.
 
 ## 6. Phases & status
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Branding, logo, design system, 3 themes | **Done** — tokens, ThemeData builder, theme picker with live previews, persistence, auto-switching (system / prayer times) |
-| 2 | Home dashboard & navigation | **Done** — 5 tabs, dashboard (greeting, next prayer + countdown, 5 times, Hijri + Gregorian, Quran progress, Ayat of the day, shortcuts), customizable sections |
-| 3 | Quran reader | **Partly** — 114 surahs, 30 juz, Arabic + de/sq/en/it/tr, transliteration, bookmarks, last-read/progress, search (by surah), font size, offline. *Open:* audio/reciters/repeat/speed/background playback, full-text search, favorites |
-| 4 | Prayer learning, Wudu, duas, Tasbih | **Tasbih done** (dhikr selection, targets, vibration, reset confirmation, daily stats, history, offline). *Open:* Wudu/Salah/duas content with verified sources |
-| 5 | Prayer times, Qibla, notifications | **Partly** — calculation (11 methods, Asr madhab, high-latitude rule, ±30 min adjustments), GPS / city / coordinates, countdown, sunrise, day navigation, Qibla bearing + distance. *Open:* sensor compass + calibration, Adhan notifications |
-| 6 | Learning center, Ramadan | Open |
-| 7 | Children's mode, SIRAJ AI | Open |
-| 8 | Backend, auth, admin dashboard | **Schema + RLS done and tested.** *Open:* Supabase project, Flutter auth/sync, admin web app |
-| 9 | Offline (Drift), translations, security, GDPR | **Partly** — 6 languages incl. Arabic RTL, local GDPR export/delete. *Open:* Drift migration of local state |
-| 10 | Testing, optimisation, deployment | Ongoing — 36 Flutter tests, 10 DB tests, CI workflow |
+| 1 | Branding, logo, design system, 3 themes | **Done** |
+| 2 | Home dashboard & navigation | **Done** |
+| 3 | Quran reader | **Done** — 114 surahs, juz, translations, transliteration, bookmarks, favourites, full-text search (Arabic without diacritics, translations) + reference jump, audio with 5 reciters, repeat 1–10, speed 0.5–2×, background playback (just_audio_background). *Device test pending.* |
+| 4 | Prayer learning, Wudu, duas, Tasbih | **Done (content in scholar review)** — 46 duas in 10 categories with source, repeat counter, favourites; lessons Wudu, Salah basics, Salah step-by-step with posture illustrations, pillars, iman, adab, halal; madhab notes |
+| 5 | Prayer times, Qibla, notifications | **Done** — sensor compass with calibration hint, Adhan notifications per prayer (sound, reminder 0–30 min, 7 days ahead). *Device test pending.* |
+| 6 | Learning centre, Ramadan | **Done** — Ramadan range (Umm al-Qura ± offset), suhoor/iftar, fasting tracker, missed days/qada, 30-juz plan, daily goals, Ramadan duas, Eid info, Zakat calculator (85 g gold / 595 g silver, 2.5 %) |
+| 7 | Children's mode, SIRAJ AI | **Done** — alphabet (28 letters + forms), 12 short surahs, duas, prophets, data-generated quizzes, progress, salted-hash parent PIN, navigation lock; source-bound AI |
+| 8 | Backend, auth, admin dashboard | **Done (needs credentials)** — schema + RLS, Quran import, seed, account deletion + admin stats RPCs, email auth, two-way sync, cloud export/deletion, admin web app |
+| 9 | Offline, translations, security, GDPR | **Done** — fully offline without account, 6 languages incl. RTL, local + cloud export/delete, coordinates rounded to ~100 m in the cloud |
+| 10 | Testing, optimisation, deployment | **Ongoing** — 63 Flutter tests, 16 DB checks, 5 admin rule tests + browser smoke test, CI builds web + APK |
 
-## 7. Missing integrations (need decisions or credentials)
+## 7. Missing integrations (need decisions, credentials or people)
 
-1. **Supabase project** (URL + anon key) — required for auth, sync and admin.
-2. **Quran audio host** — e.g. EveryAyah / QuranicAudio / own Supabase Storage;
-   licence of each reciter must be confirmed before shipping.
-3. **Firebase project** (`google-services.json`, APNs key) for Adhan push.
-4. **Verified content for duas/lessons** — source list (e.g. Hisn al-Muslim
-   edition, hadith collections with numbering scheme) and a scholar reviewer.
-5. **AI provider** for SIRAJ AI (answers restricted to `ai_knowledge_entries`).
+1. **Supabase project** — create it, run the migrations, `quran_import.sql`,
+   `seed.sql`; add `SUPABASE_URL` / `SUPABASE_ANON_KEY` as repository secrets
+   (CI passes them as `--dart-define`). Enable e-mail auth.
+2. **Scholar review** — all explanations, transliterations and German meanings
+   (marked in the app), the madhab notes and the Ramadan start rule need review
+   by a qualified scholar; then publish in the admin dashboard.
+3. **Quran audio licence** — recitations stream from EveryAyah.com (not
+   reachable from the dev sandbox; checked in CI job `audio-hosts`). Licence
+   per reciter must be confirmed, or files mirrored to own storage.
+4. **Adhan sound** — notifications use the system sound; a licensed Adhan
+   recording must be added (`android/app/src/main/res/raw`, iOS bundle).
+5. **Device testing** — audio/background playback, compass and notifications are
+   compile-verified only; test on real Android/iOS devices.
+6. **Release signing** — APK is signed with the debug key; add a keystore and
+   App Store / Play Console accounts for publishing.
+7. **Optional LLM** for SIRAJ AI — not needed; if added, it must only rephrase
+   retrieved, cited passages.
+8. **Sync limits** — deletions are not yet propagated between devices (merge is
+   a union); Ramadan journal, lesson progress and kids progress stay local.
+   Server-managed content is not yet fetched by the app (app ships bundled assets).

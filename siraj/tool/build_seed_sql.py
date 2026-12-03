@@ -30,7 +30,7 @@ out.append("insert into content_sources (id, kind, title, url, license, checksum
 rows = [f"  ('00000000-0000-4000-8000-00000000000{i}', 'hadith_collection', {q(names[c])}, 'https://github.com/fawazahmed0/hadith-api', 'Unlicense', null, 'pending')"
         for i, c in enumerate(['bukhari', 'muslim', 'abudawud', 'tirmidhi', 'nawawi'], start=1)]
 rows.append(f"  ('00000000-0000-4000-8000-000000000009', 'quran_text', 'Quran (Uthmani, QuranEnc)', {q(qsrc.get('arabic', {}).get('upstream') if isinstance(qsrc.get('arabic'), dict) else None)}, null, {q(qsrc['checksums'].get('quran_uthmani.json'))}, 'pending')")
-out.append(',\n'.join(rows) + ';')
+out.append(',\n'.join(rows) + '\non conflict (id) do nothing;')
 sid = {c: f'00000000-0000-4000-8000-00000000000{i}' for i, c in enumerate(['bukhari', 'muslim', 'abudawud', 'tirmidhi', 'nawawi'], start=1)}
 sid['quran'] = '00000000-0000-4000-8000-000000000009'
 

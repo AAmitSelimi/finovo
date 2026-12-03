@@ -1090,7 +1090,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'SIRAJ AI risponde solo con passi della base di conoscenza approvata (Corano, hadith, lezioni) e cita sempre la fonte. Non genera affermazioni religiose proprie e non sostituisce una fatwa. Le domande non vengono salvate.';
+      'SIRAJ AI risponde solo con passi della base di conoscenza SIRAJ (Corano, hadith, lezioni) e cita sempre la fonte. I testi di Corano e hadith sono invariati rispetto alle fonti; le spiegazioni del team SIRAJ sono segnalate fino alla revisione dei sapienti. Non genera affermazioni religiose proprie e non sostituisce una fatwa. Le tue domande non vengono salvate.';
 
   @override
   String get aiHint => 'Fai una domanda, es. “Come si fa il wudu?”';
@@ -1115,7 +1115,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non trovo un passo affidabile su questo nella base di conoscenza di SIRAJ. Non inventerò nulla – chiedi a un sapiente qualificato o riformula la domanda.';
 
   @override
-  String get aiFoundSources => 'Passi pertinenti da fonti approvate:';
+  String get aiFoundSources => 'Passi pertinenti con le fonti:';
 
   @override
   String get aiDifferences =>
@@ -1257,4 +1257,81 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get noFavoriteAyahs =>
       'Segna i versetti con il cuore per raccoglierli qui.';
+
+  @override
+  String get accountTitle => 'Account e sincronizzazione';
+
+  @override
+  String get accountNotConfigured =>
+      'Questa versione dell’app non ha un backend cloud: accesso e sincronizzazione non sono disponibili e tutti i dati restano su questo dispositivo. Esportazione ed eliminazione sono in «Privacy e dati».';
+
+  @override
+  String get accountSignedOutBody =>
+      'Con un account puoi sincronizzare segnalibri, preferiti, cronologia del tasbih e impostazioni tra dispositivi. Senza account SIRAJ funziona completamente offline.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get signIn => 'Accedi';
+
+  @override
+  String get signUp => 'Crea account';
+
+  @override
+  String get signOut => 'Esci';
+
+  @override
+  String get invalidEmail => 'Inserisci un indirizzo email valido';
+
+  @override
+  String get passwordTooShort => 'Almeno 8 caratteri';
+
+  @override
+  String get signUpConfirm =>
+      'Quasi fatto: conferma il tuo indirizzo email tramite il link inviato, poi accedi.';
+
+  @override
+  String signedInAs(String email) {
+    return 'Accesso eseguito come $email';
+  }
+
+  @override
+  String get syncNow => 'Sincronizza ora';
+
+  @override
+  String syncDone(int bookmarks, int favorites, int tasbih) {
+    return 'Sincronizzato: $bookmarks segnalibri, $favorites preferiti, $tasbih voci tasbih';
+  }
+
+  @override
+  String actionFailed(String error) {
+    return 'Non riuscito: $error';
+  }
+
+  @override
+  String get syncScopeNote =>
+      'Vengono sincronizzati: segnalibri, avanzamento della lettura, preferiti (āyāt e duʿā), cronologia tasbih, impostazioni di preghiera e dell’app. La posizione è arrotondata a circa 100 m. Diario del Ramadan, progressi di apprendimento e modalità bambini restano sul dispositivo.';
+
+  @override
+  String get exportCloudData => 'Esporta dati cloud';
+
+  @override
+  String get deleteAccount => 'Elimina account';
+
+  @override
+  String get deleteAccountBody =>
+      'Il tuo account e tutti i dati nel cloud verranno eliminati definitivamente. I dati su questo dispositivo restano (eliminabili in «Privacy e dati»).';
+
+  @override
+  String get accountDeleted => 'Account eliminato';
+
+  @override
+  String get accountOffline => 'Solo su questo dispositivo';
+
+  @override
+  String get accountSignedOut => 'Non hai effettuato l’accesso';
 }

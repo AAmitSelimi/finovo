@@ -1088,7 +1088,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'SIRAJ AI përgjigjet vetëm me pjesë nga baza e miratuar e njohurive (Kuran, hadith, mësime) dhe përmend gjithmonë burimin. Nuk krijon deklarata fetare dhe nuk zëvendëson fetvanë. Pyetjet nuk ruhen.';
+      'SIRAJ AI përgjigjet vetëm me pjesë nga baza e njohurive të SIRAJ (Kuran, hadith, mësime) dhe gjithmonë citon burimin. Tekstet e Kuranit dhe të hadithit janë të pandryshuara nga burimet; shpjegimet e ekipit SIRAJ shënohen deri në shqyrtimin nga dijetarët. Nuk krijon deklarata fetare të veta dhe nuk zëvendëson fetvanë. Pyetjet e tua nuk ruhen.';
 
   @override
   String get aiHint => 'Bëj një pyetje, p.sh. “Si merret abdesti?”';
@@ -1113,7 +1113,7 @@ class AppLocalizationsSq extends AppLocalizations {
       'Nuk gjej një pjesë të besueshme për këtë në bazën e njohurive të SIRAJ. Nuk do të shpik asgjë – pyet një dijetar ose riformuloje pyetjen.';
 
   @override
-  String get aiFoundSources => 'Pjesë përkatëse nga burime të miratuara:';
+  String get aiFoundSources => 'Pjesë përkatëse me burimet e tyre:';
 
   @override
   String get aiDifferences =>
@@ -1253,4 +1253,81 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get noFavoriteAyahs => 'Shëno ajetet me zemër për t’i mbledhur këtu.';
+
+  @override
+  String get accountTitle => 'Llogaria & sinkronizimi';
+
+  @override
+  String get accountNotConfigured =>
+      'Ky version i aplikacionit është ndërtuar pa backend cloud, prandaj hyrja dhe sinkronizimi nuk janë të disponueshme – të gjitha të dhënat mbeten në këtë pajisje. Eksporti dhe fshirja janë te „Privatësia & të dhënat“.';
+
+  @override
+  String get accountSignedOutBody =>
+      'Me një llogari mund të sinkronizosh shënuesit, të preferuarat, historikun e tesbihut dhe cilësimet mes pajisjeve. Pa llogari SIRAJ punon plotësisht offline.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Fjalëkalimi';
+
+  @override
+  String get signIn => 'Hyr';
+
+  @override
+  String get signUp => 'Krijo llogari';
+
+  @override
+  String get signOut => 'Dil';
+
+  @override
+  String get invalidEmail => 'Shkruaj një adresë email të vlefshme';
+
+  @override
+  String get passwordTooShort => 'Të paktën 8 karaktere';
+
+  @override
+  String get signUpConfirm =>
+      'Pothuajse gati: konfirmo adresën email përmes lidhjes që të dërguam, pastaj hyr.';
+
+  @override
+  String signedInAs(String email) {
+    return 'I identifikuar si $email';
+  }
+
+  @override
+  String get syncNow => 'Sinkronizo tani';
+
+  @override
+  String syncDone(int bookmarks, int favorites, int tasbih) {
+    return 'U sinkronizua: $bookmarks shënues, $favorites të preferuara, $tasbih regjistrime tesbihu';
+  }
+
+  @override
+  String actionFailed(String error) {
+    return 'Dështoi: $error';
+  }
+
+  @override
+  String get syncScopeNote =>
+      'Sinkronizohen: shënuesit, progresi i leximit, të preferuarat (ajete & lutje), historiku i tesbihut, cilësimet e namazit dhe të aplikacionit. Vendndodhja rrumbullakohet në rreth 100 m. Ditari i Ramazanit, progresi i mësimit dhe modaliteti për fëmijë mbeten në pajisje.';
+
+  @override
+  String get exportCloudData => 'Eksporto të dhënat e cloud';
+
+  @override
+  String get deleteAccount => 'Fshi llogarinë';
+
+  @override
+  String get deleteAccountBody =>
+      'Llogaria jote dhe të gjitha të dhënat në cloud do të fshihen përgjithmonë. Të dhënat në këtë pajisje mbeten (mund t’i fshish te „Privatësia & të dhënat“).';
+
+  @override
+  String get accountDeleted => 'Llogaria u fshi';
+
+  @override
+  String get accountOffline => 'Vetëm në këtë pajisje';
+
+  @override
+  String get accountSignedOut => 'Jo i identifikuar';
 }

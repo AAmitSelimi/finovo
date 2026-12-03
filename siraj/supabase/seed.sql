@@ -6,7 +6,8 @@ insert into content_sources (id, kind, title, url, license, checksum_sha256, sta
   ('00000000-0000-4000-8000-000000000003', 'hadith_collection', 'Sunan Abi Dawud', 'https://github.com/fawazahmed0/hadith-api', 'Unlicense', null, 'pending'),
   ('00000000-0000-4000-8000-000000000004', 'hadith_collection', 'Jami'' at-Tirmidhi', 'https://github.com/fawazahmed0/hadith-api', 'Unlicense', null, 'pending'),
   ('00000000-0000-4000-8000-000000000005', 'hadith_collection', 'An-Nawawi''s Forty Hadith', 'https://github.com/fawazahmed0/hadith-api', 'Unlicense', null, 'pending'),
-  ('00000000-0000-4000-8000-000000000009', 'quran_text', 'Quran (Uthmani, QuranEnc)', null, null, 'de179b59bcae1e196444e5abb2c68fa39dc12303d7d98757e588f429797e3d52', 'pending');
+  ('00000000-0000-4000-8000-000000000009', 'quran_text', 'Quran (Uthmani, QuranEnc)', null, null, 'de179b59bcae1e196444e5abb2c68fa39dc12303d7d98757e588f429797e3d52', 'pending')
+on conflict (id) do nothing;
 insert into dua_categories (slug, names, sort_order) values
   ('morning_evening', '{"de": "Morgen & Abend", "en": "Morning & evening", "ar": "أذكار الصباح والمساء", "sq": "Mëngjes & mbrëmje", "it": "Mattina e sera", "tr": "Sabah & akşam"}'::jsonb, 0),
   ('prayer', '{"de": "Gebet", "en": "Prayer", "ar": "الصلاة", "sq": "Namazi", "it": "Preghiera", "tr": "Namaz"}'::jsonb, 1),

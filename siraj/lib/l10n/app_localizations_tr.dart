@@ -1074,7 +1074,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'SIRAJ YZ yalnızca onaylı bilgi tabanındaki (Kur’an, hadis, dersler) pasajlarla yanıt verir ve her zaman kaynağı belirtir. Kendi dini hükmünü üretmez, fetva yerine geçmez. Soruların kaydedilmez.';
+      'SIRAJ AI yalnızca SIRAJ bilgi tabanındaki (Kur’an, hadis, dersler) pasajlarla cevap verir ve her zaman kaynağı belirtir. Kur’an ve hadis metinleri kaynaklarından değiştirilmeden alınmıştır; SIRAJ ekibinin açıklamaları âlim incelemesine kadar işaretlidir. Kendi dinî hükümlerini üretmez ve fetva yerine geçmez. Soruların kaydedilmez.';
 
   @override
   String get aiHint => 'Bir soru sor, örn. “Abdest nasıl alınır?”';
@@ -1099,7 +1099,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'SIRAJ bilgi tabanında bununla ilgili güvenilir bir pasaj bulamadım. Bir şey uydurmayacağım – yetkin bir âlime danış veya soruyu farklı sor.';
 
   @override
-  String get aiFoundSources => 'Onaylı kaynaklardan ilgili pasajlar:';
+  String get aiFoundSources => 'Kaynaklarıyla birlikte ilgili pasajlar:';
 
   @override
   String get aiDifferences =>
@@ -1240,4 +1240,81 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get noFavoriteAyahs =>
       'Ayetleri burada toplamak için kalple işaretle.';
+
+  @override
+  String get accountTitle => 'Hesap & eşitleme';
+
+  @override
+  String get accountNotConfigured =>
+      'Uygulamanın bu sürümü bulut altyapısı olmadan derlendi; bu nedenle giriş ve eşitleme kullanılamaz, tüm veriler bu cihazda kalır. Dışa aktarma ve silme “Gizlilik & veriler” bölümündedir.';
+
+  @override
+  String get accountSignedOutBody =>
+      'Bir hesapla yer imlerini, favorileri, tesbih geçmişini ve ayarları cihazlar arasında eşitleyebilirsin. Hesap olmadan SIRAJ tamamen çevrimdışı çalışır.';
+
+  @override
+  String get email => 'E-posta';
+
+  @override
+  String get password => 'Şifre';
+
+  @override
+  String get signIn => 'Giriş yap';
+
+  @override
+  String get signUp => 'Hesap oluştur';
+
+  @override
+  String get signOut => 'Çıkış yap';
+
+  @override
+  String get invalidEmail => 'Lütfen geçerli bir e-posta adresi gir';
+
+  @override
+  String get passwordTooShort => 'En az 8 karakter';
+
+  @override
+  String get signUpConfirm =>
+      'Neredeyse bitti: Lütfen gönderilen bağlantıyla e-posta adresini onayla, sonra giriş yap.';
+
+  @override
+  String signedInAs(String email) {
+    return '$email olarak giriş yapıldı';
+  }
+
+  @override
+  String get syncNow => 'Şimdi eşitle';
+
+  @override
+  String syncDone(int bookmarks, int favorites, int tasbih) {
+    return 'Eşitlendi: $bookmarks yer imi, $favorites favori, $tasbih tesbih kaydı';
+  }
+
+  @override
+  String actionFailed(String error) {
+    return 'Başarısız: $error';
+  }
+
+  @override
+  String get syncScopeNote =>
+      'Eşitlenenler: yer imleri, okuma ilerlemesi, favoriler (ayetler & dualar), tesbih geçmişi, namaz ve uygulama ayarları. Konum yaklaşık 100 m’ye yuvarlanır. Ramazan günlüğü, öğrenme ilerlemesi ve çocuk modu cihazda kalır.';
+
+  @override
+  String get exportCloudData => 'Bulut verilerini dışa aktar';
+
+  @override
+  String get deleteAccount => 'Hesabı sil';
+
+  @override
+  String get deleteAccountBody =>
+      'Hesabın ve bulutta saklanan tüm veriler kalıcı olarak silinecek. Bu cihazdaki veriler kalır (“Gizlilik & veriler” bölümünden silinebilir).';
+
+  @override
+  String get accountDeleted => 'Hesap silindi';
+
+  @override
+  String get accountOffline => 'Yalnızca bu cihazda';
+
+  @override
+  String get accountSignedOut => 'Giriş yapılmadı';
 }

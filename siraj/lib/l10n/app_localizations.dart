@@ -2011,7 +2011,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiIntro.
   ///
   /// In de, this message translates to:
-  /// **'SIRAJ KI antwortet ausschließlich mit Stellen aus der geprüften SIRAJ-Wissensbasis (Quran, Hadith, Lektionen) und nennt immer die Quelle. Sie erzeugt keine eigenen religiösen Aussagen und ersetzt keine Fatwa. Deine Fragen werden nicht gespeichert.'**
+  /// **'SIRAJ KI antwortet ausschließlich mit Stellen aus der SIRAJ-Wissensbasis (Quran, Hadith, Lektionen) und nennt immer die Quelle. Quran- und Hadithtexte sind unverändert aus den Quellen; Erklärungen des SIRAJ-Teams sind bis zur Gelehrtenprüfung gekennzeichnet. Sie erzeugt keine eigenen religiösen Aussagen und ersetzt keine Fatwa. Deine Fragen werden nicht gespeichert.'**
   String get aiIntro;
 
   /// No description provided for @aiHint.
@@ -2059,7 +2059,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiFoundSources.
   ///
   /// In de, this message translates to:
-  /// **'Passende Stellen aus geprüften Quellen:'**
+  /// **'Passende Stellen mit Quellenangabe:'**
   String get aiFoundSources;
 
   /// No description provided for @aiDifferences.
@@ -2283,6 +2283,138 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Markiere Verse mit dem Herz, um sie hier zu sammeln.'**
   String get noFavoriteAyahs;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Konto & Synchronisierung'**
+  String get accountTitle;
+
+  /// No description provided for @accountNotConfigured.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese App-Version wurde ohne Cloud-Backend gebaut. Anmeldung und Synchronisierung sind deshalb nicht verfügbar – alle Daten bleiben auf diesem Gerät. Export und Löschen findest du unter „Datenschutz & Daten“.'**
+  String get accountNotConfigured;
+
+  /// No description provided for @accountSignedOutBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit einem Konto kannst du Lesezeichen, Favoriten, Tasbih-Verlauf und Einstellungen zwischen Geräten synchronisieren. Ohne Konto funktioniert SIRAJ vollständig offline.'**
+  String get accountSignedOutBody;
+
+  /// No description provided for @email.
+  ///
+  /// In de, this message translates to:
+  /// **'E-Mail'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In de, this message translates to:
+  /// **'Passwort'**
+  String get password;
+
+  /// No description provided for @signIn.
+  ///
+  /// In de, this message translates to:
+  /// **'Anmelden'**
+  String get signIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In de, this message translates to:
+  /// **'Konto erstellen'**
+  String get signUp;
+
+  /// No description provided for @signOut.
+  ///
+  /// In de, this message translates to:
+  /// **'Abmelden'**
+  String get signOut;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte gib eine gültige E-Mail-Adresse ein'**
+  String get invalidEmail;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Mindestens 8 Zeichen'**
+  String get passwordTooShort;
+
+  /// No description provided for @signUpConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast geschafft: Bitte bestätige deine E-Mail-Adresse über den zugeschickten Link und melde dich dann an.'**
+  String get signUpConfirm;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In de, this message translates to:
+  /// **'Angemeldet als {email}'**
+  String signedInAs(String email);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt synchronisieren'**
+  String get syncNow;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Synchronisiert: {bookmarks} Lesezeichen, {favorites} Favoriten, {tasbih} Tasbih-Einträge'**
+  String syncDone(int bookmarks, int favorites, int tasbih);
+
+  /// No description provided for @actionFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehlgeschlagen: {error}'**
+  String actionFailed(String error);
+
+  /// No description provided for @syncScopeNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Synchronisiert werden Lesezeichen, Lesefortschritt, Favoriten (Ayat & Duas), Tasbih-Verlauf sowie Gebets- und App-Einstellungen. Standort nur auf ca. 100 m gerundet. Ramadan-Tagebuch, Lernfortschritt und Kinder-Modus bleiben auf dem Gerät.'**
+  String get syncScopeNote;
+
+  /// No description provided for @exportCloudData.
+  ///
+  /// In de, this message translates to:
+  /// **'Cloud-Daten exportieren'**
+  String get exportCloudData;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In de, this message translates to:
+  /// **'Konto löschen'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Konto und alle in der Cloud gespeicherten Daten werden endgültig gelöscht. Daten auf diesem Gerät bleiben erhalten (löschbar unter „Datenschutz & Daten“).'**
+  String get deleteAccountBody;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In de, this message translates to:
+  /// **'Konto gelöscht'**
+  String get accountDeleted;
+
+  /// No description provided for @accountOffline.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur auf diesem Gerät'**
+  String get accountOffline;
+
+  /// No description provided for @accountSignedOut.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht angemeldet'**
+  String get accountSignedOut;
 }
 
 class _AppLocalizationsDelegate

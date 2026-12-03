@@ -1087,7 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'SIRAJ AI answers only with passages from the approved SIRAJ knowledge base (Quran, hadith, lessons) and always cites the source. It does not generate religious statements of its own and does not replace a fatwa. Your questions are not stored.';
+      'SIRAJ AI answers only with passages from the SIRAJ knowledge base (Quran, hadith, lessons) and always cites the source. Quran and hadith texts are unchanged from their sources; explanations by the SIRAJ team are marked until scholar review. It does not generate religious statements of its own and does not replace a fatwa. Your questions are not stored.';
 
   @override
   String get aiHint => 'Ask a question, e.g. “How do I make wudu?”';
@@ -1112,7 +1112,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'I cannot find a reliable passage on this in the SIRAJ knowledge base. I will not make anything up – please ask a qualified scholar or rephrase your question.';
 
   @override
-  String get aiFoundSources => 'Matching passages from approved sources:';
+  String get aiFoundSources => 'Matching passages with their sources:';
 
   @override
   String get aiDifferences =>
@@ -1254,4 +1254,81 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noFavoriteAyahs =>
       'Mark verses with the heart to collect them here.';
+
+  @override
+  String get accountTitle => 'Account & sync';
+
+  @override
+  String get accountNotConfigured =>
+      'This build of the app has no cloud backend, so sign-in and sync are not available – all data stays on this device. Export and deletion are under “Privacy & data”.';
+
+  @override
+  String get accountSignedOutBody =>
+      'With an account you can sync bookmarks, favourites, tasbih history and settings between devices. Without one, SIRAJ works fully offline.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signUp => 'Create account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get invalidEmail => 'Please enter a valid email address';
+
+  @override
+  String get passwordTooShort => 'At least 8 characters';
+
+  @override
+  String get signUpConfirm =>
+      'Almost done: please confirm your email address via the link we sent, then sign in.';
+
+  @override
+  String signedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncDone(int bookmarks, int favorites, int tasbih) {
+    return 'Synced: $bookmarks bookmarks, $favorites favourites, $tasbih tasbih entries';
+  }
+
+  @override
+  String actionFailed(String error) {
+    return 'Failed: $error';
+  }
+
+  @override
+  String get syncScopeNote =>
+      'Synced: bookmarks, reading progress, favourites (ayahs & duas), tasbih history, prayer and app settings. Location is rounded to about 100 m. Ramadan journal, learning progress and children’s mode stay on the device.';
+
+  @override
+  String get exportCloudData => 'Export cloud data';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account and all data stored in the cloud will be permanently deleted. Data on this device is kept (it can be deleted under “Privacy & data”).';
+
+  @override
+  String get accountDeleted => 'Account deleted';
+
+  @override
+  String get accountOffline => 'On this device only';
+
+  @override
+  String get accountSignedOut => 'Not signed in';
 }

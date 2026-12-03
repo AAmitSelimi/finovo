@@ -7,6 +7,7 @@ import '../../core/l10n/locale_controller.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/widgets/components.dart';
+import '../account/account_service.dart';
 import '../prayer/data/prayer_providers.dart';
 import '../prayer/presentation/prayer_labels.dart';
 import 'profile_providers.dart';
@@ -86,11 +87,17 @@ class ProfileScreen extends ConsumerWidget {
         ),
         const SizedBox(height: SirajSpace.l),
         SirajCard(
-          child: Row(children: [
-            Icon(Icons.cloud_off_outlined, color: t.textSecondary),
-            const SizedBox(width: SirajSpace.m),
-            Expanded(child: Text(l.cloudAccountNotConnected, style: textTheme.bodySmall)),
-          ]),
+          padding: EdgeInsets.zero,
+          child: tile(
+            ref.watch(supabaseClientProvider) == null
+                ? Icons.cloud_off_outlined
+                : (ref.watch(authUserProvider).value == null ? Icons.cloud_outlined : Icons.cloud_done_outlined),
+            l.accountTitle,
+            ref.watch(supabaseClientProvider) == null
+                ? l.accountOffline
+                : (ref.watch(authUserProvider).value?.email ?? l.accountSignedOut),
+            Routes.account,
+          ),
         ),
         const SizedBox(height: SirajSpace.xl),
         SectionHeader(l.settings, icon: Icons.settings_outlined),

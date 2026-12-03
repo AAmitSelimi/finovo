@@ -563,7 +563,7 @@
   "pinSaved": "PIN gespeichert",
   "wrongPin": "Falsche PIN",
   "resetKidsProgress": "Fortschritt des Kindes zurücksetzen",
-  "aiIntro": "SIRAJ KI antwortet ausschließlich mit Stellen aus der geprüften SIRAJ-Wissensbasis (Quran, Hadith, Lektionen) und nennt immer die Quelle. Sie erzeugt keine eigenen religiösen Aussagen und ersetzt keine Fatwa. Deine Fragen werden nicht gespeichert.",
+  "aiIntro": "SIRAJ KI antwortet ausschließlich mit Stellen aus der SIRAJ-Wissensbasis (Quran, Hadith, Lektionen) und nennt immer die Quelle. Quran- und Hadithtexte sind unverändert aus den Quellen; Erklärungen des SIRAJ-Teams sind bis zur Gelehrtenprüfung gekennzeichnet. Sie erzeugt keine eigenen religiösen Aussagen und ersetzt keine Fatwa. Deine Fragen werden nicht gespeichert.",
   "aiHint": "Frage stellen, z. B. „Wie mache ich Wudu?“",
   "aiLoading": "Wissensbasis wird geladen …",
   "aiAsk": "Fragen",
@@ -571,7 +571,7 @@
   "aiSample2": "Fasten Ramadan",
   "aiSample3": "Dua vor dem Schlafen",
   "aiNoAnswer": "Dazu finde ich keine verlässliche Stelle in der SIRAJ-Wissensbasis. Ich möchte nichts erfinden – bitte frage einen qualifizierten Gelehrten oder formuliere die Frage anders.",
-  "aiFoundSources": "Passende Stellen aus geprüften Quellen:",
+  "aiFoundSources": "Passende Stellen mit Quellenangabe:",
   "aiDifferences": "Zu diesem Thema gibt es unterschiedliche Ansichten der Rechtsschulen – siehe die Lektion.",
   "aiDisclaimer": "Keine Fatwa. Bei persönlichen Fragen wende dich an einen Gelehrten.",
   "qiblaAligned": "Du schaust zur Qibla",
@@ -652,5 +652,54 @@
       }
     }
   },
-  "noFavoriteAyahs": "Markiere Verse mit dem Herz, um sie hier zu sammeln."
+  "noFavoriteAyahs": "Markiere Verse mit dem Herz, um sie hier zu sammeln.",
+  "accountTitle": "Konto & Synchronisierung",
+  "accountNotConfigured": "Diese App-Version wurde ohne Cloud-Backend gebaut. Anmeldung und Synchronisierung sind deshalb nicht verfügbar – alle Daten bleiben auf diesem Gerät. Export und Löschen findest du unter „Datenschutz & Daten“.",
+  "accountSignedOutBody": "Mit einem Konto kannst du Lesezeichen, Favoriten, Tasbih-Verlauf und Einstellungen zwischen Geräten synchronisieren. Ohne Konto funktioniert SIRAJ vollständig offline.",
+  "email": "E-Mail",
+  "password": "Passwort",
+  "signIn": "Anmelden",
+  "signUp": "Konto erstellen",
+  "signOut": "Abmelden",
+  "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein",
+  "passwordTooShort": "Mindestens 8 Zeichen",
+  "signUpConfirm": "Fast geschafft: Bitte bestätige deine E-Mail-Adresse über den zugeschickten Link und melde dich dann an.",
+  "signedInAs": "Angemeldet als {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNow": "Jetzt synchronisieren",
+  "syncDone": "Synchronisiert: {bookmarks} Lesezeichen, {favorites} Favoriten, {tasbih} Tasbih-Einträge",
+  "@syncDone": {
+    "placeholders": {
+      "bookmarks": {
+        "type": "int"
+      },
+      "favorites": {
+        "type": "int"
+      },
+      "tasbih": {
+        "type": "int"
+      }
+    }
+  },
+  "actionFailed": "Fehlgeschlagen: {error}",
+  "@actionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "syncScopeNote": "Synchronisiert werden Lesezeichen, Lesefortschritt, Favoriten (Ayat & Duas), Tasbih-Verlauf sowie Gebets- und App-Einstellungen. Standort nur auf ca. 100 m gerundet. Ramadan-Tagebuch, Lernfortschritt und Kinder-Modus bleiben auf dem Gerät.",
+  "exportCloudData": "Cloud-Daten exportieren",
+  "deleteAccount": "Konto löschen",
+  "deleteAccountBody": "Dein Konto und alle in der Cloud gespeicherten Daten werden endgültig gelöscht. Daten auf diesem Gerät bleiben erhalten (löschbar unter „Datenschutz & Daten“).",
+  "accountDeleted": "Konto gelöscht",
+  "accountOffline": "Nur auf diesem Gerät",
+  "accountSignedOut": "Nicht angemeldet"
 }
