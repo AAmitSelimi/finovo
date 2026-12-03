@@ -5,6 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/prayer/tracker/prayer_log_screen.dart';
 import '../../features/hifz/hifz_screens.dart';
 import '../../features/hifz/hifz_state.dart';
+import '../../features/hifz/hifz_exam.dart';
+import '../../features/quran/domain/quran_models.dart';
+import '../../features/study/audio_studio.dart';
+import '../../features/study/daily_challenge.dart';
+import '../../features/study/journey.dart';
+import '../../features/study/learning_plan.dart';
+import '../../features/study/tafsir.dart';
+import '../../features/study/topics.dart';
+import '../../features/study/word_screens.dart';
 import '../../features/ai/ai_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/kids/kids_screens.dart';
@@ -46,6 +55,22 @@ abstract final class Routes {
   static String hifzReviewGroup(String group) => '/quran/hifz/review?g=$group';
   static const hifzTest = '/quran/hifz/test';
   static const khatm = '/quran/khatm';
+  static const hifzExam = '/quran/hifz/exam';
+  static String tafsir(int s, int a) => '/quran/tafsir/$s/$a';
+  static String ayahWords(int s, int a) => '/quran/words/$s/$a';
+  static const journeys = '/quran/journeys';
+  static String journey(int s) => '/quran/journeys/$s';
+  static String journeySection(int s, int i) => '/quran/journeys/$s/$i';
+  static String audioStudio(int s, [int a = 1]) => '/quran/studio?s=$s&a=$a';
+  static const words = '/lernen/woerter';
+  static String word(int id) => '/lernen/woerter/$id';
+  static const wordReview = '/lernen/woerter/review';
+  static const wordQuiz = '/lernen/woerter/quiz';
+  static String root(int i) => '/lernen/wurzel/$i';
+  static const topics = '/lernen/themen';
+  static String topic(String id) => '/lernen/themen/$id';
+  static const challenge = '/lernen/challenge';
+  static const studyPlan = '/lernen/plan';
   static const prayer = '/gebet';
   static const prayerLocation = '/gebet/location';
   static const prayerSettings = '/gebet/settings';
@@ -86,6 +111,11 @@ abstract final class Routes {
 }
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+AyahRef _ayahParam(GoRouterState s) => AyahRef(
+      (int.tryParse(s.pathParameters['s'] ?? '') ?? 1).clamp(1, 114),
+      (int.tryParse(s.pathParameters['a'] ?? '') ?? 1).clamp(1, 286),
+    );
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -136,9 +166,38 @@ final routerProvider = Provider<GoRouter>((ref) {
                   routes: [
                     GoRoute(path: 'review', builder: (_, s) => HifzReviewScreen(group: HifzGroup.values.asNameMap()[s.uri.queryParameters['g']])),
                     GoRoute(path: 'test', builder: (_, _) => const HifzTestScreen()),
+                    GoRoute(path: 'exam', builder: (_, _) => const HifzExamScreen()),
                   ],
                 ),
                 GoRoute(path: 'khatm', builder: (_, _) => const KhatmScreen()),
+                GoRoute(path: 'tafsir/:s/:a', builder: (_, s) => TafsirScreen(ayah: _ayahParam(s))),
+                GoRoute(path: 'words/:s/:a', builder: (_, s) => AyahWordsScreen(ayah: _ayahParam(s))),
+                GoRoute(
+                  path: 'studio',
+                  builder: (_, s) => AudioStudioScreen(
+                    surah: (int.tryParse(s.uri.queryParameters['s'] ?? '') ?? 1).clamp(1, 114),
+                    ayah: (int.tryParse(s.uri.queryParameters['a'] ?? '') ?? 1).clamp(1, 286),
+                  ),
+                ),
+                GoRoute(
+                  path: 'journeys',
+                  builder: (_, _) => const JourneysScreen(),
+                  routes: [
+                    GoRoute(
+                      path: ':n',
+                      builder: (_, s) => JourneyScreen(surah: (int.tryParse(s.pathParameters['n'] ?? '') ?? 1).clamp(1, 114)),
+                      routes: [
+                        GoRoute(
+                          path: ':i',
+                          builder: (_, s) => JourneySectionScreen(
+                            surah: (int.tryParse(s.pathParameters['n'] ?? '') ?? 1).clamp(1, 114),
+                            index: int.tryParse(s.pathParameters['i'] ?? '') ?? 0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
                 GoRoute(
                   path: 'surah/:n',
                   parentNavigatorKey: _rootKey,
@@ -180,6 +239,23 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
                 GoRoute(path: 'lesson/:id', builder: (_, s) => LessonScreen(lessonId: s.pathParameters['id'] ?? '')),
                 GoRoute(path: 'dua-memo', builder: (_, _) => const DuaMemoScreen()),
+                GoRoute(
+                  path: 'woerter',
+                  builder: (_, _) => const WordStudyScreen(),
+                  routes: [
+                    GoRoute(path: 'review', builder: (_, _) => const WordReviewScreen()),
+                    GoRoute(path: 'quiz', builder: (_, _) => const WordQuizScreen()),
+                    GoRoute(path: ':id', builder: (_, s) => LemmaScreen(lemmaId: int.tryParse(s.pathParameters['id'] ?? '') ?? -1)),
+                  ],
+                ),
+                GoRoute(path: 'wurzel/:i', builder: (_, s) => RootScreen(root: int.tryParse(s.pathParameters['i'] ?? '') ?? -1)),
+                GoRoute(
+                  path: 'themen',
+                  builder: (_, _) => const TopicsScreen(),
+                  routes: [GoRoute(path: ':id', builder: (_, s) => TopicScreen(topic: s.pathParameters['id'] ?? ''))],
+                ),
+                GoRoute(path: 'challenge', builder: (_, _) => const DailyChallengeScreen()),
+                GoRoute(path: 'plan', builder: (_, _) => const StudyPlanScreen()),
                 GoRoute(path: 'nawawi', builder: (_, _) => const NawawiScreen()),
                 GoRoute(path: 'prophets', builder: (_, _) => const ProphetsScreen()),
                 GoRoute(path: 'ramadan', builder: (_, _) => const RamadanScreen()),

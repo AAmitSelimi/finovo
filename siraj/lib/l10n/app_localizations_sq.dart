@@ -2058,4 +2058,743 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get habitSugSadaqah => 'Jep sadaka';
+
+  @override
+  String get previous => 'Mëparshmi';
+
+  @override
+  String get showMore => 'Shfaq më shumë';
+
+  @override
+  String get sourceLabel => 'Burimi';
+
+  @override
+  String get sectionQuranStudy => 'Studimi i Kuranit';
+
+  @override
+  String get gNoun => 'Emër';
+
+  @override
+  String get gVerb => 'Folje';
+
+  @override
+  String get gParticle => 'Pjesëz';
+
+  @override
+  String get gProperNoun => 'Emër i përveçëm';
+
+  @override
+  String get gAdjective => 'Mbiemër';
+
+  @override
+  String get gActiveParticiple => 'Pjesore veprore';
+
+  @override
+  String get gPassiveParticiple => 'Pjesore pësore';
+
+  @override
+  String get gVerbalNoun => 'Emër foljor (masdar)';
+
+  @override
+  String get gPronoun => 'Përemër';
+
+  @override
+  String get gDemonstrative => 'Dëftor';
+
+  @override
+  String get gRelative => 'Përemër lidhor';
+
+  @override
+  String get gTimeAdverb => 'Ndajfolje kohe';
+
+  @override
+  String get gPlaceAdverb => 'Ndajfolje vendi';
+
+  @override
+  String get gInterrogative => 'Pyetës';
+
+  @override
+  String get gPerfect => 'E kryer';
+
+  @override
+  String get gImperfect => 'E pakryer';
+
+  @override
+  String get gImperative => 'Urdhërore';
+
+  @override
+  String get gPassive => 'Pësore';
+
+  @override
+  String get gPerson1 => 'Veta 1';
+
+  @override
+  String get gPerson2 => 'Veta 2';
+
+  @override
+  String get gPerson3 => 'Veta 3';
+
+  @override
+  String get gMasculine => 'mashkullore';
+
+  @override
+  String get gFeminine => 'femërore';
+
+  @override
+  String get gSingular => 'njëjës';
+
+  @override
+  String get gDual => 'dyjës';
+
+  @override
+  String get gPlural => 'shumës';
+
+  @override
+  String get gNominative => 'emërore';
+
+  @override
+  String get gAccusative => 'kallëzore';
+
+  @override
+  String get gGenitive => 'gjinore';
+
+  @override
+  String get gDefinite => 'i shquar (me al-)';
+
+  @override
+  String get gIndefinite => 'i pashquar';
+
+  @override
+  String get gPreposition => 'Parafjalë';
+
+  @override
+  String get gConjunction => 'Lidhëz';
+
+  @override
+  String get gNegation => 'Mohim';
+
+  @override
+  String gVerbForm(String form) {
+    return 'Forma $form';
+  }
+
+  @override
+  String get wordStudyTitle => 'Arabishtja e Kuranit';
+
+  @override
+  String get wordStudyShort => 'Fjalë, rrënjë, gramatikë, kartela';
+
+  @override
+  String get wordStudyDesc =>
+      'Fjalët më të shpeshta të Kuranit me rrënjë, gramatikë dhe çdo ajet ku shfaqen. Shtoji në kartela – përsëriten me intervale në rritje, si te hifzi.';
+
+  @override
+  String get wordTitle => 'Fjala';
+
+  @override
+  String get wordRoot => 'Rrënja';
+
+  @override
+  String get wordLemma => 'Forma bazë';
+
+  @override
+  String get wordAll => 'Të gjitha';
+
+  @override
+  String get wordCards => 'Kartelat e fjalëve';
+
+  @override
+  String get wordQuiz => 'Kuiz fjalësh';
+
+  @override
+  String get wordQuizFromDeck => 'Nga kartelat e tua';
+
+  @override
+  String get wordQuizFromTop => 'Nga 300 fjalët më të shpeshta';
+
+  @override
+  String get wordDeckAdd => 'Shto te kartelat';
+
+  @override
+  String get wordDeckRemove => 'Hiq nga kartelat';
+
+  @override
+  String get wordDeckEmpty =>
+      'Ende asnjë fjalë. Prek ikonën e kartelës te një fjalë.';
+
+  @override
+  String get wordDeckEmptyShort => 'Ende bosh';
+
+  @override
+  String get wordSearchHint => 'Fjalë arabe ose rrënjë (p.sh. صبر)';
+
+  @override
+  String get wordNoResults => 'Nuk u gjet asgjë.';
+
+  @override
+  String get wordReviewPrompt =>
+      'A e mban mend rrënjën dhe formën? Lexo ajetin, pastaj zbulo.';
+
+  @override
+  String get wordQRoot => 'Cilës rrënjë i përket kjo fjalë?';
+
+  @override
+  String get wordQPos => 'Çfarë lloj fjale është?';
+
+  @override
+  String get wordQVerse =>
+      'Në cilin ajet shfaqet kjo fjalë? (përkthime të ajeteve të plota)';
+
+  @override
+  String get wordSourceNote =>
+      'Rrënjët, format bazë dhe gramatika: Quranic Arabic Corpus (corpus.quran.com, GNU GPL), pa ndryshime.';
+
+  @override
+  String get wordNoMeaningNote =>
+      'SIRAJ me qëllim nuk tregon kuptime fjalë për fjalë: nuk ka burim të verifikuar. Kuptimi del nga përkthimi i verifikuar i gjithë ajetit.';
+
+  @override
+  String wordOccurrences(int count) {
+    return '$count× në Kuran';
+  }
+
+  @override
+  String wordInVerses(int count) {
+    return 'në $count ajete';
+  }
+
+  @override
+  String rootSummary(int lemmas, int verses) {
+    return '$lemmas fjalë · në $verses ajete';
+  }
+
+  @override
+  String get ayahWordsTitle => 'Fjalët e ajetit';
+
+  @override
+  String get ayahWordsUnaligned =>
+      'Korpusi e ndan këtë ajet pak ndryshe nga teksti i Mus’hafit, prandaj fjalët shfaqen pa përputhje.';
+
+  @override
+  String get topicsTitle => 'Temat e Kuranit';
+
+  @override
+  String get topicsShort => 'Durimi, mirënjohja, familja …';
+
+  @override
+  String get topicsDesc =>
+      'Gjej ajete për një temë. Tema përcaktohet nga fjalë arabe (p.sh. durimi = fjalët e rrënjës ص ب ر); ajetet gjenden përmes Quranic Arabic Corpus, jo me dorë.';
+
+  @override
+  String get topicsNotRuling =>
+      'Nuk është fetva as vendim: një ajet i vetëm nuk është gjykim. Lexo kontekstin dhe një tefsir, dhe pyet një person të kualifikuar.';
+
+  @override
+  String get topicsRootSearch => 'Kërko rrënjën tënde';
+
+  @override
+  String get topicsRootHint => 'Shkronjat e rrënjës, p.sh. رحم';
+
+  @override
+  String topicHow(String roots, int count) {
+    return 'Ajete me fjalë të rrënjës $roots: $count ajete. Jo çdo vend e trajton temën gjerësisht.';
+  }
+
+  @override
+  String get topicStudyWord => 'Mëso këtë fjalë';
+
+  @override
+  String get topicPatience => 'Durimi';
+
+  @override
+  String get topicGratitude => 'Mirënjohja';
+
+  @override
+  String get topicJustice => 'Drejtësia';
+
+  @override
+  String get topicForgiveness => 'Falja';
+
+  @override
+  String get topicFear => 'Frika dhe pikëllimi';
+
+  @override
+  String get topicFamily => 'Familja';
+
+  @override
+  String get topicMercy => 'Mëshira';
+
+  @override
+  String get topicRepentance => 'Pendimi (teube)';
+
+  @override
+  String get topicTrust => 'Mbështetja te Allahu';
+
+  @override
+  String get topicTruthfulness => 'Sinqeriteti';
+
+  @override
+  String get topicCharity => 'Sadakaja';
+
+  @override
+  String get topicRemembrance => 'Përmendja (dhikr)';
+
+  @override
+  String get topicPrayer => 'Namazi';
+
+  @override
+  String get tafsirTitle => 'Tefsir';
+
+  @override
+  String get tafsirCompare => 'Hap krahasimin e tefsireve';
+
+  @override
+  String get tafsirChoose => 'Botime krah për krah';
+
+  @override
+  String get tafsirNoOwnLanguage =>
+      'Për gjuhën tënde nuk ka tefsir të verifikuar; shfaqen gjuhët e disponueshme.';
+
+  @override
+  String get tafsirNone => 'Ky botim nuk ka shënim për këtë ajet.';
+
+  @override
+  String tafsirGrouped(String key) {
+    return 'Shënim i përbashkët nga ajeti $key';
+  }
+
+  @override
+  String get tafsirNote =>
+      'Tekstet citohen fjalë për fjalë dhe plotësisht, me vepër dhe autor. SIRAJ nuk përmbledh, nuk vlerëson dhe nuk krijon interpretim.';
+
+  @override
+  String get tafsirSourceLine =>
+      'Burimi: quran.com / QUL (tarteel.ai) përmes spa5k/tafsir_api v1.2.3. Al-Muhtesar: Tafsir Center for Quranic Studies (botuar lirisht përmes QuranEnc). Al-Xhelalejn: vepër klasike (shek. 15).';
+
+  @override
+  String get journeysTitle => 'Udhëtime me suret';
+
+  @override
+  String get journeysShort => 'Pjesë pas pjese me tefsir';
+
+  @override
+  String get journeysDesc =>
+      'Mëso një sure pjesë pas pjese: lexo, lexo fjalë për fjalë një tefsir të verifikuar, kupto fjalët kyçe, mendo dhe provo veten. Pjesët ndjekin faqet e Mus’hafit të Medines.';
+
+  @override
+  String get journeysStarted => 'Të filluara';
+
+  @override
+  String get journeysSearch => 'Kërko sure (emër ose numër)';
+
+  @override
+  String journeySections(int count) {
+    return '$count pjesë';
+  }
+
+  @override
+  String journeySection(int n) {
+    return 'Pjesa $n';
+  }
+
+  @override
+  String get journeySectionsTitle => 'Pjesët';
+
+  @override
+  String journeyVerses(int from, int to) {
+    return 'Ajetet $from–$to';
+  }
+
+  @override
+  String journeyPage(int page) {
+    return 'Faqja $page';
+  }
+
+  @override
+  String journeyPages(int from, int to) {
+    return 'Faqet $from–$to';
+  }
+
+  @override
+  String journeySajda(String verses) {
+    return 'Sexhde te ajeti $verses';
+  }
+
+  @override
+  String get journeyMetaSource =>
+      'Vendi i shpalljes, numri i ajeteve, faqet dhe sexhdet nga metadata e botimit (Tanzil). Për disa sure dijetarët kanë mendime të ndryshme.';
+
+  @override
+  String get journeyKeywords => 'Fjalë kyçe';
+
+  @override
+  String get journeyKeywordsNote =>
+      'Llogaritur nga korpusi: fjalë të shpeshta këtu dhe më të rralla në pjesën tjetër të Kuranit. Pa interpretim.';
+
+  @override
+  String get journeyStep1 => '1 · Lexo';
+
+  @override
+  String get journeyStep2 => '2 · Konteksti nga tefsiri';
+
+  @override
+  String get journeyStep3 => '3 · Mendo (privat)';
+
+  @override
+  String get journeyStep4 => '4 · Provo veten';
+
+  @override
+  String journeyTafsirFrom(String name, String author) {
+    return 'Fjalë për fjalë nga: $name ($author)';
+  }
+
+  @override
+  String journeyTafsirOn(String key) {
+    return 'Për ajetin $key';
+  }
+
+  @override
+  String get reflectQ1 => 'Cili ajet i kësaj pjese të flet më shumë – dhe pse?';
+
+  @override
+  String get reflectQ2 => 'Çfarë kupton ndryshe pas tefsirit?';
+
+  @override
+  String get reflectQ3 => 'Çfarë dëshiron të mbash për jetën e përditshme?';
+
+  @override
+  String get journeyQTranslation => 'Cili ajet e ka këtë kuptim?';
+
+  @override
+  String get journeyQNext => 'Cili ajet vjen më pas?';
+
+  @override
+  String get journeyNoQuiz => 'Nuk ka mjaftueshëm ajete për kuiz.';
+
+  @override
+  String get journeyMarkDone => 'Përfundo pjesën';
+
+  @override
+  String get journeyMarkUndone => 'Shëno si të hapur';
+
+  @override
+  String get journeyReset => 'Rivendos progresin e kësaj sureje';
+
+  @override
+  String get examTitle => 'Provimi i hifzit';
+
+  @override
+  String get examCardDesc =>
+      'Fillimet, mbarimet, fjalët që mungojnë, renditja – për çdo sure';
+
+  @override
+  String get examDesc =>
+      'Zgjidh një sure ose një varg ajetesh. Të gjitha pyetjet përdorin tekstin e verifikuar fjalë për fjalë.';
+
+  @override
+  String get examSurah => 'Sureja';
+
+  @override
+  String examRange(int from, int to) {
+    return 'Ajetet $from–$to';
+  }
+
+  @override
+  String get examKinds => 'Llojet e pyetjeve';
+
+  @override
+  String get examCount => 'Numri i pyetjeve';
+
+  @override
+  String get examStart => 'Fillo provimin';
+
+  @override
+  String get examChange => 'Provim i ri';
+
+  @override
+  String get examEmpty =>
+      'Nuk mund të krijohen pyetje. Zgjidh më shumë ajete ose lloje të tjera.';
+
+  @override
+  String get examNote =>
+      'Ajetet e gabuara që i mëson në hifz kthehen për përsëritje sot.';
+
+  @override
+  String get examMistakes => 'Gabimet';
+
+  @override
+  String get examMistakesNote => 'Prek një ajet për ta lexuar në Mus’haf.';
+
+  @override
+  String get examUndo => 'Anulo zgjedhjen e fundit';
+
+  @override
+  String get examQStart => 'Si fillon ajeti që mbaron kështu?';
+
+  @override
+  String get examQEnd => 'Si mbaron ky ajet?';
+
+  @override
+  String get examQOrder => 'Prek ajetet në rendin e duhur.';
+
+  @override
+  String get examKindNext => 'Ajeti tjetër';
+
+  @override
+  String get examKindSurah => 'Cila sure';
+
+  @override
+  String get examKindWord => 'Fjala që mungon';
+
+  @override
+  String get examKindStart => 'Fillimi i ajetit';
+
+  @override
+  String get examKindEnd => 'Mbarimi i ajetit';
+
+  @override
+  String get examKindOrder => 'Renditja';
+
+  @override
+  String get challengeTitle => 'Sfida ditore';
+
+  @override
+  String get challengeShort => '5 pyetje me burime, çdo ditë';
+
+  @override
+  String get challengeDesc =>
+      'Pesë pyetje për Kuranin, hadithin, pejgamberët dhe arabishten e Kuranit. Çdo përgjigje ka burimin. Gabimet kthehen ditët e ardhshme; vështirësia përshtatet.';
+
+  @override
+  String get challengeCatQuran => 'Kurani';
+
+  @override
+  String get challengeCatHadith => 'Hadithi';
+
+  @override
+  String get challengeCatProphets => 'Pejgamberët';
+
+  @override
+  String get challengeCatArabic => 'Arabisht';
+
+  @override
+  String challengeLevel(int level) {
+    return 'Niveli $level';
+  }
+
+  @override
+  String get challengeQSurah => 'Nga cila sure është ky ajet?';
+
+  @override
+  String challengeQCount(String surah) {
+    return 'Sa ajete ka sureja $surah?';
+  }
+
+  @override
+  String challengeQRev(String surah) {
+    return 'A u shpall sureja $surah në Mekë apo në Medinë (ndarja e zakonshme)?';
+  }
+
+  @override
+  String get challengeQProphet => 'Cili pejgamber përmendet në këtë ajet?';
+
+  @override
+  String get challengeQProphetName => 'Cili pejgamber është ky?';
+
+  @override
+  String get challengeQHadith => 'Në cilin përmbledhje është ky transmetim?';
+
+  @override
+  String get challengeWrongAgain =>
+      'Jo saktë – kjo pyetje kthehet ditët e ardhshme.';
+
+  @override
+  String challengeSourceQuran(String key) {
+    return 'Kurani $key';
+  }
+
+  @override
+  String get challengeSourceMeta => 'Metadata e botimit të Kuranit (Tanzil)';
+
+  @override
+  String get challengeHadithEnglish =>
+      'Teksti i hadithit është në përkthimin e verifikuar anglisht; nuk ka përkthim të verifikuar në gjuhën tënde.';
+
+  @override
+  String challengeDone(int right, int total) {
+    return '$right nga $total të sakta';
+  }
+
+  @override
+  String get challengeTomorrow => 'Nesër pyetje të reja.';
+
+  @override
+  String challengeRetryNote(int count) {
+    return '$count pyetje presin përsëritjen.';
+  }
+
+  @override
+  String get challengeNoSeerah =>
+      'Ende nuk ka pyetje për Siren: nuk ka burim të verifikuar.';
+
+  @override
+  String get planTitle => 'Plani im sot';
+
+  @override
+  String get planDesc =>
+      'SIRAJ mbledh gjithçka në radhë nga hifzi, kartelat e fjalëve dhe lutjet. Së pari të harruarat, pastaj më të vonuarat – deri te objektivi ditor.';
+
+  @override
+  String get planToday => 'Sot';
+
+  @override
+  String planReviews(int count) {
+    return '$count përsëritje';
+  }
+
+  @override
+  String planForgotten(int count) {
+    return '$count të harruara';
+  }
+
+  @override
+  String planOverdue(int count) {
+    return '$count të vonuara';
+  }
+
+  @override
+  String planDueToday(int count) {
+    return '$count për sot';
+  }
+
+  @override
+  String planDeferred(int count) {
+    return '$count përsëritje të tjera shtyhen për nesër.';
+  }
+
+  @override
+  String get planCapacity => 'Objektivi ditor (përsëritje)';
+
+  @override
+  String get planChallengeOpen => 'Ende e hapur';
+
+  @override
+  String get planChallengeDone => 'Kryer sot';
+
+  @override
+  String get planAdapt => 'Përshtatja me rezultatet';
+
+  @override
+  String planRate(int percent) {
+    return 'Në 14 ditët e fundit, $percent % e përgjigjeve ishin të sakta.';
+  }
+
+  @override
+  String get planNoData => 'Ende pak përgjigje për vlerësim (të paktën 10).';
+
+  @override
+  String planNewWords(int count) {
+    return 'Rekomandim: $count fjalë të reja në ditë (më pak kur harron shumë, më shumë kur gjithçka mbahet).';
+  }
+
+  @override
+  String planAddWords(int count) {
+    return 'Shto $count fjalët e radhës';
+  }
+
+  @override
+  String get planWeak => 'Pikat e dobëta';
+
+  @override
+  String planWeakCards(String area, int count) {
+    return '$area: $count karta të harruara shpesh';
+  }
+
+  @override
+  String get planWeakHint => 'Fushat nën 70 % marrin përparësi automatikisht.';
+
+  @override
+  String get planPrivacy =>
+      'Të gjitha të dhënat mbeten në këtë pajisje. Pa renditje, pa krahasim.';
+
+  @override
+  String get studioTitle => 'Studio audio';
+
+  @override
+  String get studioShort => 'Përsërit, shpejtësi, regjistrim';
+
+  @override
+  String get studioDesc =>
+      'Dëgjo ajete të veçanta ose një varg sa herë të duash, me ritmin tënd. Shëno pjesë dhe regjistro recitimin tënd për krahasim.';
+
+  @override
+  String get studioRepeat => 'Çdo ajet';
+
+  @override
+  String get studioCycles => 'I gjithë vargu';
+
+  @override
+  String get studioSpeed => 'Shpejtësia';
+
+  @override
+  String get studioPlay => 'Luaj';
+
+  @override
+  String get studioStop => 'Ndalo';
+
+  @override
+  String get studioMark => 'Shëno';
+
+  @override
+  String studioNow(String key) {
+    return 'Tani: $key';
+  }
+
+  @override
+  String get studioAudioError => 'Audio nuk u ngarkua (nevojitet internet).';
+
+  @override
+  String studioMoreVerses(int count) {
+    return '… dhe $count ajete të tjera';
+  }
+
+  @override
+  String get studioMarks => 'Pjesët e shënuara';
+
+  @override
+  String get studioMarksEmpty =>
+      'Ende asnjë shënim. Zgjidh një varg dhe prek “Shëno”.';
+
+  @override
+  String get studioRecordTitle => 'Recitimi yt';
+
+  @override
+  String get studioRecordDesc =>
+      'Regjistro veten dhe dëgjoje menjëherë pas recituesit. Regjistrimi mbetet në këtë pajisje.';
+
+  @override
+  String studioRecordStart(int surah, int from, int to) {
+    return 'Regjistro ($surah:$from–$to)';
+  }
+
+  @override
+  String get studioRecordStop => 'Ndalo regjistrimin';
+
+  @override
+  String get studioNoPermission =>
+      'Nuk ka qasje te mikrofoni. Lejoje te cilësimet.';
+
+  @override
+  String get studioPlayOwn => 'Regjistrimi im';
+
+  @override
+  String get studioCompare => 'Krahaso: recituesi, pastaj unë';
+
+  @override
+  String get studioNoVerdict =>
+      'SIRAJ nuk e vlerëson automatikisht recitimin dhe nuk jep gjykim për texhvidin. Kontrolloje me një mësues të kualifikuar.';
+
+  @override
+  String get studioPrivacy =>
+      'Regjistrimet nuk ngarkohen kurrë. “Fshi të gjitha të dhënat” i heq edhe ato. Në shfletues zgjasin deri në rifreskim.';
 }

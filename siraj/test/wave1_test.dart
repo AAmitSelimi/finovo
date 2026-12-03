@@ -133,6 +133,8 @@ void main() {
             expect(q.options[q.correct], '${q.ayah.surah}');
           case HifzQuestionKind.missingWord:
             expect(q.options[q.correct], text(q.ayah).split(' ')[q.blankIndex!]);
+          case HifzQuestionKind.verseStart || HifzQuestionKind.verseEnd || HifzQuestionKind.order:
+            fail('not requested by default');
         }
       }
     });

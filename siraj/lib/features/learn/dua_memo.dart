@@ -11,6 +11,7 @@ import '../content/content_widgets.dart';
 import '../hifz/hifz_state.dart';
 import '../quran/data/quran_repository.dart';
 import '../quran/data/quran_user_state.dart';
+import '../study/study_state.dart';
 
 /// Spaced-repetition cards for duas the user wants to learn by heart
 /// (same schedule as Hifz). dua id -> card.
@@ -34,9 +35,11 @@ class DuaMemoController extends Notifier<Map<String, HifzCard>> {
     return _save({...state, id: HifzCard(due: DateTime(today.year, today.month, today.day))});
   }
 
-  Future<void> review(String id, Recall r, DateTime today) {
+  Future<void> review(String id, Recall r, DateTime today) async {
     final c = state[id];
-    return c == null ? Future.value() : _save({...state, id: c.review(r, today)});
+    if (c == null) return;
+    await _save({...state, id: c.review(r, today)});
+    await ref.read(studyLogProvider.notifier).record(StudyArea.duas, wrong: r == Recall.again, today: today);
   }
 }
 

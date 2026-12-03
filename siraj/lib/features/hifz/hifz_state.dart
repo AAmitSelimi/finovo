@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/storage/prefs.dart';
 import '../quran/domain/quran_models.dart';
+import '../study/study_state.dart';
 
 /// A memorisation range inside one surah.
 class HifzRange {
@@ -157,10 +158,11 @@ class HifzController extends Notifier<HifzState> {
     return _save(HifzState(ranges: ranges, cards: cards));
   }
 
-  Future<void> review(AyahRef a, Recall r, DateTime today) {
+  Future<void> review(AyahRef a, Recall r, DateTime today) async {
     final c = state.cards[a.key];
-    if (c == null) return Future.value();
-    return _save(HifzState(ranges: state.ranges, cards: {...state.cards, a.key: c.review(r, today)}));
+    if (c == null) return;
+    await _save(HifzState(ranges: state.ranges, cards: {...state.cards, a.key: c.review(r, today)}));
+    await ref.read(studyLogProvider.notifier).record(StudyArea.hifz, wrong: r == Recall.again, today: today);
   }
 }
 

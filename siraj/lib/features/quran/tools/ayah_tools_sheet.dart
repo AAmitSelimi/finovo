@@ -43,6 +43,24 @@ class AyahToolsSheet extends ConsumerWidget {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: SirajSpace.page - 4),
+            child: Wrap(spacing: 6, children: [
+              for (final (icon, label, route) in [
+                (Icons.library_books_outlined, l.tafsirTitle, Routes.tafsir(ayah.surah, ayah.ayah)),
+                (Icons.translate, l.ayahWordsTitle, Routes.ayahWords(ayah.surah, ayah.ayah)),
+                (Icons.graphic_eq, l.studioTitle, Routes.audioStudio(ayah.surah, ayah.ayah)),
+              ])
+                ActionChip(
+                  avatar: Icon(icon, size: 18),
+                  label: Text(label),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    context.push(route);
+                  },
+                ),
+            ]),
+          ),
           TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,

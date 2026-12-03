@@ -4,7 +4,7 @@ import '../quran/domain/quran_models.dart';
 import '../quran/tools/similar_ayahs.dart';
 import 'hifz_state.dart';
 
-enum HifzQuestionKind { nextAyah, whichSurah, missingWord }
+enum HifzQuestionKind { nextAyah, whichSurah, missingWord, verseStart, verseEnd, order }
 
 /// One memorisation test question. All texts are verbatim verses (or single
 /// verbatim words) from the verified Quran asset; nothing is generated.
@@ -16,7 +16,12 @@ class HifzQuestion {
     required this.correct,
     this.blankIndex,
     this.optionRefs = const [],
+    this.prompt,
   });
+
+  /// verseStart / verseEnd: the verbatim words shown as the prompt (the end
+  /// or the beginning of [ayah]).
+  final String? prompt;
 
   final HifzQuestionKind kind;
 
@@ -24,7 +29,9 @@ class HifzQuestion {
   final AyahRef ayah;
 
   /// Answer options: verse texts (nextAyah), surah numbers as strings
-  /// (whichSurah) or single words (missingWord).
+  /// (whichSurah), single words (missingWord), the first/last words of verses
+  /// (verseStart/verseEnd) or, for [HifzQuestionKind.order], consecutive
+  /// verses in shuffled order (correct == -1; the order is in [optionRefs]).
   final List<String> options;
   final int correct;
 
@@ -44,6 +51,7 @@ List<HifzQuestion> buildHifzQuiz({
   Map<String, List<AyahRef>> similar = const {},
   int count = 10,
   Random? random,
+  List<HifzQuestionKind> kinds = const [HifzQuestionKind.nextAyah, HifzQuestionKind.whichSurah, HifzQuestionKind.missingWord],
 }) {
   final rnd = random ?? Random();
   final pool = <AyahRef>{for (final r in ranges) ...r.ayahs.where(meta.isValid)}.toList();
@@ -111,12 +119,69 @@ List<HifzQuestion> buildHifzQuiz({
     return HifzQuestion(kind: HifzQuestionKind.missingWord, ayah: a, options: opts, correct: opts.indexOf(answer), blankIndex: blank);
   }
 
+  // First/last words: about a third of the verse, 2 to 5 words.
+  int part(int n) => (n / 3).round().clamp(2, 5);
+  String head(AyahRef r) {
+    final w = text(r).split(' ');
+    return w.take(part(w.length)).join(' ');
+  }
+
+  String tail(AyahRef r) {
+    final w = text(r).split(' ');
+    return w.skip(w.length - part(w.length)).join(' ');
+  }
+
+  HifzQuestion? startOrEnd(AyahRef a, bool askStart) {
+    if (text(a).split(' ').length < 5) return null;
+    final answer = askStart ? head(a) : tail(a);
+    final cands = <AyahRef>[
+      ...?similar[a.key],
+      ...([...pool]..shuffle(rnd)),
+      ...(List.generate(meta.surah(a.surah).ayahCount, (i) => AyahRef(a.surah, i + 1))..shuffle(rnd)),
+    ];
+    final seen = {answer};
+    final refs = <AyahRef>[];
+    for (final c in cands) {
+      if (refs.length == 3) break;
+      if (c == a || !meta.isValid(c) || text(c).split(' ').length < 5) continue;
+      if (seen.add(askStart ? head(c) : tail(c))) refs.add(c);
+    }
+    if (refs.length < 3) return null;
+    final all = [a, ...refs]..shuffle(rnd);
+    return HifzQuestion(
+      kind: askStart ? HifzQuestionKind.verseStart : HifzQuestionKind.verseEnd,
+      ayah: a,
+      prompt: askStart ? tail(a) : head(a),
+      options: [for (final r in all) askStart ? head(r) : tail(r)],
+      optionRefs: all,
+      correct: all.indexOf(a),
+    );
+  }
+
+  HifzQuestion? order(AyahRef a) {
+    final refs = [for (var i = 0; i < 4; i++) AyahRef(a.surah, a.ayah + i)];
+    if (!refs.every((r) => meta.isValid(r) && pool.contains(r) && text(r).split(' ').length <= 30)) return null;
+    final shuffled = [...refs];
+    while (shuffled.indexed.every((e) => e.$2 == refs[e.$1])) {
+      shuffled.shuffle(rnd);
+    }
+    return HifzQuestion(kind: HifzQuestionKind.order, ayah: a, options: [for (final r in shuffled) text(r)], optionRefs: shuffled, correct: -1);
+  }
+
+  final all = <HifzQuestionKind, HifzQuestion? Function(AyahRef)>{
+    HifzQuestionKind.nextAyah: nextAyah,
+    HifzQuestionKind.whichSurah: whichSurah,
+    HifzQuestionKind.missingWord: missingWord,
+    HifzQuestionKind.verseStart: (a) => startOrEnd(a, true),
+    HifzQuestionKind.verseEnd: (a) => startOrEnd(a, false),
+    HifzQuestionKind.order: order,
+  };
   final out = <HifzQuestion>[];
-  final order = [...pool]..shuffle(rnd);
+  final order0 = [...pool]..shuffle(rnd);
   var k = 0;
-  for (final a in order) {
+  for (final a in order0) {
     if (out.length >= count) break;
-    final makers = [nextAyah, whichSurah, missingWord];
+    final makers = [for (final kind in kinds) all[kind]!];
     for (var t = 0; t < makers.length; t++) {
       final q = makers[(k + t) % makers.length](a);
       if (q != null) {

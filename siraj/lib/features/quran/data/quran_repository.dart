@@ -38,6 +38,15 @@ class QuranRepository {
   /// Near-identical ayahs (references only), see tool/build_similar_ayahs.py.
   Future<Map<String, dynamic>> similar() async =>
       jsonDecode(await _bundle.loadString('assets/quran/similar.json')) as Map<String, dynamic>;
+
+  /// Quranic Arabic Corpus morphology, re-encoded (tool/build_morphology.py).
+  Future<String> morphologyJson() => _bundle.loadString('assets/quran/morphology.json', cache: false);
+
+  /// Decodes a large asset off the UI thread.
+  Future<T> decode<T>(T Function(String) parse, String raw) => compute(parse, raw);
+
+  /// One bundled tafsir edition (tool/build_tafsir.py), verbatim.
+  Future<String> tafsirJson(String id) => _bundle.loadString('assets/tafsir/$id.json', cache: false);
 }
 
 final quranRepositoryProvider = Provider<QuranRepository>((ref) => QuranRepository(rootBundle));

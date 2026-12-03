@@ -6,6 +6,8 @@
 	<array>
 		<string>audio</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SIRAJ nimmt deine eigene Rezitation nur auf, wenn du im Audio-Studio auf Aufnehmen tippst. Die Aufnahme bleibt auf diesem Gerät.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>SIRAJ verwendet deinen Standort nur auf diesem Gerät, um Gebetszeiten und die Qibla-Richtung zu berechnen.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

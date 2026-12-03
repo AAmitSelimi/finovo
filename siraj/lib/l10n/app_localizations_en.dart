@@ -2060,4 +2060,747 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitSugSadaqah => 'Give sadaqah';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get sourceLabel => 'Source';
+
+  @override
+  String get sectionQuranStudy => 'Quran study';
+
+  @override
+  String get gNoun => 'Noun';
+
+  @override
+  String get gVerb => 'Verb';
+
+  @override
+  String get gParticle => 'Particle';
+
+  @override
+  String get gProperNoun => 'Proper noun';
+
+  @override
+  String get gAdjective => 'Adjective';
+
+  @override
+  String get gActiveParticiple => 'Active participle';
+
+  @override
+  String get gPassiveParticiple => 'Passive participle';
+
+  @override
+  String get gVerbalNoun => 'Verbal noun (masdar)';
+
+  @override
+  String get gPronoun => 'Pronoun';
+
+  @override
+  String get gDemonstrative => 'Demonstrative';
+
+  @override
+  String get gRelative => 'Relative pronoun';
+
+  @override
+  String get gTimeAdverb => 'Time adverb';
+
+  @override
+  String get gPlaceAdverb => 'Place adverb';
+
+  @override
+  String get gInterrogative => 'Interrogative';
+
+  @override
+  String get gPerfect => 'Perfect (completed)';
+
+  @override
+  String get gImperfect => 'Imperfect (ongoing)';
+
+  @override
+  String get gImperative => 'Imperative';
+
+  @override
+  String get gPassive => 'Passive';
+
+  @override
+  String get gPerson1 => '1st person';
+
+  @override
+  String get gPerson2 => '2nd person';
+
+  @override
+  String get gPerson3 => '3rd person';
+
+  @override
+  String get gMasculine => 'masculine';
+
+  @override
+  String get gFeminine => 'feminine';
+
+  @override
+  String get gSingular => 'singular';
+
+  @override
+  String get gDual => 'dual';
+
+  @override
+  String get gPlural => 'plural';
+
+  @override
+  String get gNominative => 'nominative';
+
+  @override
+  String get gAccusative => 'accusative';
+
+  @override
+  String get gGenitive => 'genitive';
+
+  @override
+  String get gDefinite => 'definite (with al-)';
+
+  @override
+  String get gIndefinite => 'indefinite';
+
+  @override
+  String get gPreposition => 'Preposition';
+
+  @override
+  String get gConjunction => 'Conjunction';
+
+  @override
+  String get gNegation => 'Negation';
+
+  @override
+  String gVerbForm(String form) {
+    return 'Form $form';
+  }
+
+  @override
+  String get wordStudyTitle => 'Quranic Arabic';
+
+  @override
+  String get wordStudyShort => 'Words, roots, grammar, flashcards';
+
+  @override
+  String get wordStudyDesc =>
+      'The most frequent words of the Quran with root, grammar and every verse they occur in. Add words to your flashcards – they come back at growing intervals, like Hifz.';
+
+  @override
+  String get wordTitle => 'Word';
+
+  @override
+  String get wordRoot => 'Root';
+
+  @override
+  String get wordLemma => 'Lemma';
+
+  @override
+  String get wordAll => 'All';
+
+  @override
+  String get wordCards => 'Word flashcards';
+
+  @override
+  String get wordQuiz => 'Word quiz';
+
+  @override
+  String get wordQuizFromDeck => 'From your flashcards';
+
+  @override
+  String get wordQuizFromTop => 'From the 300 most frequent words';
+
+  @override
+  String get wordDeckAdd => 'Add to flashcards';
+
+  @override
+  String get wordDeckRemove => 'Remove from flashcards';
+
+  @override
+  String get wordDeckEmpty => 'No words yet. Tap the card icon on a word.';
+
+  @override
+  String get wordDeckEmptyShort => 'Still empty';
+
+  @override
+  String get wordSearchHint => 'Arabic word or root (e.g. صبر)';
+
+  @override
+  String get wordNoResults => 'Nothing found.';
+
+  @override
+  String get wordReviewPrompt =>
+      'Do you remember root and form? Read the verse, then reveal.';
+
+  @override
+  String get wordQRoot => 'Which root does this word belong to?';
+
+  @override
+  String get wordQPos => 'Which word type is this?';
+
+  @override
+  String get wordQVerse =>
+      'In which verse does this word occur? (translations of whole verses)';
+
+  @override
+  String get wordSourceNote =>
+      'Roots, lemmas and grammar: Quranic Arabic Corpus (corpus.quran.com, GNU GPL), taken unchanged.';
+
+  @override
+  String get wordNoMeaningNote =>
+      'SIRAJ deliberately shows no word-by-word meanings: there is no verified source for all languages. The meaning comes from the verified translation of the whole verse.';
+
+  @override
+  String wordOccurrences(int count) {
+    return '$count× in the Quran';
+  }
+
+  @override
+  String wordInVerses(int count) {
+    return 'in $count verses';
+  }
+
+  @override
+  String rootSummary(int lemmas, int verses) {
+    return '$lemmas words · in $verses verses';
+  }
+
+  @override
+  String get ayahWordsTitle => 'Words of the verse';
+
+  @override
+  String get ayahWordsUnaligned =>
+      'The corpus splits this verse slightly differently from the Mushaf text, so the words are shown without matching them to the verse.';
+
+  @override
+  String get topicsTitle => 'Quran topic finder';
+
+  @override
+  String get topicsShort => 'Patience, gratitude, family …';
+
+  @override
+  String get topicsDesc =>
+      'Find verses on a topic. A topic is defined by Arabic words (e.g. patience = words of the root ص ب ر); the verses are found through the Quranic Arabic Corpus, not hand-picked.';
+
+  @override
+  String get topicsNotRuling =>
+      'Not a fatwa or legal ruling: a single verse is not a verdict. Read the context and a tafsir, and ask a qualified person about practice.';
+
+  @override
+  String get topicsRootSearch => 'Search your own root';
+
+  @override
+  String get topicsRootHint => 'Root letters, e.g. رحم';
+
+  @override
+  String topicHow(String roots, int count) {
+    return 'Verses with words of the root(s) $roots: $count verses. Not every place treats the topic in depth.';
+  }
+
+  @override
+  String get topicStudyWord => 'Study this word';
+
+  @override
+  String get topicPatience => 'Patience';
+
+  @override
+  String get topicGratitude => 'Gratitude';
+
+  @override
+  String get topicJustice => 'Justice';
+
+  @override
+  String get topicForgiveness => 'Forgiveness';
+
+  @override
+  String get topicFear => 'Fear and grief';
+
+  @override
+  String get topicFamily => 'Family';
+
+  @override
+  String get topicMercy => 'Mercy';
+
+  @override
+  String get topicRepentance => 'Repentance (tawba)';
+
+  @override
+  String get topicTrust => 'Trust in Allah';
+
+  @override
+  String get topicTruthfulness => 'Truthfulness';
+
+  @override
+  String get topicCharity => 'Charity';
+
+  @override
+  String get topicRemembrance => 'Remembrance (dhikr)';
+
+  @override
+  String get topicPrayer => 'Prayer';
+
+  @override
+  String get tafsirTitle => 'Tafsir';
+
+  @override
+  String get tafsirCompare => 'Open tafsir comparison';
+
+  @override
+  String get tafsirChoose => 'Editions side by side';
+
+  @override
+  String get tafsirNoOwnLanguage =>
+      'No verified tafsir is bundled for your language; the available languages are shown.';
+
+  @override
+  String get tafsirNone => 'This edition has no entry for this verse.';
+
+  @override
+  String tafsirGrouped(String key) {
+    return 'Shared entry starting at verse $key';
+  }
+
+  @override
+  String get tafsirNote =>
+      'The texts are quoted verbatim and in full, with work and author. SIRAJ does not summarise, rate or generate interpretation.';
+
+  @override
+  String get tafsirSourceLine =>
+      'Source: quran.com / QUL (tarteel.ai) via spa5k/tafsir_api v1.2.3. Al-Mukhtasar: Tafsir Center for Quranic Studies (freely published via QuranEnc). Al-Jalalayn: classical work (15th c.).';
+
+  @override
+  String get journeysTitle => 'Surah journeys';
+
+  @override
+  String get journeysShort => 'Section by section with tafsir';
+
+  @override
+  String get journeysDesc =>
+      'Learn a surah section by section: read, read a verified tafsir verbatim, understand key words, reflect and test yourself. Sections follow the pages of the Madinah Mushaf.';
+
+  @override
+  String get journeysStarted => 'Started';
+
+  @override
+  String get journeysSearch => 'Search surah (name or number)';
+
+  @override
+  String journeySections(int count) {
+    return '$count sections';
+  }
+
+  @override
+  String journeySection(int n) {
+    return 'Section $n';
+  }
+
+  @override
+  String get journeySectionsTitle => 'Sections';
+
+  @override
+  String journeyVerses(int from, int to) {
+    return 'Verses $from–$to';
+  }
+
+  @override
+  String journeyPage(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String journeyPages(int from, int to) {
+    return 'Pages $from–$to';
+  }
+
+  @override
+  String journeySajda(String verses) {
+    return 'Prostration at verse $verses';
+  }
+
+  @override
+  String get journeyMetaSource =>
+      'Place of revelation, verse count, pages and prostrations from the Quran edition metadata (Tanzil). Scholars differ on the place of revelation of a few surahs.';
+
+  @override
+  String get journeyKeywords => 'Key words';
+
+  @override
+  String get journeyKeywordsNote =>
+      'Computed from the corpus: words frequent here and rarer elsewhere in the Quran. No interpretation.';
+
+  @override
+  String get journeyStep1 => '1 · Read';
+
+  @override
+  String get journeyStep2 => '2 · Context from tafsir';
+
+  @override
+  String get journeyStep3 => '3 · Reflect (private)';
+
+  @override
+  String get journeyStep4 => '4 · Test yourself';
+
+  @override
+  String journeyTafsirFrom(String name, String author) {
+    return 'Verbatim from: $name ($author)';
+  }
+
+  @override
+  String journeyTafsirOn(String key) {
+    return 'On verse $key';
+  }
+
+  @override
+  String get reflectQ1 =>
+      'Which verse of this section speaks to you most – and why?';
+
+  @override
+  String get reflectQ2 =>
+      'What do you understand differently after the tafsir?';
+
+  @override
+  String get reflectQ3 =>
+      'What do you want to keep from it for your daily life?';
+
+  @override
+  String get journeyQTranslation => 'Which verse has this meaning?';
+
+  @override
+  String get journeyQNext => 'Which verse follows?';
+
+  @override
+  String get journeyNoQuiz => 'Not enough verses for a quiz in this section.';
+
+  @override
+  String get journeyMarkDone => 'Complete section';
+
+  @override
+  String get journeyMarkUndone => 'Mark as open';
+
+  @override
+  String get journeyReset => 'Reset progress of this surah';
+
+  @override
+  String get examTitle => 'Hifz exam';
+
+  @override
+  String get examCardDesc =>
+      'Verse beginnings, endings, missing words, order – for any surah';
+
+  @override
+  String get examDesc =>
+      'Choose a surah or a range of verses. All questions use the verified Quran text verbatim.';
+
+  @override
+  String get examSurah => 'Surah';
+
+  @override
+  String examRange(int from, int to) {
+    return 'Verses $from–$to';
+  }
+
+  @override
+  String get examKinds => 'Question types';
+
+  @override
+  String get examCount => 'Number of questions';
+
+  @override
+  String get examStart => 'Start exam';
+
+  @override
+  String get examChange => 'New exam';
+
+  @override
+  String get examEmpty =>
+      'No questions can be built for this selection. Choose more verses or other question types.';
+
+  @override
+  String get examNote =>
+      'Wrongly answered verses that you memorise in Hifz come back for revision today.';
+
+  @override
+  String get examMistakes => 'Mistakes';
+
+  @override
+  String get examMistakesNote => 'Tap a verse to read it in the Mushaf.';
+
+  @override
+  String get examUndo => 'Undo last pick';
+
+  @override
+  String get examQStart => 'How does the verse that ends like this begin?';
+
+  @override
+  String get examQEnd => 'How does this verse end?';
+
+  @override
+  String get examQOrder => 'Tap the verses in the right order.';
+
+  @override
+  String get examKindNext => 'Next verse';
+
+  @override
+  String get examKindSurah => 'Which surah';
+
+  @override
+  String get examKindWord => 'Missing word';
+
+  @override
+  String get examKindStart => 'Verse beginning';
+
+  @override
+  String get examKindEnd => 'Verse ending';
+
+  @override
+  String get examKindOrder => 'Order';
+
+  @override
+  String get challengeTitle => 'Daily challenge';
+
+  @override
+  String get challengeShort => '5 questions with sources, new every day';
+
+  @override
+  String get challengeDesc =>
+      'Five questions on Quran, hadith, prophets and Quranic Arabic. Every answer names its source. Wrong answers come back on the next days; the difficulty adapts.';
+
+  @override
+  String get challengeCatQuran => 'Quran';
+
+  @override
+  String get challengeCatHadith => 'Hadith';
+
+  @override
+  String get challengeCatProphets => 'Prophets';
+
+  @override
+  String get challengeCatArabic => 'Arabic';
+
+  @override
+  String challengeLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get challengeQSurah => 'Which surah is this verse from?';
+
+  @override
+  String challengeQCount(String surah) {
+    return 'How many verses does surah $surah have?';
+  }
+
+  @override
+  String challengeQRev(String surah) {
+    return 'Was surah $surah revealed in Makkah or Madinah (common classification)?';
+  }
+
+  @override
+  String get challengeQProphet => 'Which prophet is named in this verse?';
+
+  @override
+  String get challengeQProphetName => 'Which prophet is this?';
+
+  @override
+  String get challengeQHadith => 'Which collection is this narration from?';
+
+  @override
+  String get challengeWrongAgain =>
+      'Not quite – this question comes back in the next days.';
+
+  @override
+  String challengeSourceQuran(String key) {
+    return 'Quran $key';
+  }
+
+  @override
+  String get challengeSourceMeta => 'Quran edition metadata (Tanzil)';
+
+  @override
+  String get challengeHadithEnglish =>
+      'The hadith text is shown in its verified English translation; no verified translation into your language is bundled.';
+
+  @override
+  String challengeDone(int right, int total) {
+    return '$right of $total correct';
+  }
+
+  @override
+  String get challengeTomorrow => 'New questions tomorrow.';
+
+  @override
+  String challengeRetryNote(int count) {
+    return '$count questions are waiting to be asked again.';
+  }
+
+  @override
+  String get challengeNoSeerah =>
+      'There are no Seerah questions yet: no verified source is bundled for it.';
+
+  @override
+  String get planTitle => 'My study plan today';
+
+  @override
+  String get planDesc =>
+      'SIRAJ collects everything due from Hifz, word flashcards and duas. Forgotten items first, then the longest overdue – up to your daily target. The rest waits for tomorrow.';
+
+  @override
+  String get planToday => 'Today';
+
+  @override
+  String planReviews(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String planForgotten(int count) {
+    return '$count forgotten';
+  }
+
+  @override
+  String planOverdue(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String planDueToday(int count) {
+    return '$count due today';
+  }
+
+  @override
+  String planDeferred(int count) {
+    return '$count more reviews are moved to tomorrow (daily target).';
+  }
+
+  @override
+  String get planCapacity => 'Daily target (reviews)';
+
+  @override
+  String get planChallengeOpen => 'Still open';
+
+  @override
+  String get planChallengeDone => 'Done today';
+
+  @override
+  String get planAdapt => 'Adapting to your results';
+
+  @override
+  String planRate(int percent) {
+    return 'In the last 14 days, $percent % of your answers were correct.';
+  }
+
+  @override
+  String get planNoData =>
+      'Not enough answers yet for an evaluation (at least 10).';
+
+  @override
+  String planNewWords(int count) {
+    return 'Recommendation: $count new words per day (fewer when much is forgotten, more when almost everything sticks).';
+  }
+
+  @override
+  String planAddWords(int count) {
+    return 'Add the next $count frequent words';
+  }
+
+  @override
+  String get planWeak => 'Weak areas';
+
+  @override
+  String planWeakCards(String area, int count) {
+    return '$area: $count often forgotten cards';
+  }
+
+  @override
+  String get planWeakHint =>
+      'Areas below 70 % get priority automatically, because forgotten cards come first.';
+
+  @override
+  String get planPrivacy =>
+      'All study data stays on this device. No leaderboards, no comparison with others.';
+
+  @override
+  String get studioTitle => 'Audio study studio';
+
+  @override
+  String get studioShort => 'Repeat, speed, own recording';
+
+  @override
+  String get studioDesc =>
+      'Listen to single verses or a range as often as you like, at your own pace. Mark sections to practise and record your own recitation to compare.';
+
+  @override
+  String get studioRepeat => 'Each verse';
+
+  @override
+  String get studioCycles => 'Whole range';
+
+  @override
+  String get studioSpeed => 'Speed';
+
+  @override
+  String get studioPlay => 'Play';
+
+  @override
+  String get studioStop => 'Stop';
+
+  @override
+  String get studioMark => 'Mark';
+
+  @override
+  String studioNow(String key) {
+    return 'Now: $key';
+  }
+
+  @override
+  String get studioAudioError =>
+      'Audio could not be loaded (internet connection needed).';
+
+  @override
+  String studioMoreVerses(int count) {
+    return '… and $count more verses';
+  }
+
+  @override
+  String get studioMarks => 'Marked sections';
+
+  @override
+  String get studioMarksEmpty => 'No marks yet. Choose a range and tap “Mark”.';
+
+  @override
+  String get studioRecordTitle => 'Your own recitation';
+
+  @override
+  String get studioRecordDesc =>
+      'Record yourself and listen to it right after the reciter. The recording stays on this device.';
+
+  @override
+  String studioRecordStart(int surah, int from, int to) {
+    return 'Record ($surah:$from–$to)';
+  }
+
+  @override
+  String get studioRecordStop => 'Stop recording';
+
+  @override
+  String get studioNoPermission =>
+      'No microphone access. Allow it in the device settings.';
+
+  @override
+  String get studioPlayOwn => 'My recording';
+
+  @override
+  String get studioCompare => 'Compare: reciter first, then me';
+
+  @override
+  String get studioNoVerdict =>
+      'SIRAJ does not rate your recitation automatically and gives no tajweed verdict. Have your recitation checked by a qualified teacher.';
+
+  @override
+  String get studioPrivacy =>
+      'Recordings are never uploaded. “Delete all data” removes them too. In the browser they last only until reload.';
 }

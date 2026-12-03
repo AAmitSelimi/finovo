@@ -10,6 +10,7 @@ import '../content/content_models.dart';
 import '../content/content_repository.dart';
 import '../content/learn_state.dart';
 import '../kids/kids_state.dart';
+import '../study/learning_plan.dart';
 
 const _lessonIcons = <String, IconData>{
   'water': Icons.water_drop_outlined,
@@ -68,6 +69,24 @@ class LearnScreen extends ConsumerWidget {
             if (i > 0) const SizedBox(width: SirajSpace.s),
             Expanded(child: SizedBox(height: 112, child: ShortcutTile(icon: icon, label: label, variant: i, onTap: () => context.push(route)))),
           ],
+        ]),
+        const SizedBox(height: SirajSpace.m),
+        const StudyPlanCard(),
+        section(l.sectionQuranStudy, Icons.auto_stories_outlined, [
+          for (final (icon, title, sub, route) in [
+            (Icons.bolt_outlined, l.challengeTitle, l.challengeShort, Routes.challenge),
+            (Icons.translate, l.wordStudyTitle, l.wordStudyShort, Routes.words),
+            (Icons.travel_explore, l.topicsTitle, l.topicsShort, Routes.topics),
+            (Icons.route_outlined, l.journeysTitle, l.journeysShort, Routes.journeys),
+            (Icons.graphic_eq, l.studioTitle, l.studioShort, Routes.audioStudio(1)),
+          ])
+            ListTile(
+              leading: Icon(icon, color: t.primary),
+              title: Text(title),
+              subtitle: Text(sub),
+              trailing: const CircleChevron(),
+              onTap: () => context.push(route),
+            ),
         ]),
         if (lib == null) const Padding(padding: EdgeInsets.all(SirajSpace.xl), child: Center(child: CircularProgressIndicator())),
         if (lib != null) ...[

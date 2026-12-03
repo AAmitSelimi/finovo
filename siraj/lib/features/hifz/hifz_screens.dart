@@ -73,6 +73,21 @@ class HifzScreen extends ConsumerWidget {
               ]),
             ]),
           ),
+          const SizedBox(height: SirajSpace.s),
+          SirajCard(
+            onTap: () => context.push(Routes.hifzExam),
+            child: Row(children: [
+              Icon(Icons.assignment_outlined, color: t.primary),
+              const SizedBox(width: SirajSpace.m),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(l.examTitle, style: tt.titleMedium),
+                  Text(l.examCardDesc, style: tt.bodySmall),
+                ]),
+              ),
+              const CircleChevron(),
+            ]),
+          ),
           const SizedBox(height: SirajSpace.l),
           SectionHeader(l.hifzRanges, icon: Icons.menu_book_outlined),
           const SizedBox(height: SirajSpace.s),
@@ -408,6 +423,9 @@ class _HifzTestScreenState extends ConsumerState<HifzTestScreen> {
       HifzQuestionKind.nextAyah => l.hifzQuestionNext,
       HifzQuestionKind.whichSurah => l.hifzQuestionSurah,
       HifzQuestionKind.missingWord => l.hifzQuestionWord,
+      HifzQuestionKind.verseStart => l.examQStart,
+      HifzQuestionKind.verseEnd => l.examQEnd,
+      HifzQuestionKind.order => l.examQOrder,
     };
     Widget promptText() {
       if (q.kind == HifzQuestionKind.missingWord && !answered) {

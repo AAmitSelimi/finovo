@@ -45,6 +45,16 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
           const _HifzCard(),
           const SizedBox(height: SirajSpace.m),
           const KhatmCard(),
+          const SizedBox(height: SirajSpace.s),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final (icon, label, route) in [
+              (Icons.route_outlined, l.journeysTitle, Routes.journeys),
+              (Icons.translate, l.wordStudyTitle, Routes.words),
+              (Icons.travel_explore, l.topicsTitle, Routes.topics),
+              (Icons.graphic_eq, l.studioTitle, Routes.audioStudio(1)),
+            ])
+              ActionChip(avatar: Icon(icon, size: 18), label: Text(label), onPressed: () => context.push(route)),
+          ]),
           const SizedBox(height: SirajSpace.l),
           SegmentedButton<_QuranTab>(
             showSelectedIcon: false,

@@ -3717,6 +3717,1290 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Sadaqa geben'**
   String get habitSugSadaqah;
+
+  /// No description provided for @previous.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get previous;
+
+  /// No description provided for @showMore.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr anzeigen'**
+  String get showMore;
+
+  /// No description provided for @sourceLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Quelle'**
+  String get sourceLabel;
+
+  /// No description provided for @sectionQuranStudy.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran-Studium'**
+  String get sectionQuranStudy;
+
+  /// No description provided for @gNoun.
+  ///
+  /// In de, this message translates to:
+  /// **'Nomen'**
+  String get gNoun;
+
+  /// No description provided for @gVerb.
+  ///
+  /// In de, this message translates to:
+  /// **'Verb'**
+  String get gVerb;
+
+  /// No description provided for @gParticle.
+  ///
+  /// In de, this message translates to:
+  /// **'Partikel'**
+  String get gParticle;
+
+  /// No description provided for @gProperNoun.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigenname'**
+  String get gProperNoun;
+
+  /// No description provided for @gAdjective.
+  ///
+  /// In de, this message translates to:
+  /// **'Adjektiv'**
+  String get gAdjective;
+
+  /// No description provided for @gActiveParticiple.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivpartizip'**
+  String get gActiveParticiple;
+
+  /// No description provided for @gPassiveParticiple.
+  ///
+  /// In de, this message translates to:
+  /// **'Passivpartizip'**
+  String get gPassiveParticiple;
+
+  /// No description provided for @gVerbalNoun.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbalnomen (Masdar)'**
+  String get gVerbalNoun;
+
+  /// No description provided for @gPronoun.
+  ///
+  /// In de, this message translates to:
+  /// **'Pronomen'**
+  String get gPronoun;
+
+  /// No description provided for @gDemonstrative.
+  ///
+  /// In de, this message translates to:
+  /// **'Demonstrativ'**
+  String get gDemonstrative;
+
+  /// No description provided for @gRelative.
+  ///
+  /// In de, this message translates to:
+  /// **'Relativpronomen'**
+  String get gRelative;
+
+  /// No description provided for @gTimeAdverb.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitadverb'**
+  String get gTimeAdverb;
+
+  /// No description provided for @gPlaceAdverb.
+  ///
+  /// In de, this message translates to:
+  /// **'Ortsadverb'**
+  String get gPlaceAdverb;
+
+  /// No description provided for @gInterrogative.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragewort'**
+  String get gInterrogative;
+
+  /// No description provided for @gPerfect.
+  ///
+  /// In de, this message translates to:
+  /// **'Perfekt (abgeschlossen)'**
+  String get gPerfect;
+
+  /// No description provided for @gImperfect.
+  ///
+  /// In de, this message translates to:
+  /// **'Imperfekt (unvollendet)'**
+  String get gImperfect;
+
+  /// No description provided for @gImperative.
+  ///
+  /// In de, this message translates to:
+  /// **'Imperativ'**
+  String get gImperative;
+
+  /// No description provided for @gPassive.
+  ///
+  /// In de, this message translates to:
+  /// **'Passiv'**
+  String get gPassive;
+
+  /// No description provided for @gPerson1.
+  ///
+  /// In de, this message translates to:
+  /// **'1. Person'**
+  String get gPerson1;
+
+  /// No description provided for @gPerson2.
+  ///
+  /// In de, this message translates to:
+  /// **'2. Person'**
+  String get gPerson2;
+
+  /// No description provided for @gPerson3.
+  ///
+  /// In de, this message translates to:
+  /// **'3. Person'**
+  String get gPerson3;
+
+  /// No description provided for @gMasculine.
+  ///
+  /// In de, this message translates to:
+  /// **'maskulin'**
+  String get gMasculine;
+
+  /// No description provided for @gFeminine.
+  ///
+  /// In de, this message translates to:
+  /// **'feminin'**
+  String get gFeminine;
+
+  /// No description provided for @gSingular.
+  ///
+  /// In de, this message translates to:
+  /// **'Singular'**
+  String get gSingular;
+
+  /// No description provided for @gDual.
+  ///
+  /// In de, this message translates to:
+  /// **'Dual'**
+  String get gDual;
+
+  /// No description provided for @gPlural.
+  ///
+  /// In de, this message translates to:
+  /// **'Plural'**
+  String get gPlural;
+
+  /// No description provided for @gNominative.
+  ///
+  /// In de, this message translates to:
+  /// **'Nominativ'**
+  String get gNominative;
+
+  /// No description provided for @gAccusative.
+  ///
+  /// In de, this message translates to:
+  /// **'Akkusativ'**
+  String get gAccusative;
+
+  /// No description provided for @gGenitive.
+  ///
+  /// In de, this message translates to:
+  /// **'Genitiv'**
+  String get gGenitive;
+
+  /// No description provided for @gDefinite.
+  ///
+  /// In de, this message translates to:
+  /// **'bestimmt (mit al-)'**
+  String get gDefinite;
+
+  /// No description provided for @gIndefinite.
+  ///
+  /// In de, this message translates to:
+  /// **'unbestimmt'**
+  String get gIndefinite;
+
+  /// No description provided for @gPreposition.
+  ///
+  /// In de, this message translates to:
+  /// **'Präposition'**
+  String get gPreposition;
+
+  /// No description provided for @gConjunction.
+  ///
+  /// In de, this message translates to:
+  /// **'Konjunktion'**
+  String get gConjunction;
+
+  /// No description provided for @gNegation.
+  ///
+  /// In de, this message translates to:
+  /// **'Verneinung'**
+  String get gNegation;
+
+  /// No description provided for @gVerbForm.
+  ///
+  /// In de, this message translates to:
+  /// **'Stamm {form}'**
+  String gVerbForm(String form);
+
+  /// No description provided for @wordStudyTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran-Arabisch'**
+  String get wordStudyTitle;
+
+  /// No description provided for @wordStudyShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Wörter, Wurzeln, Grammatik, Lernkarten'**
+  String get wordStudyShort;
+
+  /// No description provided for @wordStudyDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Die häufigsten Wörter des Quran mit Wurzel, Grammatik und allen Versen, in denen sie vorkommen. Füge Wörter zu deinen Lernkarten hinzu – sie werden wie beim Hifz in wachsenden Abständen wiederholt.'**
+  String get wordStudyDesc;
+
+  /// No description provided for @wordTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wort'**
+  String get wordTitle;
+
+  /// No description provided for @wordRoot.
+  ///
+  /// In de, this message translates to:
+  /// **'Wurzel'**
+  String get wordRoot;
+
+  /// No description provided for @wordLemma.
+  ///
+  /// In de, this message translates to:
+  /// **'Grundform'**
+  String get wordLemma;
+
+  /// No description provided for @wordAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get wordAll;
+
+  /// No description provided for @wordCards.
+  ///
+  /// In de, this message translates to:
+  /// **'Wort-Lernkarten'**
+  String get wordCards;
+
+  /// No description provided for @wordQuiz.
+  ///
+  /// In de, this message translates to:
+  /// **'Wort-Quiz'**
+  String get wordQuiz;
+
+  /// No description provided for @wordQuizFromDeck.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus deinen Lernkarten'**
+  String get wordQuizFromDeck;
+
+  /// No description provided for @wordQuizFromTop.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus den 300 häufigsten Wörtern'**
+  String get wordQuizFromTop;
+
+  /// No description provided for @wordDeckAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu Lernkarten hinzufügen'**
+  String get wordDeckAdd;
+
+  /// No description provided for @wordDeckRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus Lernkarten entfernen'**
+  String get wordDeckRemove;
+
+  /// No description provided for @wordDeckEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Wörter. Tippe bei einem Wort auf das Karten-Symbol.'**
+  String get wordDeckEmpty;
+
+  /// No description provided for @wordDeckEmptyShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer'**
+  String get wordDeckEmptyShort;
+
+  /// No description provided for @wordSearchHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Arabisches Wort oder Wurzel (z. B. صبر)'**
+  String get wordSearchHint;
+
+  /// No description provided for @wordNoResults.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts gefunden.'**
+  String get wordNoResults;
+
+  /// No description provided for @wordReviewPrompt.
+  ///
+  /// In de, this message translates to:
+  /// **'Erinnerst du dich an Wurzel und Form? Lies den Vers, dann decke auf.'**
+  String get wordReviewPrompt;
+
+  /// No description provided for @wordQRoot.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu welcher Wurzel gehört dieses Wort?'**
+  String get wordQRoot;
+
+  /// No description provided for @wordQPos.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Wortart ist das?'**
+  String get wordQPos;
+
+  /// No description provided for @wordQVerse.
+  ///
+  /// In de, this message translates to:
+  /// **'In welchem Vers kommt dieses Wort vor? (Übersetzungen der ganzen Verse)'**
+  String get wordQVerse;
+
+  /// No description provided for @wordSourceNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Wurzeln, Grundformen und Grammatik: Quranic Arabic Corpus (corpus.quran.com, GNU GPL), unverändert übernommen.'**
+  String get wordSourceNote;
+
+  /// No description provided for @wordNoMeaningNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Wort-für-Wort-Bedeutungen zeigt SIRAJ bewusst nicht: Dafür liegt keine geprüfte deutsche Quelle vor. Die Bedeutung erschließt sich aus der geprüften Übersetzung des ganzen Verses.'**
+  String get wordNoMeaningNote;
+
+  /// No description provided for @wordOccurrences.
+  ///
+  /// In de, this message translates to:
+  /// **'{count}× im Quran'**
+  String wordOccurrences(int count);
+
+  /// No description provided for @wordInVerses.
+  ///
+  /// In de, this message translates to:
+  /// **'in {count} Versen'**
+  String wordInVerses(int count);
+
+  /// No description provided for @rootSummary.
+  ///
+  /// In de, this message translates to:
+  /// **'{lemmas} Wortformen · in {verses} Versen'**
+  String rootSummary(int lemmas, int verses);
+
+  /// No description provided for @ayahWordsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wörter des Verses'**
+  String get ayahWordsTitle;
+
+  /// No description provided for @ayahWordsUnaligned.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Worttrennung des Korpus weicht in diesem Vers leicht vom Mushaf-Text ab; die Wörter werden daher ohne Zuordnung zum Verswortlaut gezeigt.'**
+  String get ayahWordsUnaligned;
+
+  /// No description provided for @topicsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran-Themenfinder'**
+  String get topicsTitle;
+
+  /// No description provided for @topicsShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduld, Dankbarkeit, Familie …'**
+  String get topicsShort;
+
+  /// No description provided for @topicsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde Verse zu einem Thema. Ein Thema ist über arabische Wörter festgelegt (z. B. Geduld = Wörter der Wurzel ص ب ر); die Verse werden über den Quranic Arabic Corpus gefunden, nicht von Hand ausgewählt.'**
+  String get topicsDesc;
+
+  /// No description provided for @topicsNotRuling.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Fatwa und keine Rechtsauskunft: Ein Vers allein ist kein Urteil. Lies den Zusammenhang und einen Tafsir, und frage bei Fragen zur Praxis eine qualifizierte Person.'**
+  String get topicsNotRuling;
+
+  /// No description provided for @topicsRootSearch.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigene Wurzel suchen'**
+  String get topicsRootSearch;
+
+  /// No description provided for @topicsRootHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Wurzelbuchstaben, z. B. رحم'**
+  String get topicsRootHint;
+
+  /// No description provided for @topicHow.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse mit Wörtern der Wurzel(n) {roots}: {count} Verse. Nicht jede Stelle behandelt das Thema ausführlich.'**
+  String topicHow(String roots, int count);
+
+  /// No description provided for @topicStudyWord.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Wort lernen'**
+  String get topicStudyWord;
+
+  /// No description provided for @topicPatience.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduld'**
+  String get topicPatience;
+
+  /// No description provided for @topicGratitude.
+  ///
+  /// In de, this message translates to:
+  /// **'Dankbarkeit'**
+  String get topicGratitude;
+
+  /// No description provided for @topicJustice.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerechtigkeit'**
+  String get topicJustice;
+
+  /// No description provided for @topicForgiveness.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergebung'**
+  String get topicForgiveness;
+
+  /// No description provided for @topicFear.
+  ///
+  /// In de, this message translates to:
+  /// **'Angst und Trauer'**
+  String get topicFear;
+
+  /// No description provided for @topicFamily.
+  ///
+  /// In de, this message translates to:
+  /// **'Familie'**
+  String get topicFamily;
+
+  /// No description provided for @topicMercy.
+  ///
+  /// In de, this message translates to:
+  /// **'Barmherzigkeit'**
+  String get topicMercy;
+
+  /// No description provided for @topicRepentance.
+  ///
+  /// In de, this message translates to:
+  /// **'Reue (Tawba)'**
+  String get topicRepentance;
+
+  /// No description provided for @topicTrust.
+  ///
+  /// In de, this message translates to:
+  /// **'Gottvertrauen'**
+  String get topicTrust;
+
+  /// No description provided for @topicTruthfulness.
+  ///
+  /// In de, this message translates to:
+  /// **'Wahrhaftigkeit'**
+  String get topicTruthfulness;
+
+  /// No description provided for @topicCharity.
+  ///
+  /// In de, this message translates to:
+  /// **'Sadaqa'**
+  String get topicCharity;
+
+  /// No description provided for @topicRemembrance.
+  ///
+  /// In de, this message translates to:
+  /// **'Gedenken (Dhikr)'**
+  String get topicRemembrance;
+
+  /// No description provided for @topicPrayer.
+  ///
+  /// In de, this message translates to:
+  /// **'Gebet'**
+  String get topicPrayer;
+
+  /// No description provided for @tafsirTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tafsir'**
+  String get tafsirTitle;
+
+  /// No description provided for @tafsirCompare.
+  ///
+  /// In de, this message translates to:
+  /// **'Tafsir-Vergleich öffnen'**
+  String get tafsirCompare;
+
+  /// No description provided for @tafsirChoose.
+  ///
+  /// In de, this message translates to:
+  /// **'Editionen nebeneinander'**
+  String get tafsirChoose;
+
+  /// No description provided for @tafsirNoOwnLanguage.
+  ///
+  /// In de, this message translates to:
+  /// **'Für deine Sprache ist kein geprüfter Tafsir gebündelt; angezeigt werden die verfügbaren Sprachen.'**
+  String get tafsirNoOwnLanguage;
+
+  /// No description provided for @tafsirNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diesen Vers hat diese Edition keinen Eintrag.'**
+  String get tafsirNone;
+
+  /// No description provided for @tafsirGrouped.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemeinsamer Eintrag ab Vers {key}'**
+  String tafsirGrouped(String key);
+
+  /// No description provided for @tafsirNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Texte stehen wörtlich und vollständig da, mit Werk und Autor. SIRAJ fasst nicht zusammen, bewertet nicht und erzeugt keine Auslegung.'**
+  String get tafsirNote;
+
+  /// No description provided for @tafsirSourceLine.
+  ///
+  /// In de, this message translates to:
+  /// **'Quelle: quran.com / QUL (tarteel.ai) über spa5k/tafsir_api v1.2.3. Al-Mukhtasar: Tafsir Center for Quranic Studies (frei veröffentlicht über QuranEnc). Al-Jalalayn: klassisches Werk (15. Jh.).'**
+  String get tafsirSourceLine;
+
+  /// No description provided for @journeysTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Suren-Lernreisen'**
+  String get journeysTitle;
+
+  /// No description provided for @journeysShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt für Abschnitt mit Tafsir'**
+  String get journeysShort;
+
+  /// No description provided for @journeysDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Lerne eine Sure Abschnitt für Abschnitt: lesen, den Kommentar eines geprüften Tafsir wörtlich lesen, Schlüsselwörter verstehen, nachdenken und dich prüfen. Abschnitte folgen den Seiten des Madina-Mushaf.'**
+  String get journeysDesc;
+
+  /// No description provided for @journeysStarted.
+  ///
+  /// In de, this message translates to:
+  /// **'Begonnen'**
+  String get journeysStarted;
+
+  /// No description provided for @journeysSearch.
+  ///
+  /// In de, this message translates to:
+  /// **'Sure suchen (Name oder Nummer)'**
+  String get journeysSearch;
+
+  /// No description provided for @journeySections.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Abschnitte'**
+  String journeySections(int count);
+
+  /// No description provided for @journeySection.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt {n}'**
+  String journeySection(int n);
+
+  /// No description provided for @journeySectionsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitte'**
+  String get journeySectionsTitle;
+
+  /// No description provided for @journeyVerses.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse {from}–{to}'**
+  String journeyVerses(int from, int to);
+
+  /// No description provided for @journeyPage.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {page}'**
+  String journeyPage(int page);
+
+  /// No description provided for @journeyPages.
+  ///
+  /// In de, this message translates to:
+  /// **'Seiten {from}–{to}'**
+  String journeyPages(int from, int to);
+
+  /// No description provided for @journeySajda.
+  ///
+  /// In de, this message translates to:
+  /// **'Niederwerfung bei Vers {verses}'**
+  String journeySajda(String verses);
+
+  /// No description provided for @journeyMetaSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Offenbarungsort, Verszahl, Seiten und Niederwerfungen aus den Metadaten der Quran-Ausgabe (Tanzil). Bei einzelnen Suren gibt es unter Gelehrten abweichende Angaben zum Offenbarungsort.'**
+  String get journeyMetaSource;
+
+  /// No description provided for @journeyKeywords.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlüsselwörter'**
+  String get journeyKeywords;
+
+  /// No description provided for @journeyKeywordsNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Berechnet aus dem Korpus: Wörter, die hier oft und im übrigen Quran seltener vorkommen. Keine inhaltliche Deutung.'**
+  String get journeyKeywordsNote;
+
+  /// No description provided for @journeyStep1.
+  ///
+  /// In de, this message translates to:
+  /// **'1 · Lesen'**
+  String get journeyStep1;
+
+  /// No description provided for @journeyStep2.
+  ///
+  /// In de, this message translates to:
+  /// **'2 · Kontext aus dem Tafsir'**
+  String get journeyStep2;
+
+  /// No description provided for @journeyStep3.
+  ///
+  /// In de, this message translates to:
+  /// **'3 · Nachdenken (privat)'**
+  String get journeyStep3;
+
+  /// No description provided for @journeyStep4.
+  ///
+  /// In de, this message translates to:
+  /// **'4 · Prüfe dich'**
+  String get journeyStep4;
+
+  /// No description provided for @journeyTafsirFrom.
+  ///
+  /// In de, this message translates to:
+  /// **'Wörtlich aus: {name} ({author})'**
+  String journeyTafsirFrom(String name, String author);
+
+  /// No description provided for @journeyTafsirOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu Vers {key}'**
+  String journeyTafsirOn(String key);
+
+  /// No description provided for @reflectQ1.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Vers dieses Abschnitts spricht dich am meisten an – und warum?'**
+  String get reflectQ1;
+
+  /// No description provided for @reflectQ2.
+  ///
+  /// In de, this message translates to:
+  /// **'Was verstehst du nach dem Tafsir anders als vorher?'**
+  String get reflectQ2;
+
+  /// No description provided for @reflectQ3.
+  ///
+  /// In de, this message translates to:
+  /// **'Was möchtest du dir davon für deinen Alltag merken?'**
+  String get reflectQ3;
+
+  /// No description provided for @journeyQTranslation.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Vers hat diese Bedeutung?'**
+  String get journeyQTranslation;
+
+  /// No description provided for @journeyQNext.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Vers folgt?'**
+  String get journeyQNext;
+
+  /// No description provided for @journeyNoQuiz.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diesen Abschnitt gibt es nicht genug Verse für ein Quiz.'**
+  String get journeyNoQuiz;
+
+  /// No description provided for @journeyMarkDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt abschließen'**
+  String get journeyMarkDone;
+
+  /// No description provided for @journeyMarkUndone.
+  ///
+  /// In de, this message translates to:
+  /// **'Als offen markieren'**
+  String get journeyMarkUndone;
+
+  /// No description provided for @journeyReset.
+  ///
+  /// In de, this message translates to:
+  /// **'Fortschritt dieser Sure zurücksetzen'**
+  String get journeyReset;
+
+  /// No description provided for @examTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Hifz-Prüfung'**
+  String get examTitle;
+
+  /// No description provided for @examCardDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Versanfänge, Versenden, fehlende Wörter, Reihenfolge – für jede Sure'**
+  String get examCardDesc;
+
+  /// No description provided for @examDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle eine Sure oder einen Versbereich. Alle Fragen verwenden den geprüften Quran-Text wörtlich.'**
+  String get examDesc;
+
+  /// No description provided for @examSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Sure'**
+  String get examSurah;
+
+  /// No description provided for @examRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse {from}–{to}'**
+  String examRange(int from, int to);
+
+  /// No description provided for @examKinds.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragearten'**
+  String get examKinds;
+
+  /// No description provided for @examCount.
+  ///
+  /// In de, this message translates to:
+  /// **'Anzahl Fragen'**
+  String get examCount;
+
+  /// No description provided for @examStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfung starten'**
+  String get examStart;
+
+  /// No description provided for @examChange.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Prüfung'**
+  String get examChange;
+
+  /// No description provided for @examEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diese Auswahl lassen sich keine Fragen bilden. Wähle mehr Verse oder andere Fragearten.'**
+  String get examEmpty;
+
+  /// No description provided for @examNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch beantwortete Verse, die du im Hifz lernst, kommen heute zur Wiederholung.'**
+  String get examNote;
+
+  /// No description provided for @examMistakes.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehler'**
+  String get examMistakes;
+
+  /// No description provided for @examMistakesNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf einen Vers, um ihn im Mushaf zu lesen.'**
+  String get examMistakesNote;
+
+  /// No description provided for @examUndo.
+  ///
+  /// In de, this message translates to:
+  /// **'Letzte Auswahl zurück'**
+  String get examUndo;
+
+  /// No description provided for @examQStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie beginnt der Vers, der so endet?'**
+  String get examQStart;
+
+  /// No description provided for @examQEnd.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie endet dieser Vers?'**
+  String get examQEnd;
+
+  /// No description provided for @examQOrder.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe die Verse in der richtigen Reihenfolge an.'**
+  String get examQOrder;
+
+  /// No description provided for @examKindNext.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Vers'**
+  String get examKindNext;
+
+  /// No description provided for @examKindSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Sure'**
+  String get examKindSurah;
+
+  /// No description provided for @examKindWord.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehlendes Wort'**
+  String get examKindWord;
+
+  /// No description provided for @examKindStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Versanfang'**
+  String get examKindStart;
+
+  /// No description provided for @examKindEnd.
+  ///
+  /// In de, this message translates to:
+  /// **'Versende'**
+  String get examKindEnd;
+
+  /// No description provided for @examKindOrder.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihenfolge'**
+  String get examKindOrder;
+
+  /// No description provided for @challengeTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tägliche Challenge'**
+  String get challengeTitle;
+
+  /// No description provided for @challengeShort.
+  ///
+  /// In de, this message translates to:
+  /// **'5 Fragen mit Quellen, jeden Tag neu'**
+  String get challengeShort;
+
+  /// No description provided for @challengeDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Fragen zu Quran, Hadith, Propheten und Quran-Arabisch. Jede Antwort nennt ihre Quelle. Falsche Antworten kommen an den nächsten Tagen wieder; der Schwierigkeitsgrad passt sich an.'**
+  String get challengeDesc;
+
+  /// No description provided for @challengeCatQuran.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran'**
+  String get challengeCatQuran;
+
+  /// No description provided for @challengeCatHadith.
+  ///
+  /// In de, this message translates to:
+  /// **'Hadith'**
+  String get challengeCatHadith;
+
+  /// No description provided for @challengeCatProphets.
+  ///
+  /// In de, this message translates to:
+  /// **'Propheten'**
+  String get challengeCatProphets;
+
+  /// No description provided for @challengeCatArabic.
+  ///
+  /// In de, this message translates to:
+  /// **'Arabisch'**
+  String get challengeCatArabic;
+
+  /// No description provided for @challengeLevel.
+  ///
+  /// In de, this message translates to:
+  /// **'Stufe {level}'**
+  String challengeLevel(int level);
+
+  /// No description provided for @challengeQSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu welcher Sure gehört dieser Vers?'**
+  String get challengeQSurah;
+
+  /// No description provided for @challengeQCount.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Verse hat die Sure {surah}?'**
+  String challengeQCount(String surah);
+
+  /// No description provided for @challengeQRev.
+  ///
+  /// In de, this message translates to:
+  /// **'Wurde die Sure {surah} in Mekka oder in Medina offenbart (übliche Einteilung)?'**
+  String challengeQRev(String surah);
+
+  /// No description provided for @challengeQProphet.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Prophet wird in diesem Vers genannt?'**
+  String get challengeQProphet;
+
+  /// No description provided for @challengeQProphetName.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Prophet ist das?'**
+  String get challengeQProphetName;
+
+  /// No description provided for @challengeQHadith.
+  ///
+  /// In de, this message translates to:
+  /// **'In welcher Sammlung steht diese Überlieferung?'**
+  String get challengeQHadith;
+
+  /// No description provided for @challengeWrongAgain.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht ganz – diese Frage kommt in den nächsten Tagen wieder.'**
+  String get challengeWrongAgain;
+
+  /// No description provided for @challengeSourceQuran.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran {key}'**
+  String challengeSourceQuran(String key);
+
+  /// No description provided for @challengeSourceMeta.
+  ///
+  /// In de, this message translates to:
+  /// **'Metadaten der Quran-Ausgabe (Tanzil)'**
+  String get challengeSourceMeta;
+
+  /// No description provided for @challengeHadithEnglish.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Hadith-Text steht in der geprüften englischen Übersetzung; eine geprüfte Übersetzung in deine Sprache ist nicht gebündelt.'**
+  String get challengeHadithEnglish;
+
+  /// No description provided for @challengeDone.
+  ///
+  /// In de, this message translates to:
+  /// **'{right} von {total} richtig'**
+  String challengeDone(int right, int total);
+
+  /// No description provided for @challengeTomorrow.
+  ///
+  /// In de, this message translates to:
+  /// **'Morgen gibt es neue Fragen.'**
+  String get challengeTomorrow;
+
+  /// No description provided for @challengeRetryNote.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Fragen warten auf eine Wiederholung.'**
+  String challengeRetryNote(int count);
+
+  /// No description provided for @challengeNoSeerah.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen zur Sira (Prophetenbiografie) gibt es noch nicht: Dafür ist keine geprüfte Quelle gebündelt.'**
+  String get challengeNoSeerah;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Lernplan heute'**
+  String get planTitle;
+
+  /// No description provided for @planDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ sammelt alles Fällige aus Hifz, Wort-Lernkarten und Duas. Zuerst Vergessenes, dann am längsten Überfälliges – bis zu deinem Tagesziel. Der Rest wartet auf morgen.'**
+  String get planDesc;
+
+  /// No description provided for @planToday.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute'**
+  String get planToday;
+
+  /// No description provided for @planReviews.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Wiederholungen'**
+  String planReviews(int count);
+
+  /// No description provided for @planForgotten.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} vergessen'**
+  String planForgotten(int count);
+
+  /// No description provided for @planOverdue.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} überfällig'**
+  String planOverdue(int count);
+
+  /// No description provided for @planDueToday.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} heute fällig'**
+  String planDueToday(int count);
+
+  /// No description provided for @planDeferred.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} weitere Wiederholungen sind auf morgen verschoben (Tagesziel).'**
+  String planDeferred(int count);
+
+  /// No description provided for @planCapacity.
+  ///
+  /// In de, this message translates to:
+  /// **'Tagesziel (Wiederholungen)'**
+  String get planCapacity;
+
+  /// No description provided for @planChallengeOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch offen'**
+  String get planChallengeOpen;
+
+  /// No description provided for @planChallengeDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute erledigt'**
+  String get planChallengeDone;
+
+  /// No description provided for @planAdapt.
+  ///
+  /// In de, this message translates to:
+  /// **'Anpassung an deine Ergebnisse'**
+  String get planAdapt;
+
+  /// No description provided for @planRate.
+  ///
+  /// In de, this message translates to:
+  /// **'In den letzten 14 Tagen waren {percent} % deiner Antworten richtig.'**
+  String planRate(int percent);
+
+  /// No description provided for @planNoData.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu wenige Antworten für eine Auswertung (mindestens 10).'**
+  String get planNoData;
+
+  /// No description provided for @planNewWords.
+  ///
+  /// In de, this message translates to:
+  /// **'Empfehlung: {count} neue Wörter pro Tag (weniger, wenn viel vergessen wird; mehr, wenn fast alles sitzt).'**
+  String planNewWords(int count);
+
+  /// No description provided for @planAddWords.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} nächste häufige Wörter hinzufügen'**
+  String planAddWords(int count);
+
+  /// No description provided for @planWeak.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwächen'**
+  String get planWeak;
+
+  /// No description provided for @planWeakCards.
+  ///
+  /// In de, this message translates to:
+  /// **'{area}: {count} oft vergessene Karten'**
+  String planWeakCards(String area, int count);
+
+  /// No description provided for @planWeakHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Bereiche unter 70 % bekommen automatisch Vorrang, weil vergessene Karten zuerst kommen.'**
+  String get planWeakHint;
+
+  /// No description provided for @planPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Lerndaten bleiben auf diesem Gerät. Keine Ranglisten, kein Vergleich mit anderen.'**
+  String get planPrivacy;
+
+  /// No description provided for @studioTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Audio-Lernstudio'**
+  String get studioTitle;
+
+  /// No description provided for @studioShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederholen, Tempo, eigene Aufnahme'**
+  String get studioShort;
+
+  /// No description provided for @studioDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Höre einzelne Verse oder einen Bereich so oft du willst, im eigenen Tempo. Markiere Abschnitte zum Üben und nimm deine eigene Rezitation zum Vergleichen auf.'**
+  String get studioDesc;
+
+  /// No description provided for @studioRepeat.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Vers'**
+  String get studioRepeat;
+
+  /// No description provided for @studioCycles.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganzer Bereich'**
+  String get studioCycles;
+
+  /// No description provided for @studioSpeed.
+  ///
+  /// In de, this message translates to:
+  /// **'Tempo'**
+  String get studioSpeed;
+
+  /// No description provided for @studioPlay.
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get studioPlay;
+
+  /// No description provided for @studioStop.
+  ///
+  /// In de, this message translates to:
+  /// **'Stopp'**
+  String get studioStop;
+
+  /// No description provided for @studioMark.
+  ///
+  /// In de, this message translates to:
+  /// **'Markieren'**
+  String get studioMark;
+
+  /// No description provided for @studioNow.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt: {key}'**
+  String studioNow(String key);
+
+  /// No description provided for @studioAudioError.
+  ///
+  /// In de, this message translates to:
+  /// **'Audio konnte nicht geladen werden (Internetverbindung nötig).'**
+  String get studioAudioError;
+
+  /// No description provided for @studioMoreVerses.
+  ///
+  /// In de, this message translates to:
+  /// **'… und {count} weitere Verse'**
+  String studioMoreVerses(int count);
+
+  /// No description provided for @studioMarks.
+  ///
+  /// In de, this message translates to:
+  /// **'Markierte Abschnitte'**
+  String get studioMarks;
+
+  /// No description provided for @studioMarksEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Markierungen. Wähle einen Bereich und tippe auf „Markieren“.'**
+  String get studioMarksEmpty;
+
+  /// No description provided for @studioRecordTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigene Rezitation'**
+  String get studioRecordTitle;
+
+  /// No description provided for @studioRecordDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm dich auf und höre dir die Aufnahme direkt nach dem Rezitator an. Die Aufnahme bleibt auf diesem Gerät.'**
+  String get studioRecordDesc;
+
+  /// No description provided for @studioRecordStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufnehmen ({surah}:{from}–{to})'**
+  String studioRecordStart(int surah, int from, int to);
+
+  /// No description provided for @studioRecordStop.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufnahme beenden'**
+  String get studioRecordStop;
+
+  /// No description provided for @studioNoPermission.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Zugriff auf das Mikrofon. Erlaube ihn in den Einstellungen des Geräts.'**
+  String get studioNoPermission;
+
+  /// No description provided for @studioPlayOwn.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Aufnahme'**
+  String get studioPlayOwn;
+
+  /// No description provided for @studioCompare.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleichen: erst Rezitator, dann ich'**
+  String get studioCompare;
+
+  /// No description provided for @studioNoVerdict.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ bewertet deine Rezitation nicht automatisch und gibt kein Tajweed-Urteil. Lass deine Rezitation von einer qualifizierten Lehrperson prüfen.'**
+  String get studioNoVerdict;
+
+  /// No description provided for @studioPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufnahmen werden nicht hochgeladen. „Alle Daten löschen“ entfernt sie ebenfalls. Im Browser gelten sie nur bis zum Neuladen.'**
+  String get studioPrivacy;
 }
 
 class _AppLocalizationsDelegate

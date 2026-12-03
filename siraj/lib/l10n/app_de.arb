@@ -1123,5 +1123,480 @@
   "habitSugQuran": "Quran lesen",
   "habitSugMorning": "Morgen-Adhkar",
   "habitSugEvening": "Abend-Adhkar",
-  "habitSugSadaqah": "Sadaqa geben"
+  "habitSugSadaqah": "Sadaqa geben",
+  "previous": "Zurück",
+  "showMore": "Mehr anzeigen",
+  "sourceLabel": "Quelle",
+  "sectionQuranStudy": "Quran-Studium",
+  "gNoun": "Nomen",
+  "gVerb": "Verb",
+  "gParticle": "Partikel",
+  "gProperNoun": "Eigenname",
+  "gAdjective": "Adjektiv",
+  "gActiveParticiple": "Aktivpartizip",
+  "gPassiveParticiple": "Passivpartizip",
+  "gVerbalNoun": "Verbalnomen (Masdar)",
+  "gPronoun": "Pronomen",
+  "gDemonstrative": "Demonstrativ",
+  "gRelative": "Relativpronomen",
+  "gTimeAdverb": "Zeitadverb",
+  "gPlaceAdverb": "Ortsadverb",
+  "gInterrogative": "Fragewort",
+  "gPerfect": "Perfekt (abgeschlossen)",
+  "gImperfect": "Imperfekt (unvollendet)",
+  "gImperative": "Imperativ",
+  "gPassive": "Passiv",
+  "gPerson1": "1. Person",
+  "gPerson2": "2. Person",
+  "gPerson3": "3. Person",
+  "gMasculine": "maskulin",
+  "gFeminine": "feminin",
+  "gSingular": "Singular",
+  "gDual": "Dual",
+  "gPlural": "Plural",
+  "gNominative": "Nominativ",
+  "gAccusative": "Akkusativ",
+  "gGenitive": "Genitiv",
+  "gDefinite": "bestimmt (mit al-)",
+  "gIndefinite": "unbestimmt",
+  "gPreposition": "Präposition",
+  "gConjunction": "Konjunktion",
+  "gNegation": "Verneinung",
+  "gVerbForm": "Stamm {form}",
+  "@gVerbForm": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "wordStudyTitle": "Quran-Arabisch",
+  "wordStudyShort": "Wörter, Wurzeln, Grammatik, Lernkarten",
+  "wordStudyDesc": "Die häufigsten Wörter des Quran mit Wurzel, Grammatik und allen Versen, in denen sie vorkommen. Füge Wörter zu deinen Lernkarten hinzu – sie werden wie beim Hifz in wachsenden Abständen wiederholt.",
+  "wordTitle": "Wort",
+  "wordRoot": "Wurzel",
+  "wordLemma": "Grundform",
+  "wordAll": "Alle",
+  "wordCards": "Wort-Lernkarten",
+  "wordQuiz": "Wort-Quiz",
+  "wordQuizFromDeck": "Aus deinen Lernkarten",
+  "wordQuizFromTop": "Aus den 300 häufigsten Wörtern",
+  "wordDeckAdd": "Zu Lernkarten hinzufügen",
+  "wordDeckRemove": "Aus Lernkarten entfernen",
+  "wordDeckEmpty": "Noch keine Wörter. Tippe bei einem Wort auf das Karten-Symbol.",
+  "wordDeckEmptyShort": "Noch leer",
+  "wordSearchHint": "Arabisches Wort oder Wurzel (z. B. صبر)",
+  "wordNoResults": "Nichts gefunden.",
+  "wordReviewPrompt": "Erinnerst du dich an Wurzel und Form? Lies den Vers, dann decke auf.",
+  "wordQRoot": "Zu welcher Wurzel gehört dieses Wort?",
+  "wordQPos": "Welche Wortart ist das?",
+  "wordQVerse": "In welchem Vers kommt dieses Wort vor? (Übersetzungen der ganzen Verse)",
+  "wordSourceNote": "Wurzeln, Grundformen und Grammatik: Quranic Arabic Corpus (corpus.quran.com, GNU GPL), unverändert übernommen.",
+  "wordNoMeaningNote": "Wort-für-Wort-Bedeutungen zeigt SIRAJ bewusst nicht: Dafür liegt keine geprüfte deutsche Quelle vor. Die Bedeutung erschließt sich aus der geprüften Übersetzung des ganzen Verses.",
+  "wordOccurrences": "{count}× im Quran",
+  "@wordOccurrences": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordInVerses": "in {count} Versen",
+  "@wordInVerses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rootSummary": "{lemmas} Wortformen · in {verses} Versen",
+  "@rootSummary": {
+    "placeholders": {
+      "lemmas": {
+        "type": "int"
+      },
+      "verses": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahWordsTitle": "Wörter des Verses",
+  "ayahWordsUnaligned": "Die Worttrennung des Korpus weicht in diesem Vers leicht vom Mushaf-Text ab; die Wörter werden daher ohne Zuordnung zum Verswortlaut gezeigt.",
+  "topicsTitle": "Quran-Themenfinder",
+  "topicsShort": "Geduld, Dankbarkeit, Familie …",
+  "topicsDesc": "Finde Verse zu einem Thema. Ein Thema ist über arabische Wörter festgelegt (z. B. Geduld = Wörter der Wurzel ص ب ر); die Verse werden über den Quranic Arabic Corpus gefunden, nicht von Hand ausgewählt.",
+  "topicsNotRuling": "Keine Fatwa und keine Rechtsauskunft: Ein Vers allein ist kein Urteil. Lies den Zusammenhang und einen Tafsir, und frage bei Fragen zur Praxis eine qualifizierte Person.",
+  "topicsRootSearch": "Eigene Wurzel suchen",
+  "topicsRootHint": "Wurzelbuchstaben, z. B. رحم",
+  "topicHow": "Verse mit Wörtern der Wurzel(n) {roots}: {count} Verse. Nicht jede Stelle behandelt das Thema ausführlich.",
+  "@topicHow": {
+    "placeholders": {
+      "roots": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topicStudyWord": "Dieses Wort lernen",
+  "topicPatience": "Geduld",
+  "topicGratitude": "Dankbarkeit",
+  "topicJustice": "Gerechtigkeit",
+  "topicForgiveness": "Vergebung",
+  "topicFear": "Angst und Trauer",
+  "topicFamily": "Familie",
+  "topicMercy": "Barmherzigkeit",
+  "topicRepentance": "Reue (Tawba)",
+  "topicTrust": "Gottvertrauen",
+  "topicTruthfulness": "Wahrhaftigkeit",
+  "topicCharity": "Sadaqa",
+  "topicRemembrance": "Gedenken (Dhikr)",
+  "topicPrayer": "Gebet",
+  "tafsirTitle": "Tafsir",
+  "tafsirCompare": "Tafsir-Vergleich öffnen",
+  "tafsirChoose": "Editionen nebeneinander",
+  "tafsirNoOwnLanguage": "Für deine Sprache ist kein geprüfter Tafsir gebündelt; angezeigt werden die verfügbaren Sprachen.",
+  "tafsirNone": "Für diesen Vers hat diese Edition keinen Eintrag.",
+  "tafsirGrouped": "Gemeinsamer Eintrag ab Vers {key}",
+  "@tafsirGrouped": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirNote": "Die Texte stehen wörtlich und vollständig da, mit Werk und Autor. SIRAJ fasst nicht zusammen, bewertet nicht und erzeugt keine Auslegung.",
+  "tafsirSourceLine": "Quelle: quran.com / QUL (tarteel.ai) über spa5k/tafsir_api v1.2.3. Al-Mukhtasar: Tafsir Center for Quranic Studies (frei veröffentlicht über QuranEnc). Al-Jalalayn: klassisches Werk (15. Jh.).",
+  "journeysTitle": "Suren-Lernreisen",
+  "journeysShort": "Abschnitt für Abschnitt mit Tafsir",
+  "journeysDesc": "Lerne eine Sure Abschnitt für Abschnitt: lesen, den Kommentar eines geprüften Tafsir wörtlich lesen, Schlüsselwörter verstehen, nachdenken und dich prüfen. Abschnitte folgen den Seiten des Madina-Mushaf.",
+  "journeysStarted": "Begonnen",
+  "journeysSearch": "Sure suchen (Name oder Nummer)",
+  "journeySections": "{count} Abschnitte",
+  "@journeySections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeySection": "Abschnitt {n}",
+  "@journeySection": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journeySectionsTitle": "Abschnitte",
+  "journeyVerses": "Verse {from}–{to}",
+  "@journeyVerses": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyPage": "Seite {page}",
+  "@journeyPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyPages": "Seiten {from}–{to}",
+  "@journeyPages": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "journeySajda": "Niederwerfung bei Vers {verses}",
+  "@journeySajda": {
+    "placeholders": {
+      "verses": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyMetaSource": "Offenbarungsort, Verszahl, Seiten und Niederwerfungen aus den Metadaten der Quran-Ausgabe (Tanzil). Bei einzelnen Suren gibt es unter Gelehrten abweichende Angaben zum Offenbarungsort.",
+  "journeyKeywords": "Schlüsselwörter",
+  "journeyKeywordsNote": "Berechnet aus dem Korpus: Wörter, die hier oft und im übrigen Quran seltener vorkommen. Keine inhaltliche Deutung.",
+  "journeyStep1": "1 · Lesen",
+  "journeyStep2": "2 · Kontext aus dem Tafsir",
+  "journeyStep3": "3 · Nachdenken (privat)",
+  "journeyStep4": "4 · Prüfe dich",
+  "journeyTafsirFrom": "Wörtlich aus: {name} ({author})",
+  "@journeyTafsirFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyTafsirOn": "Zu Vers {key}",
+  "@journeyTafsirOn": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "reflectQ1": "Welcher Vers dieses Abschnitts spricht dich am meisten an – und warum?",
+  "reflectQ2": "Was verstehst du nach dem Tafsir anders als vorher?",
+  "reflectQ3": "Was möchtest du dir davon für deinen Alltag merken?",
+  "journeyQTranslation": "Welcher Vers hat diese Bedeutung?",
+  "journeyQNext": "Welcher Vers folgt?",
+  "journeyNoQuiz": "Für diesen Abschnitt gibt es nicht genug Verse für ein Quiz.",
+  "journeyMarkDone": "Abschnitt abschließen",
+  "journeyMarkUndone": "Als offen markieren",
+  "journeyReset": "Fortschritt dieser Sure zurücksetzen",
+  "examTitle": "Hifz-Prüfung",
+  "examCardDesc": "Versanfänge, Versenden, fehlende Wörter, Reihenfolge – für jede Sure",
+  "examDesc": "Wähle eine Sure oder einen Versbereich. Alle Fragen verwenden den geprüften Quran-Text wörtlich.",
+  "examSurah": "Sure",
+  "examRange": "Verse {from}–{to}",
+  "@examRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "examKinds": "Fragearten",
+  "examCount": "Anzahl Fragen",
+  "examStart": "Prüfung starten",
+  "examChange": "Neue Prüfung",
+  "examEmpty": "Für diese Auswahl lassen sich keine Fragen bilden. Wähle mehr Verse oder andere Fragearten.",
+  "examNote": "Falsch beantwortete Verse, die du im Hifz lernst, kommen heute zur Wiederholung.",
+  "examMistakes": "Fehler",
+  "examMistakesNote": "Tippe auf einen Vers, um ihn im Mushaf zu lesen.",
+  "examUndo": "Letzte Auswahl zurück",
+  "examQStart": "Wie beginnt der Vers, der so endet?",
+  "examQEnd": "Wie endet dieser Vers?",
+  "examQOrder": "Tippe die Verse in der richtigen Reihenfolge an.",
+  "examKindNext": "Nächster Vers",
+  "examKindSurah": "Welche Sure",
+  "examKindWord": "Fehlendes Wort",
+  "examKindStart": "Versanfang",
+  "examKindEnd": "Versende",
+  "examKindOrder": "Reihenfolge",
+  "challengeTitle": "Tägliche Challenge",
+  "challengeShort": "5 Fragen mit Quellen, jeden Tag neu",
+  "challengeDesc": "Fünf Fragen zu Quran, Hadith, Propheten und Quran-Arabisch. Jede Antwort nennt ihre Quelle. Falsche Antworten kommen an den nächsten Tagen wieder; der Schwierigkeitsgrad passt sich an.",
+  "challengeCatQuran": "Quran",
+  "challengeCatHadith": "Hadith",
+  "challengeCatProphets": "Propheten",
+  "challengeCatArabic": "Arabisch",
+  "challengeLevel": "Stufe {level}",
+  "@challengeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeQSurah": "Zu welcher Sure gehört dieser Vers?",
+  "challengeQCount": "Wie viele Verse hat die Sure {surah}?",
+  "@challengeQCount": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeQRev": "Wurde die Sure {surah} in Mekka oder in Medina offenbart (übliche Einteilung)?",
+  "@challengeQRev": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeQProphet": "Welcher Prophet wird in diesem Vers genannt?",
+  "challengeQProphetName": "Welcher Prophet ist das?",
+  "challengeQHadith": "In welcher Sammlung steht diese Überlieferung?",
+  "challengeWrongAgain": "Nicht ganz – diese Frage kommt in den nächsten Tagen wieder.",
+  "challengeSourceQuran": "Quran {key}",
+  "@challengeSourceQuran": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeSourceMeta": "Metadaten der Quran-Ausgabe (Tanzil)",
+  "challengeHadithEnglish": "Der Hadith-Text steht in der geprüften englischen Übersetzung; eine geprüfte Übersetzung in deine Sprache ist nicht gebündelt.",
+  "challengeDone": "{right} von {total} richtig",
+  "@challengeDone": {
+    "placeholders": {
+      "right": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeTomorrow": "Morgen gibt es neue Fragen.",
+  "challengeRetryNote": "{count} Fragen warten auf eine Wiederholung.",
+  "@challengeRetryNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeNoSeerah": "Fragen zur Sira (Prophetenbiografie) gibt es noch nicht: Dafür ist keine geprüfte Quelle gebündelt.",
+  "planTitle": "Mein Lernplan heute",
+  "planDesc": "SIRAJ sammelt alles Fällige aus Hifz, Wort-Lernkarten und Duas. Zuerst Vergessenes, dann am längsten Überfälliges – bis zu deinem Tagesziel. Der Rest wartet auf morgen.",
+  "planToday": "Heute",
+  "planReviews": "{count} Wiederholungen",
+  "@planReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planForgotten": "{count} vergessen",
+  "@planForgotten": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planOverdue": "{count} überfällig",
+  "@planOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planDueToday": "{count} heute fällig",
+  "@planDueToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planDeferred": "{count} weitere Wiederholungen sind auf morgen verschoben (Tagesziel).",
+  "@planDeferred": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planCapacity": "Tagesziel (Wiederholungen)",
+  "planChallengeOpen": "Noch offen",
+  "planChallengeDone": "Heute erledigt",
+  "planAdapt": "Anpassung an deine Ergebnisse",
+  "planRate": "In den letzten 14 Tagen waren {percent} % deiner Antworten richtig.",
+  "@planRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "planNoData": "Noch zu wenige Antworten für eine Auswertung (mindestens 10).",
+  "planNewWords": "Empfehlung: {count} neue Wörter pro Tag (weniger, wenn viel vergessen wird; mehr, wenn fast alles sitzt).",
+  "@planNewWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planAddWords": "{count} nächste häufige Wörter hinzufügen",
+  "@planAddWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planWeak": "Schwächen",
+  "planWeakCards": "{area}: {count} oft vergessene Karten",
+  "@planWeakCards": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planWeakHint": "Bereiche unter 70 % bekommen automatisch Vorrang, weil vergessene Karten zuerst kommen.",
+  "planPrivacy": "Alle Lerndaten bleiben auf diesem Gerät. Keine Ranglisten, kein Vergleich mit anderen.",
+  "studioTitle": "Audio-Lernstudio",
+  "studioShort": "Wiederholen, Tempo, eigene Aufnahme",
+  "studioDesc": "Höre einzelne Verse oder einen Bereich so oft du willst, im eigenen Tempo. Markiere Abschnitte zum Üben und nimm deine eigene Rezitation zum Vergleichen auf.",
+  "studioRepeat": "Jeder Vers",
+  "studioCycles": "Ganzer Bereich",
+  "studioSpeed": "Tempo",
+  "studioPlay": "Abspielen",
+  "studioStop": "Stopp",
+  "studioMark": "Markieren",
+  "studioNow": "Jetzt: {key}",
+  "@studioNow": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "studioAudioError": "Audio konnte nicht geladen werden (Internetverbindung nötig).",
+  "studioMoreVerses": "… und {count} weitere Verse",
+  "@studioMoreVerses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studioMarks": "Markierte Abschnitte",
+  "studioMarksEmpty": "Noch keine Markierungen. Wähle einen Bereich und tippe auf „Markieren“.",
+  "studioRecordTitle": "Eigene Rezitation",
+  "studioRecordDesc": "Nimm dich auf und höre dir die Aufnahme direkt nach dem Rezitator an. Die Aufnahme bleibt auf diesem Gerät.",
+  "studioRecordStart": "Aufnehmen ({surah}:{from}–{to})",
+  "@studioRecordStart": {
+    "placeholders": {
+      "surah": {
+        "type": "int"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "studioRecordStop": "Aufnahme beenden",
+  "studioNoPermission": "Kein Zugriff auf das Mikrofon. Erlaube ihn in den Einstellungen des Geräts.",
+  "studioPlayOwn": "Meine Aufnahme",
+  "studioCompare": "Vergleichen: erst Rezitator, dann ich",
+  "studioNoVerdict": "SIRAJ bewertet deine Rezitation nicht automatisch und gibt kein Tajweed-Urteil. Lass deine Rezitation von einer qualifizierten Lehrperson prüfen.",
+  "studioPrivacy": "Aufnahmen werden nicht hochgeladen. „Alle Daten löschen“ entfernt sie ebenfalls. Im Browser gelten sie nur bis zum Neuladen."
 }

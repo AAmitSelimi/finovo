@@ -2066,4 +2066,751 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get habitSugSadaqah => 'Dare sadaqa';
+
+  @override
+  String get previous => 'Precedente';
+
+  @override
+  String get showMore => 'Mostra altro';
+
+  @override
+  String get sourceLabel => 'Fonte';
+
+  @override
+  String get sectionQuranStudy => 'Studio del Corano';
+
+  @override
+  String get gNoun => 'Nome';
+
+  @override
+  String get gVerb => 'Verbo';
+
+  @override
+  String get gParticle => 'Particella';
+
+  @override
+  String get gProperNoun => 'Nome proprio';
+
+  @override
+  String get gAdjective => 'Aggettivo';
+
+  @override
+  String get gActiveParticiple => 'Participio attivo';
+
+  @override
+  String get gPassiveParticiple => 'Participio passivo';
+
+  @override
+  String get gVerbalNoun => 'Nome verbale (masdar)';
+
+  @override
+  String get gPronoun => 'Pronome';
+
+  @override
+  String get gDemonstrative => 'Dimostrativo';
+
+  @override
+  String get gRelative => 'Pronome relativo';
+
+  @override
+  String get gTimeAdverb => 'Avverbio di tempo';
+
+  @override
+  String get gPlaceAdverb => 'Avverbio di luogo';
+
+  @override
+  String get gInterrogative => 'Interrogativo';
+
+  @override
+  String get gPerfect => 'Perfetto (compiuto)';
+
+  @override
+  String get gImperfect => 'Imperfetto (incompiuto)';
+
+  @override
+  String get gImperative => 'Imperativo';
+
+  @override
+  String get gPassive => 'Passivo';
+
+  @override
+  String get gPerson1 => '1ª persona';
+
+  @override
+  String get gPerson2 => '2ª persona';
+
+  @override
+  String get gPerson3 => '3ª persona';
+
+  @override
+  String get gMasculine => 'maschile';
+
+  @override
+  String get gFeminine => 'femminile';
+
+  @override
+  String get gSingular => 'singolare';
+
+  @override
+  String get gDual => 'duale';
+
+  @override
+  String get gPlural => 'plurale';
+
+  @override
+  String get gNominative => 'nominativo';
+
+  @override
+  String get gAccusative => 'accusativo';
+
+  @override
+  String get gGenitive => 'genitivo';
+
+  @override
+  String get gDefinite => 'determinato (con al-)';
+
+  @override
+  String get gIndefinite => 'indeterminato';
+
+  @override
+  String get gPreposition => 'Preposizione';
+
+  @override
+  String get gConjunction => 'Congiunzione';
+
+  @override
+  String get gNegation => 'Negazione';
+
+  @override
+  String gVerbForm(String form) {
+    return 'Forma $form';
+  }
+
+  @override
+  String get wordStudyTitle => 'Arabo coranico';
+
+  @override
+  String get wordStudyShort => 'Parole, radici, grammatica, flashcard';
+
+  @override
+  String get wordStudyDesc =>
+      'Le parole più frequenti del Corano con radice, grammatica e tutti i versetti in cui compaiono. Aggiungile alle flashcard: tornano a intervalli crescenti, come nello hifz.';
+
+  @override
+  String get wordTitle => 'Parola';
+
+  @override
+  String get wordRoot => 'Radice';
+
+  @override
+  String get wordLemma => 'Lemma';
+
+  @override
+  String get wordAll => 'Tutte';
+
+  @override
+  String get wordCards => 'Flashcard delle parole';
+
+  @override
+  String get wordQuiz => 'Quiz di parole';
+
+  @override
+  String get wordQuizFromDeck => 'Dalle tue flashcard';
+
+  @override
+  String get wordQuizFromTop => 'Dalle 300 parole più frequenti';
+
+  @override
+  String get wordDeckAdd => 'Aggiungi alle flashcard';
+
+  @override
+  String get wordDeckRemove => 'Rimuovi dalle flashcard';
+
+  @override
+  String get wordDeckEmpty =>
+      'Ancora nessuna parola. Tocca l’icona della carta su una parola.';
+
+  @override
+  String get wordDeckEmptyShort => 'Ancora vuote';
+
+  @override
+  String get wordSearchHint => 'Parola araba o radice (es. صبر)';
+
+  @override
+  String get wordNoResults => 'Nessun risultato.';
+
+  @override
+  String get wordReviewPrompt =>
+      'Ricordi radice e forma? Leggi il versetto, poi scopri.';
+
+  @override
+  String get wordQRoot => 'A quale radice appartiene questa parola?';
+
+  @override
+  String get wordQPos => 'Che tipo di parola è?';
+
+  @override
+  String get wordQVerse =>
+      'In quale versetto compare questa parola? (traduzioni di versetti interi)';
+
+  @override
+  String get wordSourceNote =>
+      'Radici, lemmi e grammatica: Quranic Arabic Corpus (corpus.quran.com, GNU GPL), senza modifiche.';
+
+  @override
+  String get wordNoMeaningNote =>
+      'SIRAJ volutamente non mostra significati parola per parola: manca una fonte verificata. Il senso viene dalla traduzione verificata dell’intero versetto.';
+
+  @override
+  String wordOccurrences(int count) {
+    return '$count× nel Corano';
+  }
+
+  @override
+  String wordInVerses(int count) {
+    return 'in $count versetti';
+  }
+
+  @override
+  String rootSummary(int lemmas, int verses) {
+    return '$lemmas parole · in $verses versetti';
+  }
+
+  @override
+  String get ayahWordsTitle => 'Parole del versetto';
+
+  @override
+  String get ayahWordsUnaligned =>
+      'Il corpus divide questo versetto in modo leggermente diverso dal testo del Mushaf; le parole sono mostrate senza abbinamento.';
+
+  @override
+  String get topicsTitle => 'Temi del Corano';
+
+  @override
+  String get topicsShort => 'Pazienza, gratitudine, famiglia …';
+
+  @override
+  String get topicsDesc =>
+      'Trova versetti su un tema. Un tema è definito da parole arabe (es. pazienza = parole della radice ص ب ر); i versetti sono trovati tramite il Quranic Arabic Corpus, non scelti a mano.';
+
+  @override
+  String get topicsNotRuling =>
+      'Non è una fatwa né un parere giuridico: un singolo versetto non è un verdetto. Leggi il contesto e un tafsir e chiedi a una persona qualificata.';
+
+  @override
+  String get topicsRootSearch => 'Cerca una radice';
+
+  @override
+  String get topicsRootHint => 'Lettere della radice, es. رحم';
+
+  @override
+  String topicHow(String roots, int count) {
+    return 'Versetti con parole della radice $roots: $count versetti. Non ogni passo tratta il tema a fondo.';
+  }
+
+  @override
+  String get topicStudyWord => 'Studia questa parola';
+
+  @override
+  String get topicPatience => 'Pazienza';
+
+  @override
+  String get topicGratitude => 'Gratitudine';
+
+  @override
+  String get topicJustice => 'Giustizia';
+
+  @override
+  String get topicForgiveness => 'Perdono';
+
+  @override
+  String get topicFear => 'Paura e tristezza';
+
+  @override
+  String get topicFamily => 'Famiglia';
+
+  @override
+  String get topicMercy => 'Misericordia';
+
+  @override
+  String get topicRepentance => 'Pentimento (tawba)';
+
+  @override
+  String get topicTrust => 'Fiducia in Allah';
+
+  @override
+  String get topicTruthfulness => 'Sincerità';
+
+  @override
+  String get topicCharity => 'Carità (sadaqa)';
+
+  @override
+  String get topicRemembrance => 'Ricordo (dhikr)';
+
+  @override
+  String get topicPrayer => 'Preghiera';
+
+  @override
+  String get tafsirTitle => 'Tafsir';
+
+  @override
+  String get tafsirCompare => 'Apri il confronto dei tafsir';
+
+  @override
+  String get tafsirChoose => 'Edizioni affiancate';
+
+  @override
+  String get tafsirNoOwnLanguage =>
+      'Nessun tafsir verificato per la tua lingua; sono mostrate le lingue disponibili.';
+
+  @override
+  String get tafsirNone =>
+      'Questa edizione non ha una voce per questo versetto.';
+
+  @override
+  String tafsirGrouped(String key) {
+    return 'Voce comune dal versetto $key';
+  }
+
+  @override
+  String get tafsirNote =>
+      'I testi sono citati alla lettera e per intero, con opera e autore. SIRAJ non riassume, non valuta e non genera interpretazioni.';
+
+  @override
+  String get tafsirSourceLine =>
+      'Fonte: quran.com / QUL (tarteel.ai) tramite spa5k/tafsir_api v1.2.3. Al-Mukhtasar: Tafsir Center for Quranic Studies (pubblicato liberamente su QuranEnc). Al-Jalalayn: opera classica (XV sec.).';
+
+  @override
+  String get journeysTitle => 'Percorsi nelle sure';
+
+  @override
+  String get journeysShort => 'Sezione per sezione con tafsir';
+
+  @override
+  String get journeysDesc =>
+      'Impara una sura sezione per sezione: leggi, leggi alla lettera un tafsir verificato, comprendi le parole chiave, rifletti e verificati. Le sezioni seguono le pagine del Mushaf di Medina.';
+
+  @override
+  String get journeysStarted => 'Iniziati';
+
+  @override
+  String get journeysSearch => 'Cerca sura (nome o numero)';
+
+  @override
+  String journeySections(int count) {
+    return '$count sezioni';
+  }
+
+  @override
+  String journeySection(int n) {
+    return 'Sezione $n';
+  }
+
+  @override
+  String get journeySectionsTitle => 'Sezioni';
+
+  @override
+  String journeyVerses(int from, int to) {
+    return 'Versetti $from–$to';
+  }
+
+  @override
+  String journeyPage(int page) {
+    return 'Pagina $page';
+  }
+
+  @override
+  String journeyPages(int from, int to) {
+    return 'Pagine $from–$to';
+  }
+
+  @override
+  String journeySajda(String verses) {
+    return 'Prosternazione al versetto $verses';
+  }
+
+  @override
+  String get journeyMetaSource =>
+      'Luogo di rivelazione, numero di versetti, pagine e prosternazioni dai metadati dell’edizione (Tanzil). Per alcune sure gli studiosi divergono sul luogo.';
+
+  @override
+  String get journeyKeywords => 'Parole chiave';
+
+  @override
+  String get journeyKeywordsNote =>
+      'Calcolate dal corpus: parole frequenti qui e più rare nel resto del Corano. Nessuna interpretazione.';
+
+  @override
+  String get journeyStep1 => '1 · Leggi';
+
+  @override
+  String get journeyStep2 => '2 · Contesto dal tafsir';
+
+  @override
+  String get journeyStep3 => '3 · Rifletti (privato)';
+
+  @override
+  String get journeyStep4 => '4 · Verificati';
+
+  @override
+  String journeyTafsirFrom(String name, String author) {
+    return 'Alla lettera da: $name ($author)';
+  }
+
+  @override
+  String journeyTafsirOn(String key) {
+    return 'Sul versetto $key';
+  }
+
+  @override
+  String get reflectQ1 =>
+      'Quale versetto di questa sezione ti parla di più, e perché?';
+
+  @override
+  String get reflectQ2 => 'Cosa capisci diversamente dopo il tafsir?';
+
+  @override
+  String get reflectQ3 => 'Cosa vuoi ricordare per la tua vita quotidiana?';
+
+  @override
+  String get journeyQTranslation => 'Quale versetto ha questo significato?';
+
+  @override
+  String get journeyQNext => 'Quale versetto segue?';
+
+  @override
+  String get journeyNoQuiz => 'Versetti insufficienti per un quiz.';
+
+  @override
+  String get journeyMarkDone => 'Completa la sezione';
+
+  @override
+  String get journeyMarkUndone => 'Segna come aperta';
+
+  @override
+  String get journeyReset => 'Azzera i progressi di questa sura';
+
+  @override
+  String get examTitle => 'Esame di hifz';
+
+  @override
+  String get examCardDesc =>
+      'Inizi, finali, parole mancanti, ordine – per ogni sura';
+
+  @override
+  String get examDesc =>
+      'Scegli una sura o un intervallo di versetti. Tutte le domande usano alla lettera il testo verificato.';
+
+  @override
+  String get examSurah => 'Sura';
+
+  @override
+  String examRange(int from, int to) {
+    return 'Versetti $from–$to';
+  }
+
+  @override
+  String get examKinds => 'Tipi di domanda';
+
+  @override
+  String get examCount => 'Numero di domande';
+
+  @override
+  String get examStart => 'Inizia l’esame';
+
+  @override
+  String get examChange => 'Nuovo esame';
+
+  @override
+  String get examEmpty =>
+      'Impossibile creare domande. Scegli più versetti o altri tipi.';
+
+  @override
+  String get examNote =>
+      'I versetti sbagliati che memorizzi nello hifz tornano oggi in ripasso.';
+
+  @override
+  String get examMistakes => 'Errori';
+
+  @override
+  String get examMistakesNote => 'Tocca un versetto per leggerlo nel Mushaf.';
+
+  @override
+  String get examUndo => 'Annulla l’ultima scelta';
+
+  @override
+  String get examQStart => 'Come inizia il versetto che finisce così?';
+
+  @override
+  String get examQEnd => 'Come finisce questo versetto?';
+
+  @override
+  String get examQOrder => 'Tocca i versetti nell’ordine giusto.';
+
+  @override
+  String get examKindNext => 'Versetto successivo';
+
+  @override
+  String get examKindSurah => 'Quale sura';
+
+  @override
+  String get examKindWord => 'Parola mancante';
+
+  @override
+  String get examKindStart => 'Inizio del versetto';
+
+  @override
+  String get examKindEnd => 'Fine del versetto';
+
+  @override
+  String get examKindOrder => 'Ordine';
+
+  @override
+  String get challengeTitle => 'Sfida quotidiana';
+
+  @override
+  String get challengeShort => '5 domande con fonti, ogni giorno';
+
+  @override
+  String get challengeDesc =>
+      'Cinque domande su Corano, hadith, profeti e arabo coranico. Ogni risposta indica la fonte. Gli errori tornano nei giorni seguenti; la difficoltà si adatta.';
+
+  @override
+  String get challengeCatQuran => 'Corano';
+
+  @override
+  String get challengeCatHadith => 'Hadith';
+
+  @override
+  String get challengeCatProphets => 'Profeti';
+
+  @override
+  String get challengeCatArabic => 'Arabo';
+
+  @override
+  String challengeLevel(int level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String get challengeQSurah => 'Da quale sura è questo versetto?';
+
+  @override
+  String challengeQCount(String surah) {
+    return 'Quanti versetti ha la sura $surah?';
+  }
+
+  @override
+  String challengeQRev(String surah) {
+    return 'La sura $surah è meccana o medinese (classificazione comune)?';
+  }
+
+  @override
+  String get challengeQProphet =>
+      'Quale profeta è nominato in questo versetto?';
+
+  @override
+  String get challengeQProphetName => 'Quale profeta è?';
+
+  @override
+  String get challengeQHadith =>
+      'In quale raccolta si trova questa narrazione?';
+
+  @override
+  String get challengeWrongAgain =>
+      'Non proprio – questa domanda tornerà nei prossimi giorni.';
+
+  @override
+  String challengeSourceQuran(String key) {
+    return 'Corano $key';
+  }
+
+  @override
+  String get challengeSourceMeta =>
+      'Metadati dell’edizione del Corano (Tanzil)';
+
+  @override
+  String get challengeHadithEnglish =>
+      'Il testo dell’hadith è nella traduzione inglese verificata; non c’è una traduzione verificata nella tua lingua.';
+
+  @override
+  String challengeDone(int right, int total) {
+    return '$right su $total corrette';
+  }
+
+  @override
+  String get challengeTomorrow => 'Domani nuove domande.';
+
+  @override
+  String challengeRetryNote(int count) {
+    return '$count domande in attesa di essere riproposte.';
+  }
+
+  @override
+  String get challengeNoSeerah =>
+      'Non ci sono ancora domande sulla Sira: manca una fonte verificata.';
+
+  @override
+  String get planTitle => 'Il mio piano di oggi';
+
+  @override
+  String get planDesc =>
+      'SIRAJ raccoglie tutto ciò che è da ripassare da hifz, flashcard e duʿā. Prima il dimenticato, poi il più in ritardo – fino al tuo obiettivo. Il resto aspetta domani.';
+
+  @override
+  String get planToday => 'Oggi';
+
+  @override
+  String planReviews(int count) {
+    return '$count ripassi';
+  }
+
+  @override
+  String planForgotten(int count) {
+    return '$count dimenticate';
+  }
+
+  @override
+  String planOverdue(int count) {
+    return '$count in ritardo';
+  }
+
+  @override
+  String planDueToday(int count) {
+    return '$count per oggi';
+  }
+
+  @override
+  String planDeferred(int count) {
+    return 'Altri $count ripassi sono spostati a domani.';
+  }
+
+  @override
+  String get planCapacity => 'Obiettivo giornaliero (ripassi)';
+
+  @override
+  String get planChallengeOpen => 'Ancora aperta';
+
+  @override
+  String get planChallengeDone => 'Completata oggi';
+
+  @override
+  String get planAdapt => 'Adattamento ai risultati';
+
+  @override
+  String planRate(int percent) {
+    return 'Negli ultimi 14 giorni il $percent % delle risposte era corretto.';
+  }
+
+  @override
+  String get planNoData =>
+      'Ancora poche risposte per una valutazione (almeno 10).';
+
+  @override
+  String planNewWords(int count) {
+    return 'Consiglio: $count parole nuove al giorno (meno se dimentichi molto, di più se quasi tutto resta).';
+  }
+
+  @override
+  String planAddWords(int count) {
+    return 'Aggiungi le prossime $count parole';
+  }
+
+  @override
+  String get planWeak => 'Punti deboli';
+
+  @override
+  String planWeakCards(String area, int count) {
+    return '$area: $count carte spesso dimenticate';
+  }
+
+  @override
+  String get planWeakHint =>
+      'Le aree sotto il 70 % hanno automaticamente la priorità.';
+
+  @override
+  String get planPrivacy =>
+      'Tutti i dati restano su questo dispositivo. Nessuna classifica, nessun confronto.';
+
+  @override
+  String get studioTitle => 'Studio audio';
+
+  @override
+  String get studioShort => 'Ripeti, velocità, registrazione';
+
+  @override
+  String get studioDesc =>
+      'Ascolta versetti singoli o un intervallo quante volte vuoi, al tuo ritmo. Segna sezioni e registra la tua recitazione per confrontarla.';
+
+  @override
+  String get studioRepeat => 'Ogni versetto';
+
+  @override
+  String get studioCycles => 'Intero intervallo';
+
+  @override
+  String get studioSpeed => 'Velocità';
+
+  @override
+  String get studioPlay => 'Riproduci';
+
+  @override
+  String get studioStop => 'Stop';
+
+  @override
+  String get studioMark => 'Segna';
+
+  @override
+  String studioNow(String key) {
+    return 'Ora: $key';
+  }
+
+  @override
+  String get studioAudioError =>
+      'Impossibile caricare l’audio (serve Internet).';
+
+  @override
+  String studioMoreVerses(int count) {
+    return '… e altri $count versetti';
+  }
+
+  @override
+  String get studioMarks => 'Sezioni segnate';
+
+  @override
+  String get studioMarksEmpty =>
+      'Nessun segno. Scegli un intervallo e tocca “Segna”.';
+
+  @override
+  String get studioRecordTitle => 'La tua recitazione';
+
+  @override
+  String get studioRecordDesc =>
+      'Registrati e ascoltati subito dopo il recitatore. La registrazione resta su questo dispositivo.';
+
+  @override
+  String studioRecordStart(int surah, int from, int to) {
+    return 'Registra ($surah:$from–$to)';
+  }
+
+  @override
+  String get studioRecordStop => 'Ferma la registrazione';
+
+  @override
+  String get studioNoPermission =>
+      'Nessun accesso al microfono. Consentilo nelle impostazioni.';
+
+  @override
+  String get studioPlayOwn => 'La mia registrazione';
+
+  @override
+  String get studioCompare => 'Confronta: prima il recitatore, poi io';
+
+  @override
+  String get studioNoVerdict =>
+      'SIRAJ non valuta automaticamente la recitazione né dà giudizi di tajwīd. Falla verificare da un insegnante qualificato.';
+
+  @override
+  String get studioPrivacy =>
+      'Le registrazioni non vengono mai caricate. “Elimina tutti i dati” le rimuove. Nel browser durano fino al ricaricamento.';
 }

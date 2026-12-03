@@ -2041,4 +2041,740 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get habitSugSadaqah => 'إخراج صدقة';
+
+  @override
+  String get previous => 'السابق';
+
+  @override
+  String get showMore => 'عرض المزيد';
+
+  @override
+  String get sourceLabel => 'المصدر';
+
+  @override
+  String get sectionQuranStudy => 'دراسة القرآن';
+
+  @override
+  String get gNoun => 'اسم';
+
+  @override
+  String get gVerb => 'فعل';
+
+  @override
+  String get gParticle => 'حرف';
+
+  @override
+  String get gProperNoun => 'علم';
+
+  @override
+  String get gAdjective => 'صفة';
+
+  @override
+  String get gActiveParticiple => 'اسم فاعل';
+
+  @override
+  String get gPassiveParticiple => 'اسم مفعول';
+
+  @override
+  String get gVerbalNoun => 'مصدر';
+
+  @override
+  String get gPronoun => 'ضمير';
+
+  @override
+  String get gDemonstrative => 'اسم إشارة';
+
+  @override
+  String get gRelative => 'اسم موصول';
+
+  @override
+  String get gTimeAdverb => 'ظرف زمان';
+
+  @override
+  String get gPlaceAdverb => 'ظرف مكان';
+
+  @override
+  String get gInterrogative => 'اسم استفهام';
+
+  @override
+  String get gPerfect => 'ماضٍ';
+
+  @override
+  String get gImperfect => 'مضارع';
+
+  @override
+  String get gImperative => 'أمر';
+
+  @override
+  String get gPassive => 'مبني للمجهول';
+
+  @override
+  String get gPerson1 => 'متكلم';
+
+  @override
+  String get gPerson2 => 'مخاطب';
+
+  @override
+  String get gPerson3 => 'غائب';
+
+  @override
+  String get gMasculine => 'مذكر';
+
+  @override
+  String get gFeminine => 'مؤنث';
+
+  @override
+  String get gSingular => 'مفرد';
+
+  @override
+  String get gDual => 'مثنى';
+
+  @override
+  String get gPlural => 'جمع';
+
+  @override
+  String get gNominative => 'مرفوع';
+
+  @override
+  String get gAccusative => 'منصوب';
+
+  @override
+  String get gGenitive => 'مجرور';
+
+  @override
+  String get gDefinite => 'معرّف بأل';
+
+  @override
+  String get gIndefinite => 'نكرة';
+
+  @override
+  String get gPreposition => 'حرف جر';
+
+  @override
+  String get gConjunction => 'حرف عطف';
+
+  @override
+  String get gNegation => 'حرف نفي';
+
+  @override
+  String gVerbForm(String form) {
+    return 'الوزن $form';
+  }
+
+  @override
+  String get wordStudyTitle => 'عربية القرآن';
+
+  @override
+  String get wordStudyShort => 'كلمات وجذور وإعراب وبطاقات';
+
+  @override
+  String get wordStudyDesc =>
+      'أكثر كلمات القرآن ورودًا مع الجذر والإعراب وكل الآيات التي وردت فيها. أضف الكلمات إلى بطاقاتك لتُراجعها على فترات متزايدة كالحفظ.';
+
+  @override
+  String get wordTitle => 'كلمة';
+
+  @override
+  String get wordRoot => 'الجذر';
+
+  @override
+  String get wordLemma => 'الأصل (اللمة)';
+
+  @override
+  String get wordAll => 'الكل';
+
+  @override
+  String get wordCards => 'بطاقات الكلمات';
+
+  @override
+  String get wordQuiz => 'اختبار الكلمات';
+
+  @override
+  String get wordQuizFromDeck => 'من بطاقاتك';
+
+  @override
+  String get wordQuizFromTop => 'من أكثر 300 كلمة';
+
+  @override
+  String get wordDeckAdd => 'أضف إلى البطاقات';
+
+  @override
+  String get wordDeckRemove => 'احذف من البطاقات';
+
+  @override
+  String get wordDeckEmpty => 'لا توجد كلمات بعد. اضغط رمز البطاقة عند كلمة.';
+
+  @override
+  String get wordDeckEmptyShort => 'فارغة بعد';
+
+  @override
+  String get wordSearchHint => 'كلمة عربية أو جذر (مثل صبر)';
+
+  @override
+  String get wordNoResults => 'لا نتائج.';
+
+  @override
+  String get wordReviewPrompt => 'هل تتذكر الجذر والصيغة؟ اقرأ الآية ثم اكشف.';
+
+  @override
+  String get wordQRoot => 'إلى أي جذر تنتمي هذه الكلمة؟';
+
+  @override
+  String get wordQPos => 'ما نوع هذه الكلمة؟';
+
+  @override
+  String get wordQVerse => 'في أي آية وردت هذه الكلمة؟ (ترجمات الآيات كاملة)';
+
+  @override
+  String get wordSourceNote =>
+      'الجذور والأصول والإعراب: المدونة اللغوية للقرآن (corpus.quran.com، رخصة GNU GPL) دون تعديل.';
+
+  @override
+  String get wordNoMeaningNote =>
+      'لا يعرض سراج معاني الكلمات منفردة عمدًا لعدم توفر مصدر موثق لكل اللغات؛ يُفهم المعنى من ترجمة الآية كاملة.';
+
+  @override
+  String wordOccurrences(int count) {
+    return '$count مرة في القرآن';
+  }
+
+  @override
+  String wordInVerses(int count) {
+    return 'في $count آية';
+  }
+
+  @override
+  String rootSummary(int lemmas, int verses) {
+    return '$lemmas كلمات · في $verses آية';
+  }
+
+  @override
+  String get ayahWordsTitle => 'كلمات الآية';
+
+  @override
+  String get ayahWordsUnaligned =>
+      'تقسيم المدونة لهذه الآية يختلف قليلًا عن نص المصحف، لذا تُعرض الكلمات دون مطابقة.';
+
+  @override
+  String get topicsTitle => 'موضوعات القرآن';
+
+  @override
+  String get topicsShort => 'الصبر، الشكر، الأسرة …';
+
+  @override
+  String get topicsDesc =>
+      'ابحث عن آيات في موضوع. يُعرَّف الموضوع بكلمات عربية (مثل الصبر = كلمات جذر ص ب ر)، وتُستخرج الآيات من المدونة اللغوية لا باختيار يدوي.';
+
+  @override
+  String get topicsNotRuling =>
+      'ليست فتوى ولا حكمًا شرعيًا: الآية وحدها ليست حكمًا. اقرأ السياق والتفسير واسأل أهل العلم.';
+
+  @override
+  String get topicsRootSearch => 'ابحث عن جذر';
+
+  @override
+  String get topicsRootHint => 'حروف الجذر، مثل رحم';
+
+  @override
+  String topicHow(String roots, int count) {
+    return 'آيات فيها كلمات من الجذر $roots: $count آية. ليست كل آية تتناول الموضوع بتفصيل.';
+  }
+
+  @override
+  String get topicStudyWord => 'ادرس هذه الكلمة';
+
+  @override
+  String get topicPatience => 'الصبر';
+
+  @override
+  String get topicGratitude => 'الشكر';
+
+  @override
+  String get topicJustice => 'العدل';
+
+  @override
+  String get topicForgiveness => 'المغفرة والعفو';
+
+  @override
+  String get topicFear => 'الخوف والحزن';
+
+  @override
+  String get topicFamily => 'الأسرة';
+
+  @override
+  String get topicMercy => 'الرحمة';
+
+  @override
+  String get topicRepentance => 'التوبة';
+
+  @override
+  String get topicTrust => 'التوكل';
+
+  @override
+  String get topicTruthfulness => 'الصدق';
+
+  @override
+  String get topicCharity => 'الصدقة';
+
+  @override
+  String get topicRemembrance => 'الذكر';
+
+  @override
+  String get topicPrayer => 'الصلاة';
+
+  @override
+  String get tafsirTitle => 'التفسير';
+
+  @override
+  String get tafsirCompare => 'افتح مقارنة التفاسير';
+
+  @override
+  String get tafsirChoose => 'تفاسير جنبًا إلى جنب';
+
+  @override
+  String get tafsirNoOwnLanguage =>
+      'لا يوجد تفسير موثق بلغتك؛ تُعرض اللغات المتاحة.';
+
+  @override
+  String get tafsirNone => 'لا يوجد في هذا التفسير تعليق على هذه الآية.';
+
+  @override
+  String tafsirGrouped(String key) {
+    return 'تعليق مشترك يبدأ من الآية $key';
+  }
+
+  @override
+  String get tafsirNote =>
+      'النصوص منقولة حرفيًا وكاملة مع اسم الكتاب والمؤلف. لا يلخص سراج ولا يُقيّم ولا يُنشئ تفسيرًا.';
+
+  @override
+  String get tafsirSourceLine =>
+      'المصدر: quran.com / QUL عبر spa5k/tafsir_api v1.2.3. المختصر: مركز تفسير للدراسات القرآنية (منشور مجانًا عبر QuranEnc). الجلالين: كتاب تراثي (القرن التاسع الهجري).';
+
+  @override
+  String get journeysTitle => 'رحلات مع السور';
+
+  @override
+  String get journeysShort => 'مقطعًا مقطعًا مع التفسير';
+
+  @override
+  String get journeysDesc =>
+      'تعلّم سورة مقطعًا مقطعًا: اقرأ، ثم اقرأ تفسيرًا موثقًا بنصه، وافهم الكلمات المفتاحية، وتدبر واختبر نفسك. المقاطع تتبع صفحات مصحف المدينة.';
+
+  @override
+  String get journeysStarted => 'بدأت';
+
+  @override
+  String get journeysSearch => 'ابحث عن سورة (اسم أو رقم)';
+
+  @override
+  String journeySections(int count) {
+    return '$count مقاطع';
+  }
+
+  @override
+  String journeySection(int n) {
+    return 'المقطع $n';
+  }
+
+  @override
+  String get journeySectionsTitle => 'المقاطع';
+
+  @override
+  String journeyVerses(int from, int to) {
+    return 'الآيات $from–$to';
+  }
+
+  @override
+  String journeyPage(int page) {
+    return 'صفحة $page';
+  }
+
+  @override
+  String journeyPages(int from, int to) {
+    return 'الصفحات $from–$to';
+  }
+
+  @override
+  String journeySajda(String verses) {
+    return 'سجدة تلاوة عند الآية $verses';
+  }
+
+  @override
+  String get journeyMetaSource =>
+      'مكان النزول وعدد الآيات والصفحات والسجدات من بيانات المصحف (تنزيل). في بعض السور خلاف بين العلماء في مكان النزول.';
+
+  @override
+  String get journeyKeywords => 'كلمات مفتاحية';
+
+  @override
+  String get journeyKeywordsNote =>
+      'محسوبة من المدونة: كلمات تتكرر هنا وتقل في بقية القرآن، دون تفسير.';
+
+  @override
+  String get journeyStep1 => '١ · اقرأ';
+
+  @override
+  String get journeyStep2 => '٢ · السياق من التفسير';
+
+  @override
+  String get journeyStep3 => '٣ · تدبر (خاص)';
+
+  @override
+  String get journeyStep4 => '٤ · اختبر نفسك';
+
+  @override
+  String journeyTafsirFrom(String name, String author) {
+    return 'منقول حرفيًا من: $name ($author)';
+  }
+
+  @override
+  String journeyTafsirOn(String key) {
+    return 'على الآية $key';
+  }
+
+  @override
+  String get reflectQ1 => 'أي آية في هذا المقطع أثرت فيك أكثر، ولماذا؟';
+
+  @override
+  String get reflectQ2 => 'ما الذي فهمته بشكل مختلف بعد التفسير؟';
+
+  @override
+  String get reflectQ3 => 'ماذا تريد أن تحفظ منه لحياتك اليومية؟';
+
+  @override
+  String get journeyQTranslation => 'أي آية لها هذا المعنى؟';
+
+  @override
+  String get journeyQNext => 'ما الآية التالية؟';
+
+  @override
+  String get journeyNoQuiz => 'لا توجد آيات كافية لاختبار في هذا المقطع.';
+
+  @override
+  String get journeyMarkDone => 'إتمام المقطع';
+
+  @override
+  String get journeyMarkUndone => 'تعليم كغير مكتمل';
+
+  @override
+  String get journeyReset => 'إعادة ضبط تقدم هذه السورة';
+
+  @override
+  String get examTitle => 'اختبار الحفظ';
+
+  @override
+  String get examCardDesc =>
+      'بدايات الآيات ونهاياتها والكلمات الناقصة والترتيب لأي سورة';
+
+  @override
+  String get examDesc =>
+      'اختر سورة أو نطاق آيات. كل الأسئلة تستخدم النص القرآني الموثق حرفيًا.';
+
+  @override
+  String get examSurah => 'السورة';
+
+  @override
+  String examRange(int from, int to) {
+    return 'الآيات $from–$to';
+  }
+
+  @override
+  String get examKinds => 'أنواع الأسئلة';
+
+  @override
+  String get examCount => 'عدد الأسئلة';
+
+  @override
+  String get examStart => 'ابدأ الاختبار';
+
+  @override
+  String get examChange => 'اختبار جديد';
+
+  @override
+  String get examEmpty =>
+      'لا يمكن تكوين أسئلة لهذا الاختيار. اختر آيات أكثر أو أنواعًا أخرى.';
+
+  @override
+  String get examNote =>
+      'الآيات التي أخطأت فيها وهي ضمن حفظك تعود للمراجعة اليوم.';
+
+  @override
+  String get examMistakes => 'الأخطاء';
+
+  @override
+  String get examMistakesNote => 'اضغط على آية لقراءتها في المصحف.';
+
+  @override
+  String get examUndo => 'تراجع عن آخر اختيار';
+
+  @override
+  String get examQStart => 'كيف تبدأ الآية التي تنتهي هكذا؟';
+
+  @override
+  String get examQEnd => 'كيف تنتهي هذه الآية؟';
+
+  @override
+  String get examQOrder => 'اضغط الآيات بالترتيب الصحيح.';
+
+  @override
+  String get examKindNext => 'الآية التالية';
+
+  @override
+  String get examKindSurah => 'أي سورة';
+
+  @override
+  String get examKindWord => 'الكلمة الناقصة';
+
+  @override
+  String get examKindStart => 'بداية الآية';
+
+  @override
+  String get examKindEnd => 'نهاية الآية';
+
+  @override
+  String get examKindOrder => 'الترتيب';
+
+  @override
+  String get challengeTitle => 'التحدي اليومي';
+
+  @override
+  String get challengeShort => '5 أسئلة بمصادرها كل يوم';
+
+  @override
+  String get challengeDesc =>
+      'خمسة أسئلة في القرآن والحديث والأنبياء وعربية القرآن، ولكل إجابة مصدرها. الأخطاء تعود في الأيام التالية، والصعوبة تتكيف.';
+
+  @override
+  String get challengeCatQuran => 'القرآن';
+
+  @override
+  String get challengeCatHadith => 'الحديث';
+
+  @override
+  String get challengeCatProphets => 'الأنبياء';
+
+  @override
+  String get challengeCatArabic => 'العربية';
+
+  @override
+  String challengeLevel(int level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String get challengeQSurah => 'من أي سورة هذه الآية؟';
+
+  @override
+  String challengeQCount(String surah) {
+    return 'كم عدد آيات سورة $surah؟';
+  }
+
+  @override
+  String challengeQRev(String surah) {
+    return 'هل سورة $surah مكية أم مدنية (التصنيف الشائع)؟';
+  }
+
+  @override
+  String get challengeQProphet => 'أي نبي ذُكر في هذه الآية؟';
+
+  @override
+  String get challengeQProphetName => 'من هذا النبي؟';
+
+  @override
+  String get challengeQHadith => 'في أي كتاب هذه الرواية؟';
+
+  @override
+  String get challengeWrongAgain =>
+      'ليست صحيحة – سيعود هذا السؤال في الأيام القادمة.';
+
+  @override
+  String challengeSourceQuran(String key) {
+    return 'القرآن $key';
+  }
+
+  @override
+  String get challengeSourceMeta => 'بيانات المصحف (تنزيل)';
+
+  @override
+  String get challengeHadithEnglish => 'نص الحديث بالترجمة الإنجليزية الموثقة.';
+
+  @override
+  String challengeDone(int right, int total) {
+    return '$right من $total صحيحة';
+  }
+
+  @override
+  String get challengeTomorrow => 'أسئلة جديدة غدًا.';
+
+  @override
+  String challengeRetryNote(int count) {
+    return '$count أسئلة تنتظر الإعادة.';
+  }
+
+  @override
+  String get challengeNoSeerah =>
+      'لا توجد أسئلة في السيرة بعد لعدم توفر مصدر موثق.';
+
+  @override
+  String get planTitle => 'خطتي اليوم';
+
+  @override
+  String get planDesc =>
+      'يجمع سراج كل المستحق من الحفظ وبطاقات الكلمات والأدعية: المنسي أولًا ثم الأكثر تأخرًا، حتى هدفك اليومي، والباقي للغد.';
+
+  @override
+  String get planToday => 'اليوم';
+
+  @override
+  String planReviews(int count) {
+    return '$count مراجعات';
+  }
+
+  @override
+  String planForgotten(int count) {
+    return '$count منسية';
+  }
+
+  @override
+  String planOverdue(int count) {
+    return '$count متأخرة';
+  }
+
+  @override
+  String planDueToday(int count) {
+    return '$count مستحقة اليوم';
+  }
+
+  @override
+  String planDeferred(int count) {
+    return 'تم تأجيل $count مراجعة إلى الغد (الهدف اليومي).';
+  }
+
+  @override
+  String get planCapacity => 'الهدف اليومي (مراجعات)';
+
+  @override
+  String get planChallengeOpen => 'لم يكتمل بعد';
+
+  @override
+  String get planChallengeDone => 'أُنجز اليوم';
+
+  @override
+  String get planAdapt => 'التكيف مع نتائجك';
+
+  @override
+  String planRate(int percent) {
+    return 'في آخر 14 يومًا كانت $percent٪ من إجاباتك صحيحة.';
+  }
+
+  @override
+  String get planNoData => 'لا توجد إجابات كافية للتقييم بعد (10 على الأقل).';
+
+  @override
+  String planNewWords(int count) {
+    return 'التوصية: $count كلمات جديدة يوميًا (أقل عند كثرة النسيان، وأكثر عند الإتقان).';
+  }
+
+  @override
+  String planAddWords(int count) {
+    return 'أضف $count كلمات شائعة تالية';
+  }
+
+  @override
+  String get planWeak => 'نقاط الضعف';
+
+  @override
+  String planWeakCards(String area, int count) {
+    return '$area: $count بطاقات تُنسى كثيرًا';
+  }
+
+  @override
+  String get planWeakHint =>
+      'المجالات دون 70٪ تأخذ الأولوية تلقائيًا لأن المنسي يأتي أولًا.';
+
+  @override
+  String get planPrivacy =>
+      'كل بيانات التعلم تبقى على هذا الجهاز. لا ترتيب ولا مقارنة بالآخرين.';
+
+  @override
+  String get studioTitle => 'استوديو التلاوة';
+
+  @override
+  String get studioShort => 'تكرار وسرعة وتسجيل صوتك';
+
+  @override
+  String get studioDesc =>
+      'استمع إلى آية أو نطاق بقدر ما تشاء وبسرعتك، وعلّم مقاطع للتمرين وسجّل تلاوتك للمقارنة.';
+
+  @override
+  String get studioRepeat => 'كل آية';
+
+  @override
+  String get studioCycles => 'النطاق كله';
+
+  @override
+  String get studioSpeed => 'السرعة';
+
+  @override
+  String get studioPlay => 'تشغيل';
+
+  @override
+  String get studioStop => 'إيقاف';
+
+  @override
+  String get studioMark => 'علّم';
+
+  @override
+  String studioNow(String key) {
+    return 'الآن: $key';
+  }
+
+  @override
+  String get studioAudioError => 'تعذر تحميل الصوت (يلزم اتصال بالإنترنت).';
+
+  @override
+  String studioMoreVerses(int count) {
+    return '… و$count آيات أخرى';
+  }
+
+  @override
+  String get studioMarks => 'المقاطع المعلّمة';
+
+  @override
+  String get studioMarksEmpty =>
+      'لا توجد علامات بعد. اختر نطاقًا واضغط «علّم».';
+
+  @override
+  String get studioRecordTitle => 'تلاوتك';
+
+  @override
+  String get studioRecordDesc =>
+      'سجّل تلاوتك واستمع إليها بعد القارئ مباشرة. يبقى التسجيل على هذا الجهاز.';
+
+  @override
+  String studioRecordStart(int surah, int from, int to) {
+    return 'سجّل ($surah:$from–$to)';
+  }
+
+  @override
+  String get studioRecordStop => 'إنهاء التسجيل';
+
+  @override
+  String get studioNoPermission =>
+      'لا يوجد إذن للميكروفون. اسمح به من إعدادات الجهاز.';
+
+  @override
+  String get studioPlayOwn => 'تسجيلي';
+
+  @override
+  String get studioCompare => 'قارن: القارئ ثم أنا';
+
+  @override
+  String get studioNoVerdict =>
+      'لا يقيّم سراج تلاوتك آليًا ولا يحكم على التجويد. اعرض تلاوتك على معلم مؤهل.';
+
+  @override
+  String get studioPrivacy =>
+      'لا تُرفع التسجيلات أبدًا، ويحذفها «حذف كل البيانات» أيضًا. في المتصفح تبقى حتى إعادة التحميل فقط.';
 }

@@ -16,6 +16,21 @@ import '../prayer/data/prayer_providers.dart';
 import '../profile/profile_providers.dart';
 import '../quran/data/quran_user_state.dart';
 import '../tasbih/tasbih_controller.dart';
+import '../hifz/hifz_state.dart';
+import '../learn/dua_memo.dart';
+import '../personal/habits.dart';
+import '../personal/personal_records.dart';
+import '../prayer/tracker/prayer_log.dart';
+import '../quran/khatm/khatm_plan.dart';
+import '../quran/tools/ayah_notes.dart';
+import '../study/audio_studio.dart';
+import '../study/daily_challenge.dart';
+import '../study/journey.dart';
+import '../study/learning_plan.dart';
+import '../study/study_state.dart';
+import '../study/tafsir.dart';
+import '../ramadan/ramadan_state.dart';
+import '../content/learn_state.dart';
 
 /// GDPR: what is stored, export (Art. 20) and deletion (Art. 17).
 class PrivacyScreen extends ConsumerWidget {
@@ -75,7 +90,27 @@ class PrivacyScreen extends ConsumerWidget {
     );
     if (ok != true) return;
     await deleteAllLocalData(ref.read(sharedPrefsProvider));
+    await deleteAllRecordings();
     ref
+      ..invalidate(hifzProvider)
+      ..invalidate(hifzHideModeProvider)
+      ..invalidate(khatmProvider)
+      ..invalidate(ayahNotesProvider)
+      ..invalidate(prayerLogProvider)
+      ..invalidate(journalProvider)
+      ..invalidate(debtsProvider)
+      ..invalidate(sadaqahProvider)
+      ..invalidate(habitsProvider)
+      ..invalidate(duaMemoProvider)
+      ..invalidate(wordDeckProvider)
+      ..invalidate(studyLogProvider)
+      ..invalidate(studyCapacityProvider)
+      ..invalidate(challengeProvider)
+      ..invalidate(journeysProvider)
+      ..invalidate(tafsirSelectionProvider)
+      ..invalidate(studioProvider)
+      ..invalidate(ramadanProvider)
+      ..invalidate(learnProvider)
       ..invalidate(themeSettingsProvider)
       ..invalidate(localeProvider)
       ..invalidate(profileNameProvider)

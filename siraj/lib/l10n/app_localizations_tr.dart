@@ -2042,4 +2042,747 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get habitSugSadaqah => 'Sadaka ver';
+
+  @override
+  String get previous => 'Önceki';
+
+  @override
+  String get showMore => 'Daha fazla göster';
+
+  @override
+  String get sourceLabel => 'Kaynak';
+
+  @override
+  String get sectionQuranStudy => 'Kur’an çalışması';
+
+  @override
+  String get gNoun => 'İsim';
+
+  @override
+  String get gVerb => 'Fiil';
+
+  @override
+  String get gParticle => 'Edat';
+
+  @override
+  String get gProperNoun => 'Özel isim';
+
+  @override
+  String get gAdjective => 'Sıfat';
+
+  @override
+  String get gActiveParticiple => 'İsm-i fâil';
+
+  @override
+  String get gPassiveParticiple => 'İsm-i mef‘ûl';
+
+  @override
+  String get gVerbalNoun => 'Mastar';
+
+  @override
+  String get gPronoun => 'Zamir';
+
+  @override
+  String get gDemonstrative => 'İşaret ismi';
+
+  @override
+  String get gRelative => 'İsm-i mevsûl';
+
+  @override
+  String get gTimeAdverb => 'Zaman zarfı';
+
+  @override
+  String get gPlaceAdverb => 'Mekân zarfı';
+
+  @override
+  String get gInterrogative => 'Soru ismi';
+
+  @override
+  String get gPerfect => 'Mâzi (geçmiş)';
+
+  @override
+  String get gImperfect => 'Muzâri';
+
+  @override
+  String get gImperative => 'Emir';
+
+  @override
+  String get gPassive => 'Edilgen';
+
+  @override
+  String get gPerson1 => '1. şahıs';
+
+  @override
+  String get gPerson2 => '2. şahıs';
+
+  @override
+  String get gPerson3 => '3. şahıs';
+
+  @override
+  String get gMasculine => 'eril';
+
+  @override
+  String get gFeminine => 'dişil';
+
+  @override
+  String get gSingular => 'tekil';
+
+  @override
+  String get gDual => 'tesniye';
+
+  @override
+  String get gPlural => 'çoğul';
+
+  @override
+  String get gNominative => 'merfû';
+
+  @override
+  String get gAccusative => 'mansûb';
+
+  @override
+  String get gGenitive => 'mecrûr';
+
+  @override
+  String get gDefinite => 'belirli (el- ile)';
+
+  @override
+  String get gIndefinite => 'belirsiz';
+
+  @override
+  String get gPreposition => 'Harf-i cer';
+
+  @override
+  String get gConjunction => 'Bağlaç';
+
+  @override
+  String get gNegation => 'Olumsuzluk';
+
+  @override
+  String gVerbForm(String form) {
+    return '$form. bab';
+  }
+
+  @override
+  String get wordStudyTitle => 'Kur’an Arapçası';
+
+  @override
+  String get wordStudyShort => 'Kelimeler, kökler, dilbilgisi, kartlar';
+
+  @override
+  String get wordStudyDesc =>
+      'Kur’an’da en sık geçen kelimeler; kökü, dilbilgisi ve geçtiği tüm ayetlerle. Kartlarına ekle – hıfz gibi artan aralıklarla tekrar edilir.';
+
+  @override
+  String get wordTitle => 'Kelime';
+
+  @override
+  String get wordRoot => 'Kök';
+
+  @override
+  String get wordLemma => 'Sözlük biçimi';
+
+  @override
+  String get wordAll => 'Tümü';
+
+  @override
+  String get wordCards => 'Kelime kartları';
+
+  @override
+  String get wordQuiz => 'Kelime testi';
+
+  @override
+  String get wordQuizFromDeck => 'Kartlarından';
+
+  @override
+  String get wordQuizFromTop => 'En sık 300 kelimeden';
+
+  @override
+  String get wordDeckAdd => 'Kartlara ekle';
+
+  @override
+  String get wordDeckRemove => 'Kartlardan çıkar';
+
+  @override
+  String get wordDeckEmpty =>
+      'Henüz kelime yok. Bir kelimedeki kart simgesine dokun.';
+
+  @override
+  String get wordDeckEmptyShort => 'Henüz boş';
+
+  @override
+  String get wordSearchHint => 'Arapça kelime veya kök (ör. صبر)';
+
+  @override
+  String get wordNoResults => 'Sonuç yok.';
+
+  @override
+  String get wordReviewPrompt =>
+      'Kökü ve biçimi hatırlıyor musun? Ayeti oku, sonra göster.';
+
+  @override
+  String get wordQRoot => 'Bu kelime hangi köke aittir?';
+
+  @override
+  String get wordQPos => 'Bu kelimenin türü nedir?';
+
+  @override
+  String get wordQVerse =>
+      'Bu kelime hangi ayette geçiyor? (ayetlerin tam meali)';
+
+  @override
+  String get wordSourceNote =>
+      'Kökler, sözlük biçimleri ve dilbilgisi: Quranic Arabic Corpus (corpus.quran.com, GNU GPL), değiştirilmeden.';
+
+  @override
+  String get wordNoMeaningNote =>
+      'SIRAJ bilerek kelime kelime anlam göstermez: doğrulanmış bir kaynak yok. Anlam, ayetin doğrulanmış tam mealinden anlaşılır.';
+
+  @override
+  String wordOccurrences(int count) {
+    return 'Kur’an’da $count kez';
+  }
+
+  @override
+  String wordInVerses(int count) {
+    return '$count ayette';
+  }
+
+  @override
+  String rootSummary(int lemmas, int verses) {
+    return '$lemmas kelime · $verses ayette';
+  }
+
+  @override
+  String get ayahWordsTitle => 'Ayetin kelimeleri';
+
+  @override
+  String get ayahWordsUnaligned =>
+      'Derlem bu ayeti Mushaf metninden biraz farklı bölüyor; kelimeler eşleştirilmeden gösterilir.';
+
+  @override
+  String get topicsTitle => 'Kur’an konu bulucu';
+
+  @override
+  String get topicsShort => 'Sabır, şükür, aile …';
+
+  @override
+  String get topicsDesc =>
+      'Bir konuyla ilgili ayetleri bul. Konu Arapça kelimelerle tanımlanır (ör. sabır = ص ب ر kökünün kelimeleri); ayetler elle değil, Quranic Arabic Corpus ile bulunur.';
+
+  @override
+  String get topicsNotRuling =>
+      'Fetva veya hüküm değildir: tek bir ayet hüküm değildir. Bağlamı ve bir tefsiri oku, uygulama için ehline sor.';
+
+  @override
+  String get topicsRootSearch => 'Kendi kökünü ara';
+
+  @override
+  String get topicsRootHint => 'Kök harfleri, ör. رحم';
+
+  @override
+  String topicHow(String roots, int count) {
+    return '$roots kökünden kelimeler içeren ayetler: $count ayet. Her yer konuyu ayrıntılı ele almaz.';
+  }
+
+  @override
+  String get topicStudyWord => 'Bu kelimeyi çalış';
+
+  @override
+  String get topicPatience => 'Sabır';
+
+  @override
+  String get topicGratitude => 'Şükür';
+
+  @override
+  String get topicJustice => 'Adalet';
+
+  @override
+  String get topicForgiveness => 'Bağışlanma';
+
+  @override
+  String get topicFear => 'Korku ve hüzün';
+
+  @override
+  String get topicFamily => 'Aile';
+
+  @override
+  String get topicMercy => 'Rahmet';
+
+  @override
+  String get topicRepentance => 'Tövbe';
+
+  @override
+  String get topicTrust => 'Tevekkül';
+
+  @override
+  String get topicTruthfulness => 'Doğruluk';
+
+  @override
+  String get topicCharity => 'Sadaka';
+
+  @override
+  String get topicRemembrance => 'Zikir';
+
+  @override
+  String get topicPrayer => 'Namaz';
+
+  @override
+  String get tafsirTitle => 'Tefsir';
+
+  @override
+  String get tafsirCompare => 'Tefsir karşılaştırmasını aç';
+
+  @override
+  String get tafsirChoose => 'Yan yana baskılar';
+
+  @override
+  String get tafsirNoOwnLanguage =>
+      'Dilin için doğrulanmış tefsir yok; mevcut diller gösterilir.';
+
+  @override
+  String get tafsirNone => 'Bu baskıda bu ayet için kayıt yok.';
+
+  @override
+  String tafsirGrouped(String key) {
+    return '$key ayetinden başlayan ortak kayıt';
+  }
+
+  @override
+  String get tafsirNote =>
+      'Metinler eser ve yazarıyla birlikte aynen ve tam aktarılır. SIRAJ özetlemez, değerlendirmez, yorum üretmez.';
+
+  @override
+  String get tafsirSourceLine =>
+      'Kaynak: quran.com / QUL (tarteel.ai), spa5k/tafsir_api v1.2.3 üzerinden. Muhtasar: Tafsir Center for Quranic Studies (QuranEnc’te ücretsiz yayımlanır). Celâleyn: klasik eser (15. yy).';
+
+  @override
+  String get journeysTitle => 'Sure yolculukları';
+
+  @override
+  String get journeysShort => 'Bölüm bölüm tefsirle';
+
+  @override
+  String get journeysDesc =>
+      'Bir sureyi bölüm bölüm öğren: oku, doğrulanmış bir tefsiri aynen oku, anahtar kelimeleri anla, düşün ve kendini sına. Bölümler Medine Mushafı sayfalarını izler.';
+
+  @override
+  String get journeysStarted => 'Başlananlar';
+
+  @override
+  String get journeysSearch => 'Sure ara (ad veya numara)';
+
+  @override
+  String journeySections(int count) {
+    return '$count bölüm';
+  }
+
+  @override
+  String journeySection(int n) {
+    return 'Bölüm $n';
+  }
+
+  @override
+  String get journeySectionsTitle => 'Bölümler';
+
+  @override
+  String journeyVerses(int from, int to) {
+    return 'Ayet $from–$to';
+  }
+
+  @override
+  String journeyPage(int page) {
+    return 'Sayfa $page';
+  }
+
+  @override
+  String journeyPages(int from, int to) {
+    return 'Sayfa $from–$to';
+  }
+
+  @override
+  String journeySajda(String verses) {
+    return '$verses. ayette secde';
+  }
+
+  @override
+  String get journeyMetaSource =>
+      'İniş yeri, ayet sayısı, sayfalar ve secdeler baskı verilerinden (Tanzil). Bazı surelerin iniş yeri konusunda âlimler farklı görüşlerdedir.';
+
+  @override
+  String get journeyKeywords => 'Anahtar kelimeler';
+
+  @override
+  String get journeyKeywordsNote =>
+      'Derlemden hesaplanır: burada sık, Kur’an’ın geri kalanında daha seyrek geçen kelimeler. Yorum değildir.';
+
+  @override
+  String get journeyStep1 => '1 · Oku';
+
+  @override
+  String get journeyStep2 => '2 · Tefsirden bağlam';
+
+  @override
+  String get journeyStep3 => '3 · Tefekkür (özel)';
+
+  @override
+  String get journeyStep4 => '4 · Kendini sına';
+
+  @override
+  String journeyTafsirFrom(String name, String author) {
+    return 'Aynen: $name ($author)';
+  }
+
+  @override
+  String journeyTafsirOn(String key) {
+    return '$key ayeti';
+  }
+
+  @override
+  String get reflectQ1 =>
+      'Bu bölümde seni en çok etkileyen ayet hangisi ve neden?';
+
+  @override
+  String get reflectQ2 => 'Tefsirden sonra neyi farklı anlıyorsun?';
+
+  @override
+  String get reflectQ3 =>
+      'Günlük hayatın için bundan neyi akılda tutmak istersin?';
+
+  @override
+  String get journeyQTranslation => 'Hangi ayet bu anlama sahiptir?';
+
+  @override
+  String get journeyQNext => 'Sonraki ayet hangisi?';
+
+  @override
+  String get journeyNoQuiz => 'Bu bölümde test için yeterli ayet yok.';
+
+  @override
+  String get journeyMarkDone => 'Bölümü tamamla';
+
+  @override
+  String get journeyMarkUndone => 'Açık olarak işaretle';
+
+  @override
+  String get journeyReset => 'Bu surenin ilerlemesini sıfırla';
+
+  @override
+  String get examTitle => 'Hıfz sınavı';
+
+  @override
+  String get examCardDesc =>
+      'Ayet başları, sonları, eksik kelimeler, sıra – her sure için';
+
+  @override
+  String get examDesc =>
+      'Bir sure veya ayet aralığı seç. Tüm sorular doğrulanmış Kur’an metnini aynen kullanır.';
+
+  @override
+  String get examSurah => 'Sure';
+
+  @override
+  String examRange(int from, int to) {
+    return 'Ayet $from–$to';
+  }
+
+  @override
+  String get examKinds => 'Soru türleri';
+
+  @override
+  String get examCount => 'Soru sayısı';
+
+  @override
+  String get examStart => 'Sınavı başlat';
+
+  @override
+  String get examChange => 'Yeni sınav';
+
+  @override
+  String get examEmpty =>
+      'Bu seçim için soru oluşturulamıyor. Daha fazla ayet veya başka türler seç.';
+
+  @override
+  String get examNote =>
+      'Yanlış cevaplanan ve hıfzında olan ayetler bugün tekrara gelir.';
+
+  @override
+  String get examMistakes => 'Hatalar';
+
+  @override
+  String get examMistakesNote => 'Mushafta okumak için bir ayete dokun.';
+
+  @override
+  String get examUndo => 'Son seçimi geri al';
+
+  @override
+  String get examQStart => 'Böyle biten ayet nasıl başlar?';
+
+  @override
+  String get examQEnd => 'Bu ayet nasıl biter?';
+
+  @override
+  String get examQOrder => 'Ayetlere doğru sırayla dokun.';
+
+  @override
+  String get examKindNext => 'Sonraki ayet';
+
+  @override
+  String get examKindSurah => 'Hangi sure';
+
+  @override
+  String get examKindWord => 'Eksik kelime';
+
+  @override
+  String get examKindStart => 'Ayet başı';
+
+  @override
+  String get examKindEnd => 'Ayet sonu';
+
+  @override
+  String get examKindOrder => 'Sıra';
+
+  @override
+  String get challengeTitle => 'Günlük meydan okuma';
+
+  @override
+  String get challengeShort => 'Her gün kaynaklı 5 soru';
+
+  @override
+  String get challengeDesc =>
+      'Kur’an, hadis, peygamberler ve Kur’an Arapçası üzerine beş soru. Her cevap kaynağını belirtir. Yanlışlar sonraki günlerde tekrar gelir; zorluk uyarlanır.';
+
+  @override
+  String get challengeCatQuran => 'Kur’an';
+
+  @override
+  String get challengeCatHadith => 'Hadis';
+
+  @override
+  String get challengeCatProphets => 'Peygamberler';
+
+  @override
+  String get challengeCatArabic => 'Arapça';
+
+  @override
+  String challengeLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String get challengeQSurah => 'Bu ayet hangi sureden?';
+
+  @override
+  String challengeQCount(String surah) {
+    return '$surah suresi kaç ayettir?';
+  }
+
+  @override
+  String challengeQRev(String surah) {
+    return '$surah suresi Mekke’de mi Medine’de mi indi (yaygın sınıflandırma)?';
+  }
+
+  @override
+  String get challengeQProphet => 'Bu ayette hangi peygamber anılıyor?';
+
+  @override
+  String get challengeQProphetName => 'Bu hangi peygamber?';
+
+  @override
+  String get challengeQHadith => 'Bu rivayet hangi eserde?';
+
+  @override
+  String get challengeWrongAgain =>
+      'Tam değil – bu soru önümüzdeki günlerde tekrar gelir.';
+
+  @override
+  String challengeSourceQuran(String key) {
+    return 'Kur’an $key';
+  }
+
+  @override
+  String get challengeSourceMeta => 'Kur’an baskı verileri (Tanzil)';
+
+  @override
+  String get challengeHadithEnglish =>
+      'Hadis metni doğrulanmış İngilizce çevirisiyle gösterilir; dilinde doğrulanmış çeviri yok.';
+
+  @override
+  String challengeDone(int right, int total) {
+    return '$total sorudan $right doğru';
+  }
+
+  @override
+  String get challengeTomorrow => 'Yarın yeni sorular.';
+
+  @override
+  String challengeRetryNote(int count) {
+    return '$count soru tekrar sorulmayı bekliyor.';
+  }
+
+  @override
+  String get challengeNoSeerah =>
+      'Henüz siyer sorusu yok: doğrulanmış kaynak bulunmuyor.';
+
+  @override
+  String get planTitle => 'Bugünkü planım';
+
+  @override
+  String get planDesc =>
+      'SIRAJ hıfz, kelime kartları ve dualardan zamanı gelenleri toplar. Önce unutulanlar, sonra en çok gecikenler – günlük hedefine kadar. Gerisi yarına kalır.';
+
+  @override
+  String get planToday => 'Bugün';
+
+  @override
+  String planReviews(int count) {
+    return '$count tekrar';
+  }
+
+  @override
+  String planForgotten(int count) {
+    return '$count unutulan';
+  }
+
+  @override
+  String planOverdue(int count) {
+    return '$count gecikmiş';
+  }
+
+  @override
+  String planDueToday(int count) {
+    return '$count bugün';
+  }
+
+  @override
+  String planDeferred(int count) {
+    return '$count tekrar daha yarına kaldı (günlük hedef).';
+  }
+
+  @override
+  String get planCapacity => 'Günlük hedef (tekrar)';
+
+  @override
+  String get planChallengeOpen => 'Henüz açık';
+
+  @override
+  String get planChallengeDone => 'Bugün tamamlandı';
+
+  @override
+  String get planAdapt => 'Sonuçlarına uyum';
+
+  @override
+  String planRate(int percent) {
+    return 'Son 14 günde cevaplarının %$percent kadarı doğruydu.';
+  }
+
+  @override
+  String get planNoData =>
+      'Değerlendirme için henüz yeterli cevap yok (en az 10).';
+
+  @override
+  String planNewWords(int count) {
+    return 'Öneri: günde $count yeni kelime (çok unutulursa daha az, neredeyse hepsi akılda kalırsa daha fazla).';
+  }
+
+  @override
+  String planAddWords(int count) {
+    return 'Sıradaki $count sık kelimeyi ekle';
+  }
+
+  @override
+  String get planWeak => 'Zayıf alanlar';
+
+  @override
+  String planWeakCards(String area, int count) {
+    return '$area: sık unutulan $count kart';
+  }
+
+  @override
+  String get planWeakHint =>
+      '%70’in altındaki alanlar otomatik olarak öncelik alır.';
+
+  @override
+  String get planPrivacy =>
+      'Tüm çalışma verileri bu cihazda kalır. Sıralama ve karşılaştırma yok.';
+
+  @override
+  String get studioTitle => 'Ses çalışma stüdyosu';
+
+  @override
+  String get studioShort => 'Tekrar, hız, kendi kaydın';
+
+  @override
+  String get studioDesc =>
+      'Tek ayetleri veya bir aralığı istediğin kadar, kendi hızında dinle. Bölümleri işaretle ve karşılaştırmak için kendi kıraatini kaydet.';
+
+  @override
+  String get studioRepeat => 'Her ayet';
+
+  @override
+  String get studioCycles => 'Tüm aralık';
+
+  @override
+  String get studioSpeed => 'Hız';
+
+  @override
+  String get studioPlay => 'Oynat';
+
+  @override
+  String get studioStop => 'Durdur';
+
+  @override
+  String get studioMark => 'İşaretle';
+
+  @override
+  String studioNow(String key) {
+    return 'Şimdi: $key';
+  }
+
+  @override
+  String get studioAudioError => 'Ses yüklenemedi (internet gerekli).';
+
+  @override
+  String studioMoreVerses(int count) {
+    return '… ve $count ayet daha';
+  }
+
+  @override
+  String get studioMarks => 'İşaretli bölümler';
+
+  @override
+  String get studioMarksEmpty =>
+      'Henüz işaret yok. Bir aralık seç ve “İşaretle”ye dokun.';
+
+  @override
+  String get studioRecordTitle => 'Kendi kıraatin';
+
+  @override
+  String get studioRecordDesc =>
+      'Kendini kaydet ve kâriden hemen sonra dinle. Kayıt bu cihazda kalır.';
+
+  @override
+  String studioRecordStart(int surah, int from, int to) {
+    return 'Kaydet ($surah:$from–$to)';
+  }
+
+  @override
+  String get studioRecordStop => 'Kaydı bitir';
+
+  @override
+  String get studioNoPermission =>
+      'Mikrofon izni yok. Cihaz ayarlarından izin ver.';
+
+  @override
+  String get studioPlayOwn => 'Kaydım';
+
+  @override
+  String get studioCompare => 'Karşılaştır: önce kâri, sonra ben';
+
+  @override
+  String get studioNoVerdict =>
+      'SIRAJ kıraatini otomatik değerlendirmez ve tecvid hükmü vermez. Kıraatini ehil bir hocaya dinlet.';
+
+  @override
+  String get studioPrivacy =>
+      'Kayıtlar asla yüklenmez. “Tüm verileri sil” onları da kaldırır. Tarayıcıda yalnızca yenilemeye kadar kalır.';
 }

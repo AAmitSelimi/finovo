@@ -1,7 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +21,7 @@ import 'package:siraj/features/kids/kids_state.dart';
 import 'package:siraj/l10n/app_localizations.dart';
 import 'package:siraj/features/quran/data/quran_repository.dart';
 import 'package:siraj/features/quran/domain/quran_models.dart';
+import 'package:siraj/features/study/audio_studio.dart';
 
 /// Loads Quran assets synchronously from disk-backed rootBundle, avoiding
 /// isolate hops that do not run inside the fake-async test zone.
@@ -33,6 +37,10 @@ class _TestQuranRepository extends QuranRepository {
       for (final l in ['de', 'en', 'sq', 'it', 'tr']) 'translations/$l.json',
     ]) {
       _cache[f] = await rootBundle.loadString('assets/quran/$f');
+    }
+    _cache['morphology.json'] = await rootBundle.loadString('assets/quran/morphology.json');
+    for (final id in ['jalalayn_ar', 'mukhtasar_ar', 'mukhtasar_en', 'mukhtasar_it', 'mukhtasar_tr']) {
+      _cache['tafsir/$id'] = await rootBundle.loadString('assets/tafsir/$id.json');
     }
   }
 
@@ -52,6 +60,25 @@ class _TestQuranRepository extends QuranRepository {
   Future<Map<String, dynamic>> sources() async => jsonDecode(_cache['SOURCES.json']!) as Map<String, dynamic>;
   @override
   Future<Map<String, dynamic>> similar() async => jsonDecode(_cache['similar.json']!) as Map<String, dynamic>;
+  @override
+  Future<String> morphologyJson() async => _cache['morphology.json']!;
+  @override
+  Future<T> decode<T>(T Function(String) parse, String raw) async => parse(raw);
+  @override
+  Future<String> tafsirJson(String id) async => _cache['tafsir/$id']!;
+}
+
+/// Microphone stand-in: records nothing, returns the path it was given.
+class _FakeRecorder implements StudioRecorder {
+  String? path;
+  @override
+  Future<bool> hasPermission() async => true;
+  @override
+  Future<void> start(String p) async => path = p;
+  @override
+  Future<String?> stop() async => path;
+  @override
+  Future<void> dispose() async {}
 }
 
 /// Content loaded up-front for the same reason.
@@ -77,7 +104,7 @@ class _TestContentRepository extends ContentRepository {
   Future<Map<String, dynamic>> sources() async => jsonDecode(_cache['SOURCES.json']!) as Map<String, dynamic>;
 }
 
-Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefsValues) async {
+Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefsValues, {List<Override> extra = const []}) async {
   SharedPreferences.setMockInitialValues(prefsValues);
   final prefs = await SharedPreferences.getInstance();
   tester.view.physicalSize = const Size(412 * 2, 915 * 2);
@@ -89,6 +116,7 @@ Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefsValues) async
       clockProvider.overrideWithValue(() => DateTime(2026, 12, 3, 21, 30)),
       quranRepositoryProvider.overrideWithValue(_TestQuranRepository()),
       contentRepositoryProvider.overrideWithValue(_TestContentRepository()),
+      ...extra,
     ],
     child: const SirajApp(),
   ));
@@ -208,11 +236,23 @@ void main() {
     }
   }
 
+  /// Scrolls [f] into the middle of the screen (clear of the floating nav) and taps it.
+  Future<void> tapVisible(WidgetTester tester, Finder f) async {
+    await tester.ensureVisible(f.first);
+    await settle(tester, 2);
+    final y = tester.getCenter(f.first).dy;
+    if (y > 700) {
+      await tester.drag(find.byType(Scrollable).first, Offset(0, 450 - y));
+      await settle(tester, 2);
+    }
+    await tester.tap(f.first);
+    await settle(tester);
+  }
+
   Future<void> openLearnTile(WidgetTester tester, String label) async {
     await tester.tap(find.text('LERNEN'));
     await settle(tester);
-    await tester.tap(find.text(label));
-    await settle(tester);
+    await tapVisible(tester, find.text(label));
   }
 
   testWidgets('duas: categories open, every dua shows its source and can be favourited', (tester) async {
@@ -233,8 +273,7 @@ void main() {
     await pumpApp(tester, {PrefKeys.locale: 'de'});
     await tester.tap(find.text('LERNEN'));
     await settle(tester);
-    await tester.tap(find.textContaining('Wudu').first);
-    await settle(tester);
+    await tapVisible(tester, find.textContaining('Wudu'));
     await tester.tap(find.byType(Checkbox).first);
     await settle(tester);
     final prefs = await SharedPreferences.getInstance();
@@ -645,6 +684,179 @@ void main() {
     await settle(tester);
     await tester.scrollUntilVisible(find.text(de.calendarExport), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text(de.calendarExport), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  // ---- Quran study (wave 4) ----
+
+  testWidgets('learn tab: study plan card and Quran study section', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    await tester.tap(find.text('LERNEN'));
+    await settle(tester);
+    expect(find.text(de.planTitle), findsOneWidget);
+    expect(find.text(de.sectionQuranStudy), findsOneWidget);
+    for (final x in [de.challengeTitle, de.wordStudyTitle, de.topicsTitle, de.journeysTitle, de.studioTitle]) {
+      expect(find.text(x), findsWidgets);
+    }
+    await tester.tap(find.text(de.planTitle));
+    await settle(tester);
+    expect(find.text(de.planToday), findsOneWidget);
+    expect(find.text(de.hifzNothingDue), findsOneWidget);
+    expect(find.text(de.planNoData), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('word study: add the most frequent word, revise it, quiz runs', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.words);
+    await settle(tester, 6);
+    final allah = String.fromCharCodes(const [1575, 1604, 1604, 1617, 1614, 1607]); // as in the corpus
+    expect(find.text(allah), findsOneWidget);
+    await tester.tap(find.byTooltip(de.wordDeckAdd).first);
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    final deck = jsonDecode(prefs.getString(PrefKeys.wordDeck)!) as Map;
+    expect(deck.keys.single, '$allah|أله');
+    go(tester, Routes.wordReview);
+    await settle(tester, 6);
+    expect(find.text(de.wordReviewPrompt), findsOneWidget);
+    await tester.tap(find.text(de.hifzReveal));
+    await settle(tester);
+    expect(find.text('${de.wordRoot}: أ ل ه'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(de.recallGood), 300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+    await settle(tester, 2);
+    await tester.tap(find.text(de.recallGood));
+    await settle(tester);
+    expect((jsonDecode(prefs.getString(PrefKeys.wordDeck)!) as Map)['$allah|أله']['d'], '2026-12-04');
+    expect(prefs.getString(PrefKeys.studyLog), contains('words'));
+    go(tester, Routes.wordQuiz);
+    await settle(tester, 6);
+    expect(find.byType(OutlinedButton), findsWidgets);
+    await tester.tap(find.byType(OutlinedButton).first);
+    await settle(tester);
+    expect(find.text(de.next), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('verse words: lemma, root and grammar per word', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.ayahWords(112, 1));
+    await settle(tester, 6);
+    expect(find.textContaining('${de.wordRoot}: ق و ل'), findsOneWidget);
+    expect(find.text(de.gImperative), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('topic finder: patience lists verses with the not-a-ruling note', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.topics);
+    await settle(tester, 4);
+    await tester.tap(find.text(de.topicPatience));
+    await settle(tester, 6);
+    expect(find.textContaining('ص ب ر'), findsWidgets);
+    expect(find.text(de.topicsNotRuling), findsOneWidget);
+    expect(find.text(de.surahRef('Al-Baqarah', 2, 45)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tafsir comparison shows editions verbatim with authors', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.tafsir(1, 1));
+    await settle(tester, 6);
+    expect(find.text('Al-Mukhtasar in Interpreting the Noble Quran'), findsOneWidget);
+    expect(find.text(de.tafsirNoOwnLanguage), findsOneWidget);
+    final en = (jsonDecode(_TestQuranRepository._cache['tafsir/mukhtasar_en']!) as List)[0][0] as String;
+    await tester.scrollUntilVisible(find.text(en), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text(en), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('تفسير الجلالين'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('تفسير الجلالين'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('surah journey: section with tafsir, reflection and quiz; completing saves progress', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.journey(112));
+    await settle(tester, 6);
+    await tester.tap(find.text(de.journeySection(1)));
+    await settle(tester, 6);
+    expect(find.text(de.journeyStep1), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(de.journeyTafsirOn('112:1')), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text(de.journeyTafsirOn('112:1')), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(de.journeyMarkDone), 400, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+    await settle(tester, 2);
+    await tester.tap(find.text(de.journeyMarkDone));
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.journeys)!)['112']['d'], [0]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('hifz exam: choose question type, answer, see result line', (tester) async {
+    await pumpApp(tester, {
+      PrefKeys.locale: 'de',
+      PrefKeys.hifz: jsonEncode({'ranges': ['67:1-30'], 'cards': {}}),
+    });
+    go(tester, Routes.hifzExam);
+    await settle(tester, 4);
+    for (final k in [de.examKindNext, de.examKindSurah, de.examKindWord, de.examKindStart, de.examKindOrder]) {
+      await tester.tap(find.text(k));
+      await tester.pump();
+    }
+    await tester.scrollUntilVisible(find.text(de.examStart), 300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+    await settle(tester, 2);
+    await tester.tap(find.text(de.examStart));
+    await settle(tester);
+    expect(find.text(de.examQEnd), findsOneWidget);
+    await tapVisible(tester, find.byType(SirajCard).at(1));
+    expect(find.text(de.next), findsOneWidget);
+    expect(find.text(de.hifzCorrect).evaluate().length + find.text(de.hifzWrong).evaluate().length, 1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('daily challenge: five questions, an answer shows its source', (tester) async {
+    await pumpApp(tester, {PrefKeys.locale: 'de'});
+    go(tester, Routes.challenge);
+    await settle(tester, 8);
+    final prefs = await SharedPreferences.getInstance();
+    final s = jsonDecode(prefs.getString(PrefKeys.challenge)!) as Map;
+    expect(s['day'], '2026-12-03');
+    expect((s['today'] as List).length, 5);
+    await tapVisible(tester, find.byType(OutlinedButton));
+    await tester.scrollUntilVisible(find.textContaining('${de.sourceLabel}: '), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.textContaining('${de.sourceLabel}: '), findsOneWidget);
+    expect((jsonDecode(prefs.getString(PrefKeys.challenge)!)['answers'] as Map).length, 1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('audio studio: mark a range and record own recitation (fake microphone)', (tester) async {
+    final dir = Directory.systemTemp.createTempSync('siraj_rec');
+    Directory('${dir.path}/recitations').createSync();
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final rec = _FakeRecorder();
+    await pumpApp(tester, {PrefKeys.locale: 'de'}, extra: [
+      studioRecorderProvider.overrideWithValue(() => rec),
+      recordingBaseDirProvider.overrideWithValue(() async => dir.path),
+    ]);
+    go(tester, Routes.audioStudio(112, 1));
+    await settle(tester, 6);
+    await tester.tap(find.text(de.studioMark));
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(jsonDecode(prefs.getString(PrefKeys.audioMarks)!)['marks'], [
+      {'s': 112, 'f': 1, 't': 1, 'r': 3, 'c': 1},
+    ]);
+    await tester.scrollUntilVisible(find.text(de.studioRecordStart(112, 1, 1)), 300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+    await settle(tester, 2);
+    await tester.tap(find.text(de.studioRecordStart(112, 1, 1)));
+    await settle(tester);
+    expect(rec.path, startsWith('${dir.path}/recitations/112_1-1_'));
+    await tester.tap(find.text(de.studioRecordStop));
+    await settle(tester);
+    expect(find.byTooltip(de.studioCompare), findsOneWidget);
+    expect(find.text(de.studioNoVerdict), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
