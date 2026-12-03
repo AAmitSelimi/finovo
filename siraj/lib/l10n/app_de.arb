@@ -701,5 +701,35 @@
   "deleteAccountBody": "Dein Konto und alle in der Cloud gespeicherten Daten werden endgültig gelöscht. Daten auf diesem Gerät bleiben erhalten (löschbar unter „Datenschutz & Daten“).",
   "accountDeleted": "Konto gelöscht",
   "accountOffline": "Nur auf diesem Gerät",
-  "accountSignedOut": "Nicht angemeldet"
+  "accountSignedOut": "Nicht angemeldet",
+  "readingProgress": "Lesefortschritt",
+  "yourReadingProgress": "Dein Lesefortschritt",
+  "juzOfTotal": "Juz {juz} von 30",
+  "@juzOfTotal": {
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      }
+    }
+  },
+  "duasSubtitle": "Tägliche Bittgebete und Gedenkformeln",
+  "islamicCalendar": "Islamischer Kalender",
+  "importantDays": "Wichtige Tage {year} AH",
+  "@importantDays": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "islamicNewYear": "Islamisches Neujahr (1. Muharram)",
+  "dayOfAshura": "ʿAschura (10. Muharram)",
+  "ramadanBegins": "Beginn des Ramadan (1. Ramadan)",
+  "eidAlFitr": "Eid al-Fitr (1. Schawwal)",
+  "dayOfArafah": "Tag von ʿArafa (9. Dhu al-Hiddscha)",
+  "eidAlAdha": "Eid al-Adha (10. Dhu al-Hiddscha)",
+  "calendarNote": "Berechnet nach dem Umm-al-Qura-Kalender. Nach örtlicher Mondsichtung kann ein Tag abweichen – anpassbar unter Gebet → Einstellungen.",
+  "previousMonth": "Vorheriger Monat",
+  "nextMonth": "Nächster Monat",
+  "quranName": "Quran"
 }

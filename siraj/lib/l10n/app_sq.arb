@@ -384,5 +384,21 @@
   "deleteAccountBody": "Llogaria jote dhe të gjitha të dhënat në cloud do të fshihen përgjithmonë. Të dhënat në këtë pajisje mbeten (mund t’i fshish te „Privatësia & të dhënat“).",
   "accountDeleted": "Llogaria u fshi",
   "accountOffline": "Vetëm në këtë pajisje",
-  "accountSignedOut": "Jo i identifikuar"
+  "accountSignedOut": "Jo i identifikuar",
+  "readingProgress": "Progresi i leximit",
+  "yourReadingProgress": "Progresi yt i leximit",
+  "juzOfTotal": "Xhuzi {juz} nga 30",
+  "duasSubtitle": "Lutje dhe dhikr të përditshëm",
+  "islamicCalendar": "Kalendari islam",
+  "importantDays": "Ditë të rëndësishme {year} H",
+  "islamicNewYear": "Viti i Ri Islam (1 Muharrem)",
+  "dayOfAshura": "Ashura (10 Muharrem)",
+  "ramadanBegins": "Fillimi i Ramazanit (1 Ramazan)",
+  "eidAlFitr": "Fitër Bajrami (1 Sheval)",
+  "dayOfArafah": "Dita e Arafatit (9 Dhul Hixhe)",
+  "eidAlAdha": "Kurban Bajrami (10 Dhul Hixhe)",
+  "calendarNote": "Llogaritur sipas kalendarit Umm al-Qura. Sipas shikimit vendor të hënës mund të ndryshojë një ditë – e rregullueshme te Namazi → Cilësimet.",
+  "previousMonth": "Muaji i kaluar",
+  "nextMonth": "Muaji tjetër",
+  "quranName": "Kurani"
 }

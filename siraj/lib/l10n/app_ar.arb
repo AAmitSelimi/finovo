@@ -384,5 +384,21 @@
   "deleteAccountBody": "سيُحذف حسابك وكل البيانات المخزنة في السحابة نهائيًا. تبقى البيانات على هذا الجهاز (ويمكن حذفها من «الخصوصية والبيانات»).",
   "accountDeleted": "تم حذف الحساب",
   "accountOffline": "على هذا الجهاز فقط",
-  "accountSignedOut": "غير مسجَّل الدخول"
+  "accountSignedOut": "غير مسجَّل الدخول",
+  "readingProgress": "تقدّم القراءة",
+  "yourReadingProgress": "تقدّمك في القراءة",
+  "juzOfTotal": "الجزء {juz} من 30",
+  "duasSubtitle": "أدعية وأذكار يومية",
+  "islamicCalendar": "التقويم الهجري",
+  "importantDays": "أيام مهمة {year} هـ",
+  "islamicNewYear": "رأس السنة الهجرية (1 محرم)",
+  "dayOfAshura": "عاشوراء (10 محرم)",
+  "ramadanBegins": "بداية رمضان (1 رمضان)",
+  "eidAlFitr": "عيد الفطر (1 شوال)",
+  "dayOfArafah": "يوم عرفة (9 ذو الحجة)",
+  "eidAlAdha": "عيد الأضحى (10 ذو الحجة)",
+  "calendarNote": "محسوب وفق تقويم أم القرى، وقد يختلف يومًا بحسب رؤية الهلال المحلية – قابل للتعديل في الصلاة ← الإعدادات.",
+  "previousMonth": "الشهر السابق",
+  "nextMonth": "الشهر التالي",
+  "quranName": "القرآن"
 }

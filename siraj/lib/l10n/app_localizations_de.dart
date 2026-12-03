@@ -1338,4 +1338,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get accountSignedOut => 'Nicht angemeldet';
+
+  @override
+  String get readingProgress => 'Lesefortschritt';
+
+  @override
+  String get yourReadingProgress => 'Dein Lesefortschritt';
+
+  @override
+  String juzOfTotal(int juz) {
+    return 'Juz $juz von 30';
+  }
+
+  @override
+  String get duasSubtitle => 'Tägliche Bittgebete und Gedenkformeln';
+
+  @override
+  String get islamicCalendar => 'Islamischer Kalender';
+
+  @override
+  String importantDays(int year) {
+    return 'Wichtige Tage $year AH';
+  }
+
+  @override
+  String get islamicNewYear => 'Islamisches Neujahr (1. Muharram)';
+
+  @override
+  String get dayOfAshura => 'ʿAschura (10. Muharram)';
+
+  @override
+  String get ramadanBegins => 'Beginn des Ramadan (1. Ramadan)';
+
+  @override
+  String get eidAlFitr => 'Eid al-Fitr (1. Schawwal)';
+
+  @override
+  String get dayOfArafah => 'Tag von ʿArafa (9. Dhu al-Hiddscha)';
+
+  @override
+  String get eidAlAdha => 'Eid al-Adha (10. Dhu al-Hiddscha)';
+
+  @override
+  String get calendarNote =>
+      'Berechnet nach dem Umm-al-Qura-Kalender. Nach örtlicher Mondsichtung kann ein Tag abweichen – anpassbar unter Gebet → Einstellungen.';
+
+  @override
+  String get previousMonth => 'Vorheriger Monat';
+
+  @override
+  String get nextMonth => 'Nächster Monat';
+
+  @override
+  String get quranName => 'Quran';
 }

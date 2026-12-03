@@ -105,7 +105,13 @@ void main() {
         PrefKeys.profileName: 'Amit',
         PrefKeys.prayerLocation: _location,
       });
-      expect(find.text('Assalamu Alaikum, Amit'), findsOneWidget);
+      if (theme == SirajThemeId.night) {
+        // NIGHT design puts the name on its own line under the greeting.
+        expect(find.text('Assalamu Alaikum,'), findsOneWidget);
+        expect(find.text('Amit'), findsOneWidget);
+      } else {
+        expect(find.text('Assalamu Alaikum, Amit'), findsOneWidget);
+      }
       expect(find.text('Nächstes Gebet'), findsOneWidget);
       // 21:30 on 3 Dec in Mönchengladbach: Isha has passed in local test time
       // or not depending on TZ, but a next prayer is always shown.

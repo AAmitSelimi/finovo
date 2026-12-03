@@ -128,12 +128,13 @@ class QuranMeta {
 }
 
 /// Well-known verses used for "Ayat des Tages". Only references are stored
-/// here; the text always comes from the verified asset.
+/// here; the text always comes from the verified asset. The list favours short,
+/// self-contained verses so the full verse fits the home card without cutting it.
 const ayahOfTheDayRefs = [
-  AyahRef(94, 6), AyahRef(2, 286), AyahRef(13, 28), AyahRef(65, 3), AyahRef(39, 53),
-  AyahRef(20, 114), AyahRef(2, 186), AyahRef(2, 152), AyahRef(3, 139), AyahRef(2, 153),
-  AyahRef(49, 13), AyahRef(40, 60), AyahRef(29, 69), AyahRef(3, 8), AyahRef(25, 74),
-  AyahRef(2, 201), AyahRef(93, 5), AyahRef(94, 5), AyahRef(55, 13), AyahRef(112, 1),
+  AyahRef(94, 6), AyahRef(13, 28), AyahRef(2, 152), AyahRef(3, 139), AyahRef(2, 153),
+  AyahRef(29, 69), AyahRef(93, 5), AyahRef(94, 5), AyahRef(55, 13), AyahRef(112, 1),
+  AyahRef(20, 25), AyahRef(33, 41), AyahRef(16, 128), AyahRef(11, 115), AyahRef(51, 56),
+  AyahRef(2, 45), AyahRef(2, 156), AyahRef(42, 19), AyahRef(17, 24), AyahRef(94, 8),
 ];
 
 AyahRef ayahOfTheDay(DateTime day) {

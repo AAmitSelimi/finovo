@@ -18,6 +18,7 @@ import '../../features/prayer/presentation/prayer_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/prayer/presentation/qibla_screen.dart';
 import '../../features/account/account_screen.dart';
+import '../../features/calendar/calendar_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
@@ -38,6 +39,7 @@ abstract final class Routes {
   static const prayerSettings = '/gebet/settings';
   static const qibla = '/gebet/qibla';
   static const notifications = '/gebet/notifications';
+  static const calendar = '/gebet/calendar';
   static const learn = '/lernen';
   static const tasbih = '/lernen/tasbih';
   static const duas = '/lernen/duas';
@@ -131,6 +133,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'settings', builder: (_, _) => const PrayerSettingsScreen()),
                 GoRoute(path: 'qibla', builder: (_, _) => const QiblaScreen()),
                 GoRoute(path: 'notifications', builder: (_, _) => const NotificationSettingsScreen()),
+                GoRoute(path: 'calendar', builder: (_, _) => const CalendarScreen()),
               ],
             ),
           ]),

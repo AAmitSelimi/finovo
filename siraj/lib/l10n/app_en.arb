@@ -384,5 +384,21 @@
   "deleteAccountBody": "Your account and all data stored in the cloud will be permanently deleted. Data on this device is kept (it can be deleted under “Privacy & data”).",
   "accountDeleted": "Account deleted",
   "accountOffline": "On this device only",
-  "accountSignedOut": "Not signed in"
+  "accountSignedOut": "Not signed in",
+  "readingProgress": "Reading progress",
+  "yourReadingProgress": "Your reading progress",
+  "juzOfTotal": "Juz {juz} of 30",
+  "duasSubtitle": "Daily supplications and remembrance",
+  "islamicCalendar": "Islamic calendar",
+  "importantDays": "Important days {year} AH",
+  "islamicNewYear": "Islamic New Year (1 Muharram)",
+  "dayOfAshura": "ʿAshura (10 Muharram)",
+  "ramadanBegins": "Start of Ramadan (1 Ramadan)",
+  "eidAlFitr": "Eid al-Fitr (1 Shawwal)",
+  "dayOfArafah": "Day of ʿArafah (9 Dhu al-Hijjah)",
+  "eidAlAdha": "Eid al-Adha (10 Dhu al-Hijjah)",
+  "calendarNote": "Calculated with the Umm al-Qura calendar. Local moon sighting may differ by a day – adjustable under Prayer → Settings.",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "quranName": "Quran"
 }

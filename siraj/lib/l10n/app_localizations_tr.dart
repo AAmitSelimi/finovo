@@ -1317,4 +1317,57 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accountSignedOut => 'Giriş yapılmadı';
+
+  @override
+  String get readingProgress => 'Okuma ilerlemesi';
+
+  @override
+  String get yourReadingProgress => 'Okuma ilerlemen';
+
+  @override
+  String juzOfTotal(int juz) {
+    return '$juz. cüz / 30';
+  }
+
+  @override
+  String get duasSubtitle => 'Günlük dualar ve zikirler';
+
+  @override
+  String get islamicCalendar => 'Hicri takvim';
+
+  @override
+  String importantDays(int year) {
+    return 'Önemli günler $year';
+  }
+
+  @override
+  String get islamicNewYear => 'Hicri yılbaşı (1 Muharrem)';
+
+  @override
+  String get dayOfAshura => 'Aşure (10 Muharrem)';
+
+  @override
+  String get ramadanBegins => 'Ramazan’ın başlangıcı (1 Ramazan)';
+
+  @override
+  String get eidAlFitr => 'Ramazan Bayramı (1 Şevval)';
+
+  @override
+  String get dayOfArafah => 'Arefe günü (9 Zilhicce)';
+
+  @override
+  String get eidAlAdha => 'Kurban Bayramı (10 Zilhicce)';
+
+  @override
+  String get calendarNote =>
+      'Ümmü’l-Kurâ takvimine göre hesaplanır. Yerel hilal gözlemine göre bir gün fark olabilir – Namaz → Ayarlar’dan ayarlanabilir.';
+
+  @override
+  String get previousMonth => 'Önceki ay';
+
+  @override
+  String get nextMonth => 'Sonraki ay';
+
+  @override
+  String get quranName => 'Kur’an';
 }

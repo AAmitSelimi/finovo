@@ -98,14 +98,39 @@ class _EmblemPainter extends CustomPainter {
 
 /// Full logo: emblem + "SIRAJ" wordmark + optional slogan.
 class SirajLogo extends StatelessWidget {
-  const SirajLogo({super.key, this.height = 64, this.slogan});
+  const SirajLogo({super.key, this.height = 64, this.slogan, this.vertical = false});
 
   final double height;
   final String? slogan;
 
+  /// Emblem above the word mark, centred (HERITAGE design reference).
+  final bool vertical;
+
   @override
   Widget build(BuildContext context) {
     final t = context.siraj;
+    if (vertical) {
+      return Column(mainAxisSize: MainAxisSize.min, children: [
+        SirajEmblem(size: height),
+        Text(
+          'SIRAJ',
+          textDirection: TextDirection.ltr,
+          style: TextStyle(
+            fontFamily: SirajFonts.display,
+            fontSize: height * 0.72,
+            height: 1.0,
+            letterSpacing: height * 0.03,
+            fontWeight: FontWeight.w700,
+            fontVariations: const [FontVariation('wght', 700)],
+            color: t.textPrimary,
+          ),
+        ),
+        if (slogan != null)
+          Text(slogan!,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.textPrimary, fontSize: math.max(12, height * 0.24))),
+      ]);
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,

@@ -384,5 +384,21 @@
   "deleteAccountBody": "Il tuo account e tutti i dati nel cloud verranno eliminati definitivamente. I dati su questo dispositivo restano (eliminabili in «Privacy e dati»).",
   "accountDeleted": "Account eliminato",
   "accountOffline": "Solo su questo dispositivo",
-  "accountSignedOut": "Non hai effettuato l’accesso"
+  "accountSignedOut": "Non hai effettuato l’accesso",
+  "readingProgress": "Avanzamento lettura",
+  "yourReadingProgress": "Il tuo avanzamento",
+  "juzOfTotal": "Juz {juz} di 30",
+  "duasSubtitle": "Invocazioni e dhikr quotidiani",
+  "islamicCalendar": "Calendario islamico",
+  "importantDays": "Giorni importanti {year} AH",
+  "islamicNewYear": "Capodanno islamico (1 Muharram)",
+  "dayOfAshura": "ʿAshura (10 Muharram)",
+  "ramadanBegins": "Inizio del Ramadan (1 Ramadan)",
+  "eidAlFitr": "Eid al-Fitr (1 Shawwal)",
+  "dayOfArafah": "Giorno di ʿArafa (9 Dhu al-Hijja)",
+  "eidAlAdha": "Eid al-Adha (10 Dhu al-Hijja)",
+  "calendarNote": "Calcolato con il calendario Umm al-Qura. L’avvistamento locale della luna può differire di un giorno – regolabile in Preghiera → Impostazioni.",
+  "previousMonth": "Mese precedente",
+  "nextMonth": "Mese successivo",
+  "quranName": "Corano"
 }

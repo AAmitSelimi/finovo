@@ -2415,6 +2415,102 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Nicht angemeldet'**
   String get accountSignedOut;
+
+  /// No description provided for @readingProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'Lesefortschritt'**
+  String get readingProgress;
+
+  /// No description provided for @yourReadingProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Lesefortschritt'**
+  String get yourReadingProgress;
+
+  /// No description provided for @juzOfTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Juz {juz} von 30'**
+  String juzOfTotal(int juz);
+
+  /// No description provided for @duasSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tägliche Bittgebete und Gedenkformeln'**
+  String get duasSubtitle;
+
+  /// No description provided for @islamicCalendar.
+  ///
+  /// In de, this message translates to:
+  /// **'Islamischer Kalender'**
+  String get islamicCalendar;
+
+  /// No description provided for @importantDays.
+  ///
+  /// In de, this message translates to:
+  /// **'Wichtige Tage {year} AH'**
+  String importantDays(int year);
+
+  /// No description provided for @islamicNewYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Islamisches Neujahr (1. Muharram)'**
+  String get islamicNewYear;
+
+  /// No description provided for @dayOfAshura.
+  ///
+  /// In de, this message translates to:
+  /// **'ʿAschura (10. Muharram)'**
+  String get dayOfAshura;
+
+  /// No description provided for @ramadanBegins.
+  ///
+  /// In de, this message translates to:
+  /// **'Beginn des Ramadan (1. Ramadan)'**
+  String get ramadanBegins;
+
+  /// No description provided for @eidAlFitr.
+  ///
+  /// In de, this message translates to:
+  /// **'Eid al-Fitr (1. Schawwal)'**
+  String get eidAlFitr;
+
+  /// No description provided for @dayOfArafah.
+  ///
+  /// In de, this message translates to:
+  /// **'Tag von ʿArafa (9. Dhu al-Hiddscha)'**
+  String get dayOfArafah;
+
+  /// No description provided for @eidAlAdha.
+  ///
+  /// In de, this message translates to:
+  /// **'Eid al-Adha (10. Dhu al-Hiddscha)'**
+  String get eidAlAdha;
+
+  /// No description provided for @calendarNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Berechnet nach dem Umm-al-Qura-Kalender. Nach örtlicher Mondsichtung kann ein Tag abweichen – anpassbar unter Gebet → Einstellungen.'**
+  String get calendarNote;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriger Monat'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Monat'**
+  String get nextMonth;
+
+  /// No description provided for @quranName.
+  ///
+  /// In de, this message translates to:
+  /// **'Quran'**
+  String get quranName;
 }
 
 class _AppLocalizationsDelegate

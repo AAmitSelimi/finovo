@@ -384,5 +384,21 @@
   "deleteAccountBody": "Hesabın ve bulutta saklanan tüm veriler kalıcı olarak silinecek. Bu cihazdaki veriler kalır (“Gizlilik & veriler” bölümünden silinebilir).",
   "accountDeleted": "Hesap silindi",
   "accountOffline": "Yalnızca bu cihazda",
-  "accountSignedOut": "Giriş yapılmadı"
+  "accountSignedOut": "Giriş yapılmadı",
+  "readingProgress": "Okuma ilerlemesi",
+  "yourReadingProgress": "Okuma ilerlemen",
+  "juzOfTotal": "{juz}. cüz / 30",
+  "duasSubtitle": "Günlük dualar ve zikirler",
+  "islamicCalendar": "Hicri takvim",
+  "importantDays": "Önemli günler {year}",
+  "islamicNewYear": "Hicri yılbaşı (1 Muharrem)",
+  "dayOfAshura": "Aşure (10 Muharrem)",
+  "ramadanBegins": "Ramazan’ın başlangıcı (1 Ramazan)",
+  "eidAlFitr": "Ramazan Bayramı (1 Şevval)",
+  "dayOfArafah": "Arefe günü (9 Zilhicce)",
+  "eidAlAdha": "Kurban Bayramı (10 Zilhicce)",
+  "calendarNote": "Ümmü’l-Kurâ takvimine göre hesaplanır. Yerel hilal gözlemine göre bir gün fark olabilir – Namaz → Ayarlar’dan ayarlanabilir.",
+  "previousMonth": "Önceki ay",
+  "nextMonth": "Sonraki ay",
+  "quranName": "Kur’an"
 }

@@ -74,6 +74,7 @@ flutter:
     - assets/quran/translations/
     - assets/data/
     - assets/content/
+    - assets/images/art/
   fonts:
     - family: Cormorant
       fonts:

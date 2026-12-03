@@ -1330,4 +1330,57 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get accountSignedOut => 'Jo i identifikuar';
+
+  @override
+  String get readingProgress => 'Progresi i leximit';
+
+  @override
+  String get yourReadingProgress => 'Progresi yt i leximit';
+
+  @override
+  String juzOfTotal(int juz) {
+    return 'Xhuzi $juz nga 30';
+  }
+
+  @override
+  String get duasSubtitle => 'Lutje dhe dhikr të përditshëm';
+
+  @override
+  String get islamicCalendar => 'Kalendari islam';
+
+  @override
+  String importantDays(int year) {
+    return 'Ditë të rëndësishme $year H';
+  }
+
+  @override
+  String get islamicNewYear => 'Viti i Ri Islam (1 Muharrem)';
+
+  @override
+  String get dayOfAshura => 'Ashura (10 Muharrem)';
+
+  @override
+  String get ramadanBegins => 'Fillimi i Ramazanit (1 Ramazan)';
+
+  @override
+  String get eidAlFitr => 'Fitër Bajrami (1 Sheval)';
+
+  @override
+  String get dayOfArafah => 'Dita e Arafatit (9 Dhul Hixhe)';
+
+  @override
+  String get eidAlAdha => 'Kurban Bajrami (10 Dhul Hixhe)';
+
+  @override
+  String get calendarNote =>
+      'Llogaritur sipas kalendarit Umm al-Qura. Sipas shikimit vendor të hënës mund të ndryshojë një ditë – e rregullueshme te Namazi → Cilësimet.';
+
+  @override
+  String get previousMonth => 'Muaji i kaluar';
+
+  @override
+  String get nextMonth => 'Muaji tjetër';
+
+  @override
+  String get quranName => 'Kurani';
 }

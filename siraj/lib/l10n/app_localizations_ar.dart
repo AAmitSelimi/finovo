@@ -1317,4 +1317,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountSignedOut => 'غير مسجَّل الدخول';
+
+  @override
+  String get readingProgress => 'تقدّم القراءة';
+
+  @override
+  String get yourReadingProgress => 'تقدّمك في القراءة';
+
+  @override
+  String juzOfTotal(int juz) {
+    return 'الجزء $juz من 30';
+  }
+
+  @override
+  String get duasSubtitle => 'أدعية وأذكار يومية';
+
+  @override
+  String get islamicCalendar => 'التقويم الهجري';
+
+  @override
+  String importantDays(int year) {
+    return 'أيام مهمة $year هـ';
+  }
+
+  @override
+  String get islamicNewYear => 'رأس السنة الهجرية (1 محرم)';
+
+  @override
+  String get dayOfAshura => 'عاشوراء (10 محرم)';
+
+  @override
+  String get ramadanBegins => 'بداية رمضان (1 رمضان)';
+
+  @override
+  String get eidAlFitr => 'عيد الفطر (1 شوال)';
+
+  @override
+  String get dayOfArafah => 'يوم عرفة (9 ذو الحجة)';
+
+  @override
+  String get eidAlAdha => 'عيد الأضحى (10 ذو الحجة)';
+
+  @override
+  String get calendarNote =>
+      'محسوب وفق تقويم أم القرى، وقد يختلف يومًا بحسب رؤية الهلال المحلية – قابل للتعديل في الصلاة ← الإعدادات.';
+
+  @override
+  String get previousMonth => 'الشهر السابق';
+
+  @override
+  String get nextMonth => 'الشهر التالي';
+
+  @override
+  String get quranName => 'القرآن';
 }
