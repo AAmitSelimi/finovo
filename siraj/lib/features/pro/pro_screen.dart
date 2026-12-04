@@ -123,7 +123,16 @@ class ProScreen extends ConsumerWidget {
         ]),
       ),
       const SizedBox(height: SirajSpace.m),
-      _StatusCard(status: status, isPro: isPro),
+      if (kProPreviewBuild)
+        SirajCard(
+          child: Row(children: [
+            Icon(Icons.visibility_outlined, color: t.primary),
+            const SizedBox(width: SirajSpace.m),
+            Expanded(child: Text(l.proPreviewBuild, style: tt.bodyMedium)),
+          ]),
+        )
+      else
+        _StatusCard(status: status, isPro: isPro),
       if (flow.phase != PurchasePhase.idle) ...[
         const SizedBox(height: SirajSpace.m),
         _FlowBanner(flow: flow),

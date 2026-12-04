@@ -138,6 +138,10 @@ Future<ProStatus> started(ProviderContainer c) async {
 }
 
 void main() {
+  test('normal builds never contain the Pro preview unlock', () {
+    expect(kProPreviewBuild, isFalse);
+  });
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await initializeDateFormatting();

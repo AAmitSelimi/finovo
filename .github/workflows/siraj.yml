@@ -67,6 +67,14 @@ jobs:
         with:
           name: SIRAJ-apk
           path: siraj/build/app/outputs/flutter-apk/SIRAJ.apk
+      # Owner preview: Pro unlocked without purchase, for looking at the Pro screens.
+      # Never uploaded to Google Play.
+      - run: flutter build apk --release --dart-define=SIRAJ_PRO_PREVIEW=true --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+      - run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/SIRAJ-Pro-Vorschau.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SIRAJ-Pro-Vorschau-apk
+          path: siraj/build/app/outputs/flutter-apk/SIRAJ-Pro-Vorschau.apk
       # App bundle for the Play Console (internal testing track), only with the upload key.
       - if: env.SIGNED == '1'
         run: flutter build appbundle --release --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} --dart-define=ENTITLEMENT_PUBLIC_KEY=${{ secrets.ENTITLEMENT_PUBLIC_KEY }}

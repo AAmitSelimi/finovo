@@ -3106,6 +3106,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Hinweis: Ein laufendes Google-Play-Abo wird durch das Löschen des Kontos nicht gekündigt. Kündige es vorher unter „Abo verwalten“.';
 
   @override
+  String get proPreviewBuild =>
+      'Vorschau-Build: Pro ist hier ohne Kauf freigeschaltet, nur zum Ansehen. Diese Version ist nicht für Google Play bestimmt.';
+
+  @override
   String get statsTitle => 'Lernstatistik';
 
   @override

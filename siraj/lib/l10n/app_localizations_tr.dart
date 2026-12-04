@@ -3044,6 +3044,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Not: Hesabı silmek devam eden Google Play aboneliğini iptal etmez. Önce “Aboneliği yönet” bölümünden iptal et.';
 
   @override
+  String get proPreviewBuild =>
+      'Önizleme sürümü: Pro burada satın almadan, yalnızca görüntülemek için açık. Bu sürüm Google Play için değildir.';
+
+  @override
   String get statsTitle => 'Öğrenme istatistiği';
 
   @override

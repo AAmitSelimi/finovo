@@ -3060,6 +3060,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تنبيه: حذف الحساب لا يلغي اشتراك Google Play الجاري. ألغِه أولًا من «إدارة الاشتراك».';
 
   @override
+  String get proPreviewBuild =>
+      'نسخة معاينة: برو مفعّل هنا دون شراء للعرض فقط. هذه النسخة ليست لـ Google Play.';
+
+  @override
   String get statsTitle => 'إحصاءات التعلّم';
 
   @override

@@ -5374,6 +5374,12 @@ abstract class AppLocalizations {
   /// **'Hinweis: Ein laufendes Google-Play-Abo wird durch das Löschen des Kontos nicht gekündigt. Kündige es vorher unter „Abo verwalten“.'**
   String get proAccountDeleteWarning;
 
+  /// No description provided for @proPreviewBuild.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschau-Build: Pro ist hier ohne Kauf freigeschaltet, nur zum Ansehen. Diese Version ist nicht für Google Play bestimmt.'**
+  String get proPreviewBuild;
+
   /// No description provided for @statsTitle.
   ///
   /// In de, this message translates to:

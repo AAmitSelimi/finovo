@@ -244,5 +244,14 @@ class EntitlementController extends Notifier<ProStatus> {
 
 final entitlementProvider = NotifierProvider<EntitlementController, ProStatus>(EntitlementController.new);
 
-/// True only with a valid, server-signed Pro entitlement for the signed-in user.
-final isProProvider = Provider<bool>((ref) => ref.watch(entitlementProvider).isProAt(ref.watch(minuteProvider)));
+/// Owner preview build only: `--dart-define=SIRAJ_PRO_PREVIEW=true` unlocks
+/// Pro without a purchase so the Pro screens can be looked at. It is a
+/// compile-time constant: normal and Play Store builds do not contain this
+/// path and it can not be switched on at runtime.
+const kProPreviewBuild = bool.fromEnvironment('SIRAJ_PRO_PREVIEW');
+
+/// True only with a valid, server-signed Pro entitlement for the signed-in user
+/// (or in the owner preview build above).
+final isProProvider = Provider<bool>(
+  (ref) => kProPreviewBuild || ref.watch(entitlementProvider).isProAt(ref.watch(minuteProvider)),
+);

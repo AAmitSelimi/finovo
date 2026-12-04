@@ -3085,6 +3085,10 @@ class AppLocalizationsSq extends AppLocalizations {
       'Shënim: fshirja e llogarisë nuk e anulon abonimin aktiv në Google Play. Anuloje më parë te “Menaxho abonimin”.';
 
   @override
+  String get proPreviewBuild =>
+      'Version paraparje: Pro është zhbllokuar këtu pa blerje, vetëm për ta parë. Ky version nuk është për Google Play.';
+
+  @override
   String get statsTitle => 'Statistika e mësimit';
 
   @override
