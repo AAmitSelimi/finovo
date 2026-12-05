@@ -878,6 +878,8 @@
   "proLearnMore": "Shiko SIRAJ Pro",
   "proProfileSubtitle": "Statistika e mësimit dhe mbështetje",
   "proAccountDeleteWarning": "Shënim: fshirja e llogarisë nuk e anulon abonimin aktiv në Google Play. Anuloje më parë te “Menaxho abonimin”.",
+  "proMenuTitle": "Funksionet Pro",
+  "proMenuLocked": "Këto funksione hapen sapo Pro të jetë aktiv.",
   "proPreviewBuild": "Version paraparje: Pro është zhbllokuar këtu pa blerje, vetëm për ta parë. Ky version nuk është për Google Play.",
   "statsTitle": "Statistika e mësimit",
   "statsDesc": "Përgjigjet e tua të 12 javëve të fundit nga hifzi, lutjet, fjalët, sfida dhe provimi. Të dhënat mbeten në këtë pajisje.",

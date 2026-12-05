@@ -1789,6 +1789,8 @@
   "proLearnMore": "SIRAJ Pro ansehen",
   "proProfileSubtitle": "Lernstatistik und Unterstützung",
   "proAccountDeleteWarning": "Hinweis: Ein laufendes Google-Play-Abo wird durch das Löschen des Kontos nicht gekündigt. Kündige es vorher unter „Abo verwalten“.",
+  "proMenuTitle": "Pro-Funktionen",
+  "proMenuLocked": "Diese Funktionen öffnen sich, sobald Pro aktiv ist.",
   "proPreviewBuild": "Vorschau-Build: Pro ist hier ohne Kauf freigeschaltet, nur zum Ansehen. Diese Version ist nicht für Google Play bestimmt.",
   "statsTitle": "Lernstatistik",
   "statsDesc": "Deine Antworten der letzten 12 Wochen aus Hifz, Duas, Wörtern, Challenge und Prüfung. Die Daten bleiben auf diesem Gerät.",

@@ -3090,6 +3090,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Note: deleting the account does not cancel a running Google Play subscription. Cancel it first under “Manage subscription”.';
 
   @override
+  String get proMenuTitle => 'Pro features';
+
+  @override
+  String get proMenuLocked => 'These features open once Pro is active.';
+
+  @override
   String get proPreviewBuild =>
       'Preview build: Pro is unlocked here without a purchase, for viewing only. This version is not for Google Play.';
 

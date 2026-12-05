@@ -878,6 +878,8 @@
   "proLearnMore": "SIRAJ Pro’yu incele",
   "proProfileSubtitle": "Öğrenme istatistiği ve destek",
   "proAccountDeleteWarning": "Not: Hesabı silmek devam eden Google Play aboneliğini iptal etmez. Önce “Aboneliği yönet” bölümünden iptal et.",
+  "proMenuTitle": "Pro özellikleri",
+  "proMenuLocked": "Bu özellikler Pro etkin olduğunda açılır.",
   "proPreviewBuild": "Önizleme sürümü: Pro burada satın almadan, yalnızca görüntülemek için açık. Bu sürüm Google Play için değildir.",
   "statsTitle": "Öğrenme istatistiği",
   "statsDesc": "Son 12 haftadaki hıfz, dua, kelime, meydan okuma ve sınav cevapların. Veriler bu cihazda kalır.",

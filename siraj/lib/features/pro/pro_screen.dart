@@ -94,6 +94,20 @@ String proErrorText(AppLocalizations l, String? code) => switch (code) {
 
 Future<void> openManageSubscriptions() => launchUrl(ProConfig.manageUri, mode: LaunchMode.externalApplication);
 
+/// One entry of the Pro menu. Every Pro feature is listed here and only here,
+/// so Pro features are not mixed into the free screens.
+class ProFeature {
+  const ProFeature({required this.icon, required this.title, required this.description, required this.route});
+  final IconData icon;
+  final String title;
+  final String description;
+  final String route;
+}
+
+List<ProFeature> proFeatures(AppLocalizations l) => [
+      ProFeature(icon: Icons.insights_outlined, title: l.statsTitle, description: l.proFeatureStats, route: Routes.learningStats),
+    ];
+
 class ProScreen extends ConsumerWidget {
   const ProScreen({super.key});
 
@@ -112,11 +126,30 @@ class ProScreen extends ConsumerWidget {
     return SirajPage(title: l.proTitle, showBack: true, children: [
       Text(l.proTagline, style: tt.bodyLarge),
       const SizedBox(height: SirajSpace.m),
+      SectionHeader(l.proMenuTitle, icon: Icons.workspace_premium_outlined),
+      const SizedBox(height: SirajSpace.s),
+      SirajCard(
+        padding: EdgeInsets.zero,
+        child: Column(children: [
+          for (final f in proFeatures(l))
+            ListTile(
+              leading: Icon(f.icon, color: t.primary),
+              title: Text(f.title),
+              subtitle: Text(f.description),
+              // Without Pro the entry is shown as locked and does nothing.
+              trailing: Icon(isPro ? Icons.chevron_right : Icons.lock_outline, color: isPro ? null : t.textSecondary),
+              enabled: isPro,
+              onTap: isPro ? () => context.push(f.route) : null,
+            ),
+        ]),
+      ),
+      if (!isPro) ...[
+        const SizedBox(height: SirajSpace.xs),
+        Text(l.proMenuLocked, style: tt.bodySmall?.copyWith(color: t.textSecondary)),
+      ],
+      const SizedBox(height: SirajSpace.m),
       SirajCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.proIncludes, style: tt.titleMedium),
-          const SizedBox(height: SirajSpace.s),
-          _Bullet(Icons.insights_outlined, l.proFeatureStats),
           _Bullet(Icons.favorite_outline, l.proFeatureSupport),
           const Divider(height: SirajSpace.l),
           _Bullet(Icons.lock_open_outlined, l.proFreeStays, color: t.textSecondary),

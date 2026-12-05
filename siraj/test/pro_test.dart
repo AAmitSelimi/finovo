@@ -398,6 +398,7 @@ void main() {
         GoRoute(path: '/', builder: (_, _) => screen),
         GoRoute(path: Routes.pro, builder: (_, _) => const ProScreen()),
         GoRoute(path: Routes.account, builder: (_, _) => const Scaffold(body: Text('ACCOUNT'))),
+        GoRoute(path: Routes.learningStats, builder: (_, _) => const LearningStatsScreen()),
       ]);
       await tester.pumpWidget(ProviderScope(
         overrides: o,
@@ -476,6 +477,22 @@ void main() {
       await pump(tester, const ProScreen(), await setup(uid: userA, backend: FakeBackend()..token = tok('onHold'), gateway: FakeGateway()));
       expect(find.text(de.proOnHold), findsOneWidget);
       expect(find.widgetWithText(FilledButton, de.proManage), findsOneWidget);
+    });
+
+    testWidgets('Pro menu: every Pro feature listed, locked without Pro, opens with Pro', (tester) async {
+      await pump(tester, const ProScreen(), await setup(uid: userA, backend: FakeBackend()..token = tok('free'), gateway: FakeGateway()));
+      expect(find.text(de.proMenuTitle), findsOneWidget);
+      expect(find.text(de.proMenuLocked), findsOneWidget);
+      await tester.tap(find.text(de.statsTitle));
+      await flush(tester);
+      expect(find.byType(LearningStatsScreen), findsNothing);
+
+      await pump(tester, const ProScreen(), await setup(uid: userA, backend: FakeBackend()..token = tok('pro'), gateway: FakeGateway()));
+      expect(find.text(de.proMenuLocked), findsNothing);
+      await tester.tap(find.text(de.statsTitle));
+      await flush(tester);
+      expect(find.byType(LearningStatsScreen), findsOneWidget);
+      expect(find.text(de.proLocked), findsNothing);
     });
 
     testWidgets('statistics are locked without Pro and shown with Pro', (tester) async {

@@ -3060,6 +3060,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'تنبيه: حذف الحساب لا يلغي اشتراك Google Play الجاري. ألغِه أولًا من «إدارة الاشتراك».';
 
   @override
+  String get proMenuTitle => 'ميزات برو';
+
+  @override
+  String get proMenuLocked => 'تُفتح هذه الميزات عند تفعيل برو.';
+
+  @override
   String get proPreviewBuild =>
       'نسخة معاينة: برو مفعّل هنا دون شراء للعرض فقط. هذه النسخة ليست لـ Google Play.';
 

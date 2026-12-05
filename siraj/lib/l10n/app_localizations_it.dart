@@ -3103,6 +3103,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nota: eliminare l’account non annulla un abbonamento Google Play in corso. Annullalo prima da “Gestisci abbonamento”.';
 
   @override
+  String get proMenuTitle => 'Funzioni Pro';
+
+  @override
+  String get proMenuLocked => 'Queste funzioni si aprono quando Pro è attivo.';
+
+  @override
   String get proPreviewBuild =>
       'Build di anteprima: Pro è sbloccato qui senza acquisto, solo per la visione. Questa versione non è per Google Play.';
 

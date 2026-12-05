@@ -253,17 +253,6 @@ class StudyPlanScreen extends ConsumerWidget {
           ],
         ]),
       ),
-      const SizedBox(height: SirajSpace.s),
-      SirajCard(
-        padding: EdgeInsets.zero,
-        child: ListTile(
-          leading: Icon(Icons.insights_outlined, color: t.primary),
-          title: Text(l.statsTitle),
-          subtitle: Text(l.proTitle),
-          trailing: const Icon(Icons.workspace_premium_outlined),
-          onTap: () => context.push(Routes.learningStats),
-        ),
-      ),
       const SizedBox(height: SirajSpace.m),
       Text(l.planPrivacy, style: tt.labelSmall?.copyWith(color: t.textSecondary)),
     ]);

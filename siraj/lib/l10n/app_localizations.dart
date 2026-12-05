@@ -5374,6 +5374,18 @@ abstract class AppLocalizations {
   /// **'Hinweis: Ein laufendes Google-Play-Abo wird durch das Löschen des Kontos nicht gekündigt. Kündige es vorher unter „Abo verwalten“.'**
   String get proAccountDeleteWarning;
 
+  /// No description provided for @proMenuTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Pro-Funktionen'**
+  String get proMenuTitle;
+
+  /// No description provided for @proMenuLocked.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Funktionen öffnen sich, sobald Pro aktiv ist.'**
+  String get proMenuLocked;
+
   /// No description provided for @proPreviewBuild.
   ///
   /// In de, this message translates to:
