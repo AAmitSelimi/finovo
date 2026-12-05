@@ -75,6 +75,17 @@ void main() {
     });
   });
 
+  test('every photo exists; rukuʿ has none (rejected images)', () {
+    for (final k in GuideKind.values) {
+      final path = guidePhoto(k);
+      if (k == GuideKind.ruku) {
+        expect(path, isNull);
+      } else {
+        expect(File(path!).existsSync(), isTrue, reason: path);
+      }
+    }
+  });
+
   group('screen', () {
     Future<void> pump(WidgetTester tester) async {
       SharedPreferences.setMockInitialValues({});
@@ -129,6 +140,26 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('prev')));
       await tester.pumpAndSettle();
       expect(find.text(de.guidePoseSurah), findsWidgets);
+    });
+
+    testWidgets('photo view with AI note; rukuʿ falls back to the drawing; toggle to drawing', (tester) async {
+      await pump(tester);
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.text(de.guidePhotoAi), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(find.byKey(const ValueKey('next')));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text(de.guidePoseRuku), findsWidgets);
+      expect(find.byType(Image), findsNothing);
+      expect(find.text(de.guidePhotoMissing), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('next')));
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsOneWidget);
+      await tester.tap(find.text(de.guideViewDrawing));
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNothing);
+      expect(find.byKey(const ValueKey('photoNote')), findsNothing);
     });
 
     testWidgets('choosing Maghrib switches to 3 rakʿahs; play advances on its own', (tester) async {

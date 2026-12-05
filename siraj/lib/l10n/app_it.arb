@@ -1077,5 +1077,9 @@
   "guidePoseTashahhud": "Seduta con tashahhud",
   "guidePoseSalawat": "Salawat sul Profeta ﷺ",
   "guidePoseTaslimRight": "Saluto a destra",
-  "guidePoseTaslimLeft": "Saluto a sinistra"
+  "guidePoseTaslimLeft": "Saluto a sinistra",
+  "guideViewPhoto": "Foto",
+  "guideViewDrawing": "Disegno",
+  "guidePhotoAi": "Immagine creata con l’IA. Mostra la postura, non una persona reale.",
+  "guidePhotoMissing": "Per questo passo non c’è ancora una foto adatta, quindi vedi il disegno."
 }

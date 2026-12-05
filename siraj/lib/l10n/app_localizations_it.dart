@@ -3864,4 +3864,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guidePoseTaslimLeft => 'Saluto a sinistra';
+
+  @override
+  String get guideViewPhoto => 'Foto';
+
+  @override
+  String get guideViewDrawing => 'Disegno';
+
+  @override
+  String get guidePhotoAi =>
+      'Immagine creata con l’IA. Mostra la postura, non una persona reale.';
+
+  @override
+  String get guidePhotoMissing =>
+      'Per questo passo non c’è ancora una foto adatta, quindi vedi il disegno.';
 }

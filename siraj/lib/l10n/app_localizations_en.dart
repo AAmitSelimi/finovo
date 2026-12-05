@@ -3849,4 +3849,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePoseTaslimLeft => 'Salam to the left';
+
+  @override
+  String get guideViewPhoto => 'Photo';
+
+  @override
+  String get guideViewDrawing => 'Drawing';
+
+  @override
+  String get guidePhotoAi =>
+      'Image created with AI. It shows the posture, not a real person.';
+
+  @override
+  String get guidePhotoMissing =>
+      'There is no suitable photo for this step yet, so you see the drawing.';
 }

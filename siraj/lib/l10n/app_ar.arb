@@ -1077,5 +1077,9 @@
   "guidePoseTashahhud": "التشهد",
   "guidePoseSalawat": "الصلاة على النبي ﷺ",
   "guidePoseTaslimRight": "التسليم عن اليمين",
-  "guidePoseTaslimLeft": "التسليم عن اليسار"
+  "guidePoseTaslimLeft": "التسليم عن اليسار",
+  "guideViewPhoto": "صورة",
+  "guideViewDrawing": "رسم",
+  "guidePhotoAi": "صورة مُنشأة بالذكاء الاصطناعي، تُظهر الهيئة وليست لشخص حقيقي.",
+  "guidePhotoMissing": "لا توجد صورة مناسبة لهذه الخطوة بعد، لذلك يظهر الرسم."
 }

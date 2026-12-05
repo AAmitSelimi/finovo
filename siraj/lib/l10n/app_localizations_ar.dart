@@ -3804,4 +3804,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guidePoseTaslimLeft => 'التسليم عن اليسار';
+
+  @override
+  String get guideViewPhoto => 'صورة';
+
+  @override
+  String get guideViewDrawing => 'رسم';
+
+  @override
+  String get guidePhotoAi =>
+      'صورة مُنشأة بالذكاء الاصطناعي، تُظهر الهيئة وليست لشخص حقيقي.';
+
+  @override
+  String get guidePhotoMissing =>
+      'لا توجد صورة مناسبة لهذه الخطوة بعد، لذلك يظهر الرسم.';
 }

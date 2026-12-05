@@ -6573,6 +6573,30 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Friedensgruß nach links'**
   String get guidePoseTaslimLeft;
+
+  /// No description provided for @guideViewPhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto'**
+  String get guideViewPhoto;
+
+  /// No description provided for @guideViewDrawing.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeichnung'**
+  String get guideViewDrawing;
+
+  /// No description provided for @guidePhotoAi.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild mit KI erzeugt. Es zeigt die Haltung, keine echte Person.'**
+  String get guidePhotoAi;
+
+  /// No description provided for @guidePhotoMissing.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diesen Schritt gibt es noch kein passendes Foto, deshalb siehst du die Zeichnung.'**
+  String get guidePhotoMissing;
 }
 
 class _AppLocalizationsDelegate

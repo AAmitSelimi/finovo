@@ -2311,5 +2311,9 @@
   "guidePoseTashahhud": "Sitzen mit Tashahhud",
   "guidePoseSalawat": "Salawat auf den Propheten ﷺ",
   "guidePoseTaslimRight": "Friedensgruß nach rechts",
-  "guidePoseTaslimLeft": "Friedensgruß nach links"
+  "guidePoseTaslimLeft": "Friedensgruß nach links",
+  "guideViewPhoto": "Foto",
+  "guideViewDrawing": "Zeichnung",
+  "guidePhotoAi": "Bild mit KI erzeugt. Es zeigt die Haltung, keine echte Person.",
+  "guidePhotoMissing": "Für diesen Schritt gibt es noch kein passendes Foto, deshalb siehst du die Zeichnung."
 }
