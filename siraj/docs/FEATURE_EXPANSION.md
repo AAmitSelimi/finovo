@@ -500,3 +500,12 @@ All Pro features are listed only in the "Pro-Funktionen" menu on the Pro page (`
 Not built, on purpose: **Verse-Orte** (would need a map service and stores locations – a privacy risk for personal religious activity) and **Situations-Duas** (would need an external weather service and motion detection; not verifiable here).
 
 Not testable in this environment: the real headphone button and lock-screen controls (Android media session). The stepwise pause logic and the playlists are unit-tested; the player itself needs a device.
+
+## Gebet animiert lernen (kostenlos)
+
+- Route `/lernen/gebet-animation`, erreichbar aus der Lektion „Das Gebet Schritt für Schritt“.
+- Auswahl Fajr (2), Dhuhr (4), Asr (4), Maghrib (3), Isha (4) Rakʿas; Rakʿa-Zähler, Schritt-Zähler, Abspielen/Pause, Zurück/Weiter, Von vorne.
+- Animierte, gezeichnete Figur (`PrayerPersonPainter`), kein Foto/Video.
+- Texte ausschließlich aus geprüften Assets: Lektion `salah_steps` (6 Sprachen, Quellen), Duas mit Hadith-Quelle, Al-Fatiha aus dem Quran-Text. Keine neuen religiösen Texte.
+- Tashahhud: Die Erklärung des Propheten ﷺ im Hadith (Bukhari 831) wird nicht rezitiert und ist im Dua-Text als „…“ ausgelassen (Builder-Option `skip`; jedes Teilstück bleibt wörtlich, per Test geprüft).
+- Unterschiede der Rechtsschulen werden aus der Lektion angezeigt; Status „Prüfung durch Gelehrte ausstehend“ bleibt sichtbar.

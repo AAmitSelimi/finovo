@@ -3779,4 +3779,89 @@ class AppLocalizationsIt extends AppLocalizations {
   String coverageSource(int total, int content) {
     return 'Contate secondo l’analisi del Quranic Arabic Corpus: $total parole in totale, di cui $content parole di contenuto con radice. Le particelle non sono contate.';
   }
+
+  @override
+  String get guideTitle => 'Impara la preghiera con l’animazione';
+
+  @override
+  String get guideShort => 'Ogni movimento con testo, significato e fonte';
+
+  @override
+  String guideFard(int n) {
+    return 'Preghiera obbligatoria (fard) · $n rakʿa';
+  }
+
+  @override
+  String guideRakah(int n, int total) {
+    return 'Rakʿa $n di $total';
+  }
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Passo $n di $total';
+  }
+
+  @override
+  String get guideWhatToSay => 'Cosa si dice';
+
+  @override
+  String get guideFatihaLater => 'Recitare al-Fatiha.';
+
+  @override
+  String get guideShowFatiha => 'Mostra al-Fatiha (7 versetti)';
+
+  @override
+  String get guidePlay => 'Riproduci';
+
+  @override
+  String get guidePause => 'Pausa';
+
+  @override
+  String get guidePrev => 'Passo precedente';
+
+  @override
+  String get guideNext => 'Passo successivo';
+
+  @override
+  String get guideRestart => 'Ricomincia';
+
+  @override
+  String get guideFigureNote =>
+      'La figura mostra la sequenza di lato, rivolta verso la qibla (freccia). Dove le scuole differiscono, ad esempio nella posizione delle mani, vedi sotto.';
+
+  @override
+  String get guidePoseQiyam => 'In piedi (qiyām)';
+
+  @override
+  String get guidePoseTakbir => 'Takbīr d’apertura';
+
+  @override
+  String get guidePoseFatiha => 'Recitazione';
+
+  @override
+  String get guidePoseSurah => 'Altri versetti';
+
+  @override
+  String get guidePoseRuku => 'Inchino (rukūʿ)';
+
+  @override
+  String get guidePoseItidal => 'Rialzarsi (iʿtidāl)';
+
+  @override
+  String get guidePoseSujud => 'Prosternazione (sujūd)';
+
+  @override
+  String get guidePoseJalsa => 'Seduta tra le prosternazioni';
+
+  @override
+  String get guidePoseTashahhud => 'Seduta con tashahhud';
+
+  @override
+  String get guidePoseSalawat => 'Salawat sul Profeta ﷺ';
+
+  @override
+  String get guidePoseTaslimRight => 'Saluto a destra';
+
+  @override
+  String get guidePoseTaslimLeft => 'Saluto a sinistra';
 }

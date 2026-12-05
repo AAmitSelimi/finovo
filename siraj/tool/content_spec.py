@@ -73,7 +73,9 @@ HADITH_DUAS = [
          translit='Samiʿallāhu liman ḥamidah, rabbanā lakal-ḥamd.', de='Allah hört den, der Ihn lobt. Unser Herr, Dir gebührt das Lob.'),
     dict(id='sujud', cat='prayer', ref='muslim:1814', seg=5, repeat=3,
          translit="Subḥāna rabbiyal-aʿlā.", de='Gepriesen sei mein Herr, der Höchste.'),
+    # skip: the Prophet's ﷺ explanation inside the hadith is not recited.
     dict(id='tashahhud', cat='prayer', ref='bukhari:831', seg=1, start='التحيات لله', end='عبده ورسوله', repeat=1,
+         skip=[('فانكم اذا قلتموها', 'السماء والارض')],
          translit="At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt, as-salāmu ʿalayka ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh, as-salāmu ʿalaynā wa ʿalā ʿibādillāhiṣ-ṣāliḥīn … ashhadu an lā ilāha illallāh, wa ashhadu anna Muḥammadan ʿabduhū wa rasūluh.",
          de='Alle Grüße, Gebete und guten Worte gebühren Allah. Friede sei mit dir, o Prophet, und die Barmherzigkeit Allahs und Sein Segen. Friede sei mit uns und mit den rechtschaffenen Dienern Allahs … Ich bezeuge, dass es keinen Gott außer Allah gibt, und ich bezeuge, dass Muhammad Sein Diener und Gesandter ist.'),
     dict(id='salawat_ibrahimiyya', cat='prayer', ref='bukhari:3370', seg=1, start='اللهم صل', repeat=1,

@@ -3719,4 +3719,89 @@ class AppLocalizationsAr extends AppLocalizations {
   String coverageSource(int total, int content) {
     return 'محسوبة من التحليل الصرفي لمدوّنة القرآن العربية: $total كلمة إجمالًا، منها $content كلمة محتوى ذات جذر. لا تُحتسب الحروف.';
   }
+
+  @override
+  String get guideTitle => 'تعلّم الصلاة بالرسوم المتحركة';
+
+  @override
+  String get guideShort => 'كل حركة مع النص والمعنى والمصدر';
+
+  @override
+  String guideFard(int n) {
+    return 'الفريضة · $n ركعات';
+  }
+
+  @override
+  String guideRakah(int n, int total) {
+    return 'الركعة $n من $total';
+  }
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'الخطوة $n من $total';
+  }
+
+  @override
+  String get guideWhatToSay => 'ما يُقال';
+
+  @override
+  String get guideFatihaLater => 'قراءة الفاتحة.';
+
+  @override
+  String get guideShowFatiha => 'عرض الفاتحة (7 آيات)';
+
+  @override
+  String get guidePlay => 'تشغيل';
+
+  @override
+  String get guidePause => 'إيقاف مؤقت';
+
+  @override
+  String get guidePrev => 'الخطوة السابقة';
+
+  @override
+  String get guideNext => 'الخطوة التالية';
+
+  @override
+  String get guideRestart => 'من البداية';
+
+  @override
+  String get guideFigureNote =>
+      'يُظهر الشكل ترتيب الصلاة من الجانب متجهًا إلى القبلة (السهم). ما اختلفت فيه المذاهب، كوضع اليدين، مذكور في الأسفل.';
+
+  @override
+  String get guidePoseQiyam => 'القيام';
+
+  @override
+  String get guidePoseTakbir => 'تكبيرة الإحرام';
+
+  @override
+  String get guidePoseFatiha => 'القراءة';
+
+  @override
+  String get guidePoseSurah => 'قراءة ما تيسّر';
+
+  @override
+  String get guidePoseRuku => 'الركوع';
+
+  @override
+  String get guidePoseItidal => 'الاعتدال';
+
+  @override
+  String get guidePoseSujud => 'السجود';
+
+  @override
+  String get guidePoseJalsa => 'الجلسة بين السجدتين';
+
+  @override
+  String get guidePoseTashahhud => 'التشهد';
+
+  @override
+  String get guidePoseSalawat => 'الصلاة على النبي ﷺ';
+
+  @override
+  String get guidePoseTaslimRight => 'التسليم عن اليمين';
+
+  @override
+  String get guidePoseTaslimLeft => 'التسليم عن اليسار';
 }

@@ -95,11 +95,32 @@ def extract(text, seg, start=None, end=None):
             fail('extraction not verbatim')
     return out
 
+def cut(out, source, first, last):
+    """Removes the passage from marker [first] to marker [last] (inclusive,
+    unvocalised) and puts ' … ' in its place. Both remaining parts must
+    still be verbatim substrings of [source]."""
+    n, idx = norm_map(out)
+    a = n.find(norm(first))
+    if a < 0: fail('skip start marker not found: ' + first)
+    e = n.find(norm(last), a)
+    if e < 0: fail('skip end marker not found: ' + last)
+    b = e + len(norm(last))
+    oa = idx[a]
+    ob = idx[b] if b < len(idx) else len(out)
+    left = out[:oa].rstrip(' ،,.')
+    right = out[ob:].lstrip(' ،,.')
+    plain = re.sub('‏', '', source)
+    if not left or not right or left not in plain or right not in plain:
+        fail('skip result not verbatim')
+    return left + ' … ' + right
+
 # ---- duas
 duas = []
 for d in spec.HADITH_DUAS:
     h = add_hadith(d['ref'])
     ar = extract(h['ar'], d['seg'], d.get('start'), d.get('end'))
+    for first, last in d.get('skip', []):
+        ar = cut(ar, h['ar'], first, last)
     duas.append({
         'id': d['id'], 'cat': d['cat'], 'also': d.get('also', []), 'kind': 'hadith',
         'ref': d['ref'], 'ar': ar, 'repeat': d.get('repeat', 1),

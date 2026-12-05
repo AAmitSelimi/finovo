@@ -3711,4 +3711,89 @@ class AppLocalizationsTr extends AppLocalizations {
   String coverageSource(int total, int content) {
     return 'Quranic Arabic Corpus kelime analizine göre sayıldı: toplam $total kelime, bunların $content tanesi köklü içerik kelimesi. Edatlar sayılmaz.';
   }
+
+  @override
+  String get guideTitle => 'Namazı animasyonla öğren';
+
+  @override
+  String get guideShort => 'Her hareket metni, anlamı ve kaynağıyla';
+
+  @override
+  String guideFard(int n) {
+    return 'Farz namaz · $n rekât';
+  }
+
+  @override
+  String guideRakah(int n, int total) {
+    return 'Rekât $n / $total';
+  }
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Adım $n / $total';
+  }
+
+  @override
+  String get guideWhatToSay => 'Ne söylenir';
+
+  @override
+  String get guideFatihaLater => 'Fâtiha’yı oku.';
+
+  @override
+  String get guideShowFatiha => 'Fâtiha’yı göster (7 ayet)';
+
+  @override
+  String get guidePlay => 'Oynat';
+
+  @override
+  String get guidePause => 'Duraklat';
+
+  @override
+  String get guidePrev => 'Önceki adım';
+
+  @override
+  String get guideNext => 'Sonraki adım';
+
+  @override
+  String get guideRestart => 'Baştan başla';
+
+  @override
+  String get guideFigureNote =>
+      'Figür sırayı yandan, kıbleye (ok) dönük gösterir. Mezheplerin ayrıldığı yerler, örneğin ellerin tutuluşu, aşağıda yazılıdır.';
+
+  @override
+  String get guidePoseQiyam => 'Kıyam';
+
+  @override
+  String get guidePoseTakbir => 'İftitah tekbiri';
+
+  @override
+  String get guidePoseFatiha => 'Kıraat';
+
+  @override
+  String get guidePoseSurah => 'Zammı sure';
+
+  @override
+  String get guidePoseRuku => 'Rükû';
+
+  @override
+  String get guidePoseItidal => 'Kavme';
+
+  @override
+  String get guidePoseSujud => 'Secde';
+
+  @override
+  String get guidePoseJalsa => 'İki secde arası oturuş';
+
+  @override
+  String get guidePoseTashahhud => 'Teşehhüd';
+
+  @override
+  String get guidePoseSalawat => 'Salli-Bârik';
+
+  @override
+  String get guidePoseTaslimRight => 'Sağa selam';
+
+  @override
+  String get guidePoseTaslimLeft => 'Sola selam';
 }

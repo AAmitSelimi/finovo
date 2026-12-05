@@ -3759,4 +3759,89 @@ class AppLocalizationsSq extends AppLocalizations {
   String coverageSource(int total, int content) {
     return 'Numëruar sipas analizës së fjalëve të Quranic Arabic Corpus: $total fjalë gjithsej, prej tyre $content fjalë përmbajtjeje me rrënjë. Pjesëzat nuk numërohen.';
   }
+
+  @override
+  String get guideTitle => 'Mëso namazin me animacion';
+
+  @override
+  String get guideShort => 'Çdo lëvizje me tekst, kuptim dhe burim';
+
+  @override
+  String guideFard(int n) {
+    return 'Namazi farz · $n rekate';
+  }
+
+  @override
+  String guideRakah(int n, int total) {
+    return 'Rekati $n nga $total';
+  }
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Hapi $n nga $total';
+  }
+
+  @override
+  String get guideWhatToSay => 'Çka thuhet';
+
+  @override
+  String get guideFatihaLater => 'Lexo suren el-Fatiha.';
+
+  @override
+  String get guideShowFatiha => 'Shfaq el-Fatihan (7 ajete)';
+
+  @override
+  String get guidePlay => 'Luaj';
+
+  @override
+  String get guidePause => 'Pauzë';
+
+  @override
+  String get guidePrev => 'Hapi i mëparshëm';
+
+  @override
+  String get guideNext => 'Hapi tjetër';
+
+  @override
+  String get guideRestart => 'Nga fillimi';
+
+  @override
+  String get guideFigureNote =>
+      'Figura e tregon radhën nga anash, e kthyer nga kibla (shigjeta). Ku dallojnë medh’hebet, p.sh. te mbajtja e duarve, shih më poshtë.';
+
+  @override
+  String get guidePoseQiyam => 'Qëndrimi në këmbë (kijam)';
+
+  @override
+  String get guidePoseTakbir => 'Tekbiri hyrës';
+
+  @override
+  String get guidePoseFatiha => 'Leximi';
+
+  @override
+  String get guidePoseSurah => 'Ajete të tjera';
+
+  @override
+  String get guidePoseRuku => 'Përkulja (ruku)';
+
+  @override
+  String get guidePoseItidal => 'Drejtimi (itidal)';
+
+  @override
+  String get guidePoseSujud => 'Sexhdja';
+
+  @override
+  String get guidePoseJalsa => 'Ulja mes dy sexhdeve';
+
+  @override
+  String get guidePoseTashahhud => 'Ulja me teshehud';
+
+  @override
+  String get guidePoseSalawat => 'Salavati për Pejgamberin ﷺ';
+
+  @override
+  String get guidePoseTaslimRight => 'Selami djathtas';
+
+  @override
+  String get guidePoseTaslimLeft => 'Selami majtas';
 }

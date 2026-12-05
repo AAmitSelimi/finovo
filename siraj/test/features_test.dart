@@ -57,7 +57,15 @@ void main() {
         final h = lib.hadith[d.ref];
         expect(h, isNotNull, reason: '${d.id}: missing source ${d.ref}');
         // Only invisible RLM direction marks (U+200F) are dropped; every visible character is verbatim.
-        expect(h!.ar.replaceAll('\u200f', '').contains(d.ar!), isTrue, reason: '${d.id}: Arabic not found verbatim in ${d.ref}');
+        // A passage that is not recited (e.g. the Prophet's ﷺ explanation inside the tashahhud hadith)
+        // is left out as ' … '; every remaining part is verbatim and in the original order.
+        final src = h!.ar.replaceAll('\u200f', '');
+        var from = 0;
+        for (final part in d.ar!.split(' … ')) {
+          final at = src.indexOf(part, from);
+          expect(at, greaterThanOrEqualTo(0), reason: '${d.id}: Arabic not found verbatim (in order) in ${d.ref}');
+          from = at + part.length;
+        }
       }
     });
 

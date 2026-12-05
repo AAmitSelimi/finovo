@@ -232,6 +232,11 @@ for _k in S5:
     assert _k not in S, _k
 S.update(S5)
 PLACEHOLDERS.update(P5)
+from l10n_guide import S6, P6
+for _k in S6:
+    assert _k not in S, _k
+S.update(S6)
+PLACEHOLDERS.update(P6)
 out = os.path.join(os.path.dirname(__file__), '..', 'lib', 'l10n')
 os.makedirs(out, exist_ok=True)
 for i, lang in enumerate(LANGS):

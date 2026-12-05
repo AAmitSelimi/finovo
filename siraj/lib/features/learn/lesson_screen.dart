@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/design/siraj_tokens.dart';
 import '../../core/l10n/locale_controller.dart';
+import '../../core/router/app_router.dart';
 import '../../core/widgets/components.dart';
 import '../content/content_models.dart';
 import '../content/content_widgets.dart';
@@ -51,6 +53,24 @@ class LessonScreen extends ConsumerWidget {
               ]),
             ]),
           ),
+          if (lesson.id == 'salah_steps') ...[
+            const SizedBox(height: SirajSpace.s),
+            SirajCard(
+              key: const ValueKey('openPrayerGuide'),
+              onTap: () => context.push(Routes.prayerGuide),
+              child: Row(children: [
+                Icon(Icons.play_circle_fill, color: t.primary, size: 40),
+                const SizedBox(width: SirajSpace.m),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(l.guideTitle, style: tt.titleMedium),
+                    Text(l.guideShort, style: tt.bodySmall?.copyWith(color: t.textSecondary)),
+                  ]),
+                ),
+                const CircleChevron(),
+              ]),
+            ),
+          ],
           const SizedBox(height: SirajSpace.s),
           SwitchListTile(
             value: learn.beginner,
@@ -80,7 +100,7 @@ class LessonScreen extends ConsumerWidget {
                 ]),
                 if (step.dua != null && lib.dua(step.dua!) != null) ...[
                   const SizedBox(height: SirajSpace.s),
-                  _InlineDua(dua: lib.dua(step.dua!)!, beginner: learn.beginner),
+                  InlineDua(dua: lib.dua(step.dua!)!, beginner: learn.beginner),
                 ],
                 if (step.refs.isNotEmpty) ...[const SizedBox(height: SirajSpace.s), SourceChips(step.refs, lib: lib)],
               ]),
@@ -113,8 +133,8 @@ class LessonScreen extends ConsumerWidget {
   }
 }
 
-class _InlineDua extends StatelessWidget {
-  const _InlineDua({required this.dua, required this.beginner});
+class InlineDua extends StatelessWidget {
+  const InlineDua({super.key, required this.dua, required this.beginner});
   final Dua dua;
   final bool beginner;
 

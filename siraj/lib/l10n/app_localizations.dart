@@ -6417,6 +6417,162 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Gezählt nach der Wortanalyse des Quranic Arabic Corpus: {total} Wörter insgesamt, davon {content} Inhaltswörter mit Wurzel. Partikeln werden nicht mitgezählt.'**
   String coverageSource(int total, int content);
+
+  /// No description provided for @guideTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gebet animiert lernen'**
+  String get guideTitle;
+
+  /// No description provided for @guideShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Bewegung mit Text, Bedeutung und Quelle'**
+  String get guideShort;
+
+  /// No description provided for @guideFard.
+  ///
+  /// In de, this message translates to:
+  /// **'Pflichtgebet (Fard) · {n} Rakʿas'**
+  String guideFard(int n);
+
+  /// No description provided for @guideRakah.
+  ///
+  /// In de, this message translates to:
+  /// **'Rakʿa {n} von {total}'**
+  String guideRakah(int n, int total);
+
+  /// No description provided for @guideStepOf.
+  ///
+  /// In de, this message translates to:
+  /// **'Schritt {n} von {total}'**
+  String guideStepOf(int n, int total);
+
+  /// No description provided for @guideWhatToSay.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wird gesagt'**
+  String get guideWhatToSay;
+
+  /// No description provided for @guideFatihaLater.
+  ///
+  /// In de, this message translates to:
+  /// **'Al-Fatiha rezitieren.'**
+  String get guideFatihaLater;
+
+  /// No description provided for @guideShowFatiha.
+  ///
+  /// In de, this message translates to:
+  /// **'Al-Fatiha (7 Verse) anzeigen'**
+  String get guideShowFatiha;
+
+  /// No description provided for @guidePlay.
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get guidePlay;
+
+  /// No description provided for @guidePause.
+  ///
+  /// In de, this message translates to:
+  /// **'Pause'**
+  String get guidePause;
+
+  /// No description provided for @guidePrev.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriger Schritt'**
+  String get guidePrev;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Schritt'**
+  String get guideNext;
+
+  /// No description provided for @guideRestart.
+  ///
+  /// In de, this message translates to:
+  /// **'Von vorne'**
+  String get guideRestart;
+
+  /// No description provided for @guideFigureNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Figur zeigt den Ablauf von der Seite, zur Qibla (Pfeil) gewandt. Wo sich die Rechtsschulen unterscheiden, etwa bei der Haltung der Hände, steht es unten.'**
+  String get guideFigureNote;
+
+  /// No description provided for @guidePoseQiyam.
+  ///
+  /// In de, this message translates to:
+  /// **'Stehen (Qiyām)'**
+  String get guidePoseQiyam;
+
+  /// No description provided for @guidePoseTakbir.
+  ///
+  /// In de, this message translates to:
+  /// **'Eröffnungs-Takbīr'**
+  String get guidePoseTakbir;
+
+  /// No description provided for @guidePoseFatiha.
+  ///
+  /// In de, this message translates to:
+  /// **'Rezitation'**
+  String get guidePoseFatiha;
+
+  /// No description provided for @guidePoseSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitere Verse'**
+  String get guidePoseSurah;
+
+  /// No description provided for @guidePoseRuku.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbeugung (Rukūʿ)'**
+  String get guidePoseRuku;
+
+  /// No description provided for @guidePoseItidal.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufrichten (Iʿtidāl)'**
+  String get guidePoseItidal;
+
+  /// No description provided for @guidePoseSujud.
+  ///
+  /// In de, this message translates to:
+  /// **'Niederwerfung (Sujūd)'**
+  String get guidePoseSujud;
+
+  /// No description provided for @guidePoseJalsa.
+  ///
+  /// In de, this message translates to:
+  /// **'Sitzen zwischen den Niederwerfungen'**
+  String get guidePoseJalsa;
+
+  /// No description provided for @guidePoseTashahhud.
+  ///
+  /// In de, this message translates to:
+  /// **'Sitzen mit Tashahhud'**
+  String get guidePoseTashahhud;
+
+  /// No description provided for @guidePoseSalawat.
+  ///
+  /// In de, this message translates to:
+  /// **'Salawat auf den Propheten ﷺ'**
+  String get guidePoseSalawat;
+
+  /// No description provided for @guidePoseTaslimRight.
+  ///
+  /// In de, this message translates to:
+  /// **'Friedensgruß nach rechts'**
+  String get guidePoseTaslimRight;
+
+  /// No description provided for @guidePoseTaslimLeft.
+  ///
+  /// In de, this message translates to:
+  /// **'Friedensgruß nach links'**
+  String get guidePoseTaslimLeft;
 }
 
 class _AppLocalizationsDelegate
