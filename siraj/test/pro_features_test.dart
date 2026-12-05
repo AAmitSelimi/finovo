@@ -20,6 +20,8 @@ import 'package:siraj/core/storage/prefs.dart';
 import 'package:siraj/features/calendar/hijri.dart';
 import 'package:siraj/features/hifz/hifz_state.dart';
 import 'package:siraj/features/pro/audio_hifz.dart';
+import 'package:siraj/features/pro/hifz_map.dart';
+import 'package:siraj/features/pro/hifz_planner.dart';
 import 'package:siraj/features/pro/memory_palace.dart';
 import 'package:siraj/features/pro/mutashabihat_trainer.dart';
 import 'package:siraj/features/pro/page_memory.dart';
@@ -28,12 +30,14 @@ import 'package:siraj/features/pro/pro_screen.dart';
 import 'package:siraj/features/pro/root_network.dart';
 import 'package:siraj/features/pro/time_capsule.dart';
 import 'package:siraj/features/pro/weekly_verse.dart';
+import 'package:siraj/features/pro/word_coverage.dart';
 import 'package:siraj/features/quran/audio/quran_audio.dart';
 import 'package:siraj/features/quran/data/quran_repository.dart';
 import 'package:siraj/features/quran/domain/quran_models.dart';
 import 'package:siraj/features/quran/tools/similar_ayahs.dart';
 import 'package:siraj/features/ramadan/ramadan_logic.dart';
 import 'package:siraj/features/study/morphology.dart';
+import 'package:siraj/features/study/word_quiz.dart';
 import 'package:siraj/l10n/app_localizations.dart';
 
 Object? _json(String p) => jsonDecode(File(p).readAsStringSync());
@@ -283,6 +287,93 @@ void main() {
     });
   });
 
+  group('Hifz-Karte', () {
+    test('pages cover every ayah exactly once', () {
+      final pages = pageAyahs(meta);
+      expect(pages.length, 604);
+      expect(pages.fold<int>(0, (a, p) => a + p.length), 6236);
+      expect(pages.first, [for (var a = 1; a <= 7; a++) AyahRef(1, a)]);
+      expect(pages.last.first, const AyahRef(112, 1));
+      expect(pages.last.last, const AyahRef(114, 6));
+    });
+
+    test('page status follows the plan and the strong cards', () {
+      final d = DateTime(2026, 12, 5);
+      final h = HifzState(ranges: const [HifzRange(1, 1, 7), HifzRange(2, 1, 3)], cards: {
+        for (var a = 1; a <= 7; a++) '1:$a': HifzCard(due: d, interval: 30),
+        for (var a = 1; a <= 3; a++) '2:$a': HifzCard(due: d),
+      });
+      final info = hifzPages(meta, h);
+      expect(info[0].status, PageHifz.strong);
+      expect(info[1].status, PageHifz.partly); // page 2 is 2:1–5
+      expect(info[1].inPlan, 3);
+      expect(info[2].status, PageHifz.none);
+      final h2 = HifzState(ranges: const [HifzRange(1, 1, 7)], cards: {'1:1': HifzCard(due: d, interval: 30)});
+      expect(hifzPages(meta, h2)[0].status, PageHifz.learning);
+    });
+  });
+
+  group('Hifz-Planer', () {
+    test('forecast counts overdue revisions today and ignores later ones', () {
+      final d = DateTime(2026, 12, 5);
+      final h = HifzState(cards: {
+        '1:1': HifzCard(due: d.subtract(const Duration(days: 4))),
+        '1:2': HifzCard(due: d),
+        '1:3': HifzCard(due: DateTime(2026, 12, 7)),
+        '1:4': HifzCard(due: DateTime(2027, 3, 1)),
+      });
+      final f = reviewForecast(h, DateTime(2026, 12, 5, 18), 30);
+      expect(f.length, 30);
+      expect(f[0], 2);
+      expect(f[2], 1);
+      expect(f.fold<int>(0, (a, b) => a + b), 3);
+    });
+
+    test('remaining verses, finish date and pace', () {
+      const h = HifzState(ranges: [HifzRange(67, 1, 10)]);
+      expect(remainingAyahs(meta, h, 67), 20);
+      expect(remainingAyahs(meta, h, 0), 6226);
+      final d = DateTime(2026, 12, 5);
+      expect(finishDate(20, 3, d), DateTime(2026, 12, 11)); // 7 days
+      expect(finishDate(0, 3, d), isNull);
+      expect(perDayFor(20, d, DateTime(2026, 12, 14)), 2); // 10 days
+      expect(perDayFor(0, d, DateTime(2026, 12, 14)), 0);
+    });
+
+    test('the goal is kept on this device', () async {
+      final p = await freshPrefs();
+      await container(p).read(hifzGoalProvider.notifier).set(const HifzGoal(scope: 18, perDay: 5));
+      final g = container(p).read(hifzGoalProvider);
+      expect((g.scope, g.perDay), (18, 5));
+    });
+  });
+
+  group('Wortschatz-Abdeckung', () {
+    test('coverage counts occurrences of the words in the deck', () {
+      final empty = wordCoverage(morph, const {});
+      expect(empty.learning, 0);
+      expect(empty.total, morph.lemmaCount.fold<int>(0, (a, b) => a + b));
+      expect(empty.contentTotal, lessThan(empty.total));
+      final top = morph.studyLemmas.first;
+      final d = DateTime(2026, 12, 5);
+      final c = wordCoverage(morph, {lemmaKey(morph, top): HifzCard(due: d, interval: 30)});
+      expect(c.learning, morph.lemmaCount[top.id]);
+      expect(c.strong, morph.lemmaCount[top.id]);
+      final next = bestNextWords(morph, {lemmaKey(morph, top): HifzCard(due: d)});
+      expect(next.length, 10);
+      expect(next.contains(top), isFalse);
+      expect(next.first, morph.studyLemmas[1]);
+    });
+
+    test('milestones grow with the share', () {
+      final a = wordsNeededFor(morph, 0.5), b = wordsNeededFor(morph, 0.75), c = wordsNeededFor(morph, 0.9);
+      expect(a, greaterThan(0));
+      expect(a, lessThan(b));
+      expect(b, lessThan(c));
+      expect(c, lessThanOrEqualTo(morph.studyLemmas.length));
+    });
+  });
+
   group('screens', () {
     Future<void> flush(WidgetTester tester) async {
       for (var i = 0; i < 10; i++) {
@@ -306,6 +397,9 @@ void main() {
         GoRoute(path: Routes.proWeekly, builder: (_, _) => const WeeklyVerseScreen()),
         GoRoute(path: Routes.proCapsule, builder: (_, _) => const TimeCapsuleScreen()),
         GoRoute(path: Routes.proRootNetwork, builder: (_, _) => const RootNetworkScreen()),
+        GoRoute(path: Routes.proHifzMap, builder: (_, _) => const HifzMapScreen()),
+        GoRoute(path: Routes.proPlanner, builder: (_, _) => const HifzPlannerScreen()),
+        GoRoute(path: Routes.proCoverage, builder: (_, _) => const WordCoverageScreen()),
         GoRoute(path: Routes.hifz, builder: (_, _) => const Scaffold(body: Text('HIFZ'))),
       ]);
       final List<Override> o = [
@@ -337,6 +431,9 @@ void main() {
       Routes.proWeekly: de.weeklyDayTitle(1, de.weeklyStep1),
       Routes.proCapsule: de.capsuleSeal,
       Routes.proRootNetwork: de.rootNetFrequent,
+      Routes.proHifzMap: de.hifzMapPartly,
+      Routes.proPlanner: de.plannerGoal,
+      Routes.proCoverage: de.coverageMilestones,
     };
 
     testWidgets('every Pro feature is listed in the Pro menu', (tester) async {
@@ -345,7 +442,7 @@ void main() {
         await tester.scrollUntilVisible(find.text(f.title), 200, scrollable: find.byType(Scrollable).first);
         expect(find.text(f.title), findsOneWidget);
       }
-      expect(proFeatures(de).length, 9);
+      expect(proFeatures(de).length, 12);
     });
 
     for (final e in routes.entries) {
@@ -417,6 +514,30 @@ void main() {
       });
       expect(find.textContaining('Al-Mulk 67:1–5'), findsOneWidget);
       expect(find.text(de.headsetStart), findsOneWidget);
+    });
+
+    testWidgets('coverage: adding the suggested words fills the vocabulary', (tester) async {
+      await pump(tester, Routes.proCoverage, pro: true);
+      expect(find.text(de.coverageDeck(0)), findsOneWidget);
+      final add = find.text(de.coverageAddAll(10));
+      await tester.scrollUntilVisible(add, 300, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(add);
+      await tester.pumpAndSettle();
+      await tester.tap(add);
+      await flush(tester);
+      await tester.scrollUntilVisible(find.text(de.coverageDeck(10)), -300, scrollable: find.byType(Scrollable).first);
+      expect(find.text(de.coverageDeck(10)), findsOneWidget);
+    });
+
+    testWidgets('hifz map: tapping a page shows its details', (tester) async {
+      await pump(tester, Routes.proHifzMap, pro: true, prefs: {
+        PrefKeys.hifz: jsonEncode(const HifzState(ranges: [HifzRange(1, 1, 7)]).toJson()),
+      });
+      expect(find.text(de.hifzMapPages(1, 604)), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('page1')));
+      await tester.pump();
+      await tester.scrollUntilVisible(find.text(de.hifzMapPageLine(7, 7, 0)), 400, scrollable: find.byType(Scrollable).first);
+      expect(find.text(de.hifzMapPageLine(7, 7, 0)), findsOneWidget);
     });
 
     testWidgets('root network: tapping a root opens its network', (tester) async {

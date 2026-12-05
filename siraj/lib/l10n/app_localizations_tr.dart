@@ -3517,4 +3517,198 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get rootNetSource =>
       'Quranic Arabic Corpus’un kelime analizinden (lemma ve kökler) hesaplanmıştır. Sıralama: ortak ayetlerin iki kökün tüm ayetlerine oranı. Anlam eklenmez.';
+
+  @override
+  String get hifzMapTitle => 'Hıfz haritası';
+
+  @override
+  String get hifzMapShort => '604 Mushaf sayfası bir bakışta';
+
+  @override
+  String get hifzMapDesc =>
+      'Her kutu, cüzlere göre sıralanmış Medine Mushafı’nın bir sayfasıdır. Renk, hıfz planındaki ve pekişmiş kısmı gösterir. Ayrıntı için bir sayfaya dokun.';
+
+  @override
+  String hifzMapPages(int done, int total) {
+    return '$total sayfanın $done tanesi tamamen planda';
+  }
+
+  @override
+  String hifzMapAyahs(int ayahs, int strong, String percent) {
+    return 'Planda $ayahs ayet (Kur’an’ın %$percent’i), $strong tanesi pekişmiş';
+  }
+
+  @override
+  String get hifzMapNone => 'Planda değil';
+
+  @override
+  String get hifzMapPartly => 'Kısmen';
+
+  @override
+  String get hifzMapLearning => 'Sayfanın tamamı planda';
+
+  @override
+  String get hifzMapStrong => 'Sayfanın tamamı pekişmiş';
+
+  @override
+  String hifzMapPageLine(int inPlan, int total, int strong) {
+    return '$total ayetin $inPlan tanesi planda, $strong pekişmiş';
+  }
+
+  @override
+  String get hifzMapSource =>
+      'Sayfalar Tanzil verilerinden (Medine Mushafı). “Pekişmiş”: en son en az üç hafta arayla doğru tekrar edilmiş demektir.';
+
+  @override
+  String get plannerTitle => 'Hıfz planlayıcı';
+
+  @override
+  String get plannerShort => 'Önümüzdeki 30 günün tekrarları ve hedef tarihin';
+
+  @override
+  String get plannerDesc =>
+      'Seni kaç tekrar beklediğini gör ve bir sureyi ya da tüm Kur’an’ı planına ne zaman ekleyeceğini planla.';
+
+  @override
+  String get plannerForecast => 'Tekrarlar';
+
+  @override
+  String plannerToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bugün: $count ayet',
+      one: 'Bugün: 1 ayet',
+      zero: 'Bugün bir şey yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeek(int week, int peak) {
+    return '7 gün: $week tekrar · bir günde en fazla $peak';
+  }
+
+  @override
+  String plannerInDays(int days) {
+    return '$days gün sonra';
+  }
+
+  @override
+  String get plannerForecastNote =>
+      'Bugünkü duruma göre. Her tekrar sonraki tarihi değiştirir, sayılar öğrendikçe değişir.';
+
+  @override
+  String get plannerGoal => 'Hedef';
+
+  @override
+  String get plannerScope => 'Neyi ezberlemek istiyorsun?';
+
+  @override
+  String get plannerWholeQuran => 'Tüm Kur’an';
+
+  @override
+  String plannerPace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Günde $count yeni ayet',
+      one: 'Günde 1 yeni ayet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Planda olmayan $count ayet',
+      one: 'Planda olmayan 1 ayet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerFinish(String date, int days) {
+    return '$date tarihinde biter ($days gün)';
+  }
+
+  @override
+  String get plannerDone => 'Hepsi zaten planında.';
+
+  @override
+  String plannerByMonths(int months, int perDay) {
+    return '$months ayda: günde $perDay';
+  }
+
+  @override
+  String get plannerNote =>
+      'Bu cihazdaki planınla yapılan basit bir hesap. Yeni ayetleri her zamanki gibi hıfz bölümünde eklersin.';
+
+  @override
+  String get coverageTitle => 'Kelime kapsamı';
+
+  @override
+  String get coverageShort =>
+      'Kur’an kelime hazinesinin ne kadarını öğreniyorsun';
+
+  @override
+  String get coverageDesc =>
+      'Kur’an’da birçok kelime çok sık geçer. Öğrendiğin kelimelerin tüm içerik kelimeleri (isim ve fiiller) içindeki payını ve sırada en çok işine yarayacak kelimeleri gör.';
+
+  @override
+  String coverageLearning(String percent) {
+    return 'Öğrendiğin kelimeler: Kur’an’daki tüm içerik kelimelerinin %$percent’i';
+  }
+
+  @override
+  String coverageStrong(String percent) {
+    return 'Bunların pekişmiş olanı: %$percent';
+  }
+
+  @override
+  String coverageDeck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kelime hazinende $count kelime',
+      one: 'Kelime hazinende 1 kelime',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coverageMilestones => 'Kilometre taşları';
+
+  @override
+  String coverageNeeded(int count, int percent) {
+    return 'En sık $count kelime %$percent’ini oluşturur';
+  }
+
+  @override
+  String get coverageNext => 'Sırada öğrenmeye değer';
+
+  @override
+  String coverageGain(String percent) {
+    return 'Bu on kelime birlikte %$percent daha ekler.';
+  }
+
+  @override
+  String coverageWordLine(int count, String root) {
+    return 'Kur’an’da $count kez · kök $root';
+  }
+
+  @override
+  String coverageAddAll(int count) {
+    return '$count kelimenin hepsini ekle';
+  }
+
+  @override
+  String get coverageAll => 'Tüm içerik kelimeleri zaten kelime hazinende.';
+
+  @override
+  String coverageSource(int total, int content) {
+    return 'Quranic Arabic Corpus kelime analizine göre sayıldı: toplam $total kelime, bunların $content tanesi köklü içerik kelimesi. Edatlar sayılmaz.';
+  }
 }

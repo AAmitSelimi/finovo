@@ -3569,4 +3569,199 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rootNetSource =>
       'Computed from the word analysis of the Quranic Arabic Corpus (lemmas and roots). Ranking: shared verses relative to all verses of both roots. No meanings are added.';
+
+  @override
+  String get hifzMapTitle => 'Hifz map';
+
+  @override
+  String get hifzMapShort => 'All 604 mushaf pages at a glance';
+
+  @override
+  String get hifzMapDesc =>
+      'Each box is one page of the Madinah mushaf, ordered by juz. The colour shows what of it is in your hifz plan and what is already consolidated. Tap a page for details.';
+
+  @override
+  String hifzMapPages(int done, int total) {
+    return '$done of $total pages fully in the plan';
+  }
+
+  @override
+  String hifzMapAyahs(int ayahs, int strong, String percent) {
+    return '$ayahs verses in the plan ($percent % of the Quran), $strong of them consolidated';
+  }
+
+  @override
+  String get hifzMapNone => 'Not in the plan';
+
+  @override
+  String get hifzMapPartly => 'Partly';
+
+  @override
+  String get hifzMapLearning => 'Whole page in the plan';
+
+  @override
+  String get hifzMapStrong => 'Whole page consolidated';
+
+  @override
+  String hifzMapPageLine(int inPlan, int total, int strong) {
+    return '$inPlan of $total verses in the plan, $strong consolidated';
+  }
+
+  @override
+  String get hifzMapSource =>
+      'Pages from the Tanzil metadata (Madinah mushaf). “Consolidated” means: last revised correctly with a gap of at least three weeks.';
+
+  @override
+  String get plannerTitle => 'Hifz planner';
+
+  @override
+  String get plannerShort =>
+      'Revisions of the next 30 days and your target date';
+
+  @override
+  String get plannerDesc =>
+      'See how many revisions are coming up and plan when you will have added a surah or the whole Quran to your plan.';
+
+  @override
+  String get plannerForecast => 'Revisions';
+
+  @override
+  String plannerToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due today: $count verses',
+      one: 'Due today: 1 verse',
+      zero: 'Nothing due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeek(int week, int peak) {
+    return '7 days: $week revisions · at most $peak on one day';
+  }
+
+  @override
+  String plannerInDays(int days) {
+    return 'in $days days';
+  }
+
+  @override
+  String get plannerForecastNote =>
+      'As of today. Every revision moves the next date, so the numbers change as you learn.';
+
+  @override
+  String get plannerGoal => 'Goal';
+
+  @override
+  String get plannerScope => 'What do you want to memorise?';
+
+  @override
+  String get plannerWholeQuran => 'The whole Quran';
+
+  @override
+  String plannerPace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new verses a day',
+      one: '1 new verse a day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count verses not yet in the plan',
+      one: '1 verse not yet in the plan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerFinish(String date, int days) {
+    return 'Done on $date (in $days days)';
+  }
+
+  @override
+  String get plannerDone => 'All of it is already in your plan.';
+
+  @override
+  String plannerByMonths(int months, int perDay) {
+    return 'In $months months: $perDay/day';
+  }
+
+  @override
+  String get plannerNote =>
+      'Plain arithmetic on your plan on this device. You add new verses in the hifz section as usual.';
+
+  @override
+  String get coverageTitle => 'Vocabulary coverage';
+
+  @override
+  String get coverageShort =>
+      'How much of the Quran’s vocabulary you are learning';
+
+  @override
+  String get coverageDesc =>
+      'Many words occur very often in the Quran. See which share of all content words (nouns and verbs) your learning words make up and which words help you most next.';
+
+  @override
+  String coverageLearning(String percent) {
+    return 'Your learning words: $percent % of all content words in the Quran';
+  }
+
+  @override
+  String coverageStrong(String percent) {
+    return 'Of these consolidated: $percent %';
+  }
+
+  @override
+  String coverageDeck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words in your vocabulary',
+      one: '1 word in your vocabulary',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coverageMilestones => 'Milestones';
+
+  @override
+  String coverageNeeded(int count, int percent) {
+    return 'The $count most frequent words make up $percent %';
+  }
+
+  @override
+  String get coverageNext => 'Worth learning next';
+
+  @override
+  String coverageGain(String percent) {
+    return 'Together these ten words add another $percent %.';
+  }
+
+  @override
+  String coverageWordLine(int count, String root) {
+    return '$count× in the Quran · root $root';
+  }
+
+  @override
+  String coverageAddAll(int count) {
+    return 'Add all $count to my vocabulary';
+  }
+
+  @override
+  String get coverageAll => 'All content words are already in your vocabulary.';
+
+  @override
+  String coverageSource(int total, int content) {
+    return 'Counted from the word analysis of the Quranic Arabic Corpus: $total words in total, $content of them content words with a root. Particles are not counted.';
+  }
 }

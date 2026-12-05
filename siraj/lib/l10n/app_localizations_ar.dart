@@ -3526,4 +3526,197 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rootNetSource =>
       'محسوبة من التحليل الصرفي لمدوّنة القرآن العربية (المداخل والجذور). الترتيب: الآيات المشتركة نسبةً إلى كل آيات الجذرين. لا تُضاف معانٍ.';
+
+  @override
+  String get hifzMapTitle => 'خريطة الحفظ';
+
+  @override
+  String get hifzMapShort => 'صفحات المصحف الـ604 في لمحة';
+
+  @override
+  String get hifzMapDesc =>
+      'كل مربع صفحة من مصحف المدينة مرتبة حسب الأجزاء. يوضح اللون ما في خطة حفظك منها وما ثبت. اضغط على صفحة للتفاصيل.';
+
+  @override
+  String hifzMapPages(int done, int total) {
+    return '$done من $total صفحة كاملة في الخطة';
+  }
+
+  @override
+  String hifzMapAyahs(int ayahs, int strong, String percent) {
+    return '$ayahs آية في الخطة ($percent٪ من القرآن)، منها $strong مثبتة';
+  }
+
+  @override
+  String get hifzMapNone => 'ليست في الخطة';
+
+  @override
+  String get hifzMapPartly => 'جزئيًا';
+
+  @override
+  String get hifzMapLearning => 'الصفحة كلها في الخطة';
+
+  @override
+  String get hifzMapStrong => 'الصفحة كلها مثبتة';
+
+  @override
+  String hifzMapPageLine(int inPlan, int total, int strong) {
+    return '$inPlan من $total آيات في الخطة، $strong مثبتة';
+  }
+
+  @override
+  String get hifzMapSource =>
+      'الصفحات وفق بيانات تنزيل (مصحف المدينة). «مثبتة» تعني: رُوجعت آخر مرة بنجاح بفاصل ثلاثة أسابيع على الأقل.';
+
+  @override
+  String get plannerTitle => 'مخطِّط الحفظ';
+
+  @override
+  String get plannerShort => 'مراجعات الثلاثين يومًا القادمة وتاريخ هدفك';
+
+  @override
+  String get plannerDesc =>
+      'اعرف كم مراجعة تنتظرك، وخطّط متى تضيف سورة أو القرآن كله إلى خطتك.';
+
+  @override
+  String get plannerForecast => 'المراجعات';
+
+  @override
+  String plannerToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'المستحق اليوم: $count آيات',
+      one: 'المستحق اليوم: آية واحدة',
+      zero: 'لا شيء مستحق اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeek(int week, int peak) {
+    return '7 أيام: $week مراجعة · بحد أقصى $peak في يوم واحد';
+  }
+
+  @override
+  String plannerInDays(int days) {
+    return 'بعد $days يومًا';
+  }
+
+  @override
+  String get plannerForecastNote =>
+      'حسب اليوم. كل مراجعة تغيّر الموعد التالي، فتتغير الأرقام مع تعلّمك.';
+
+  @override
+  String get plannerGoal => 'الهدف';
+
+  @override
+  String get plannerScope => 'ماذا تريد أن تحفظ؟';
+
+  @override
+  String get plannerWholeQuran => 'القرآن كله';
+
+  @override
+  String plannerPace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آيات جديدة يوميًا',
+      one: 'آية جديدة واحدة يوميًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آيات ليست في الخطة بعد',
+      one: 'آية واحدة ليست في الخطة بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerFinish(String date, int days) {
+    return 'تنتهي في $date (خلال $days يومًا)';
+  }
+
+  @override
+  String get plannerDone => 'كل ذلك موجود في خطتك.';
+
+  @override
+  String plannerByMonths(int months, int perDay) {
+    return 'خلال $months أشهر: $perDay يوميًا';
+  }
+
+  @override
+  String get plannerNote =>
+      'حساب بسيط على خطتك في هذا الجهاز. تضيف الآيات الجديدة في قسم الحفظ كالمعتاد.';
+
+  @override
+  String get coverageTitle => 'تغطية المفردات';
+
+  @override
+  String get coverageShort => 'كم من مفردات القرآن تتعلّم';
+
+  @override
+  String get coverageDesc =>
+      'كثير من الكلمات تتكرر كثيرًا في القرآن. اعرف نسبة كلماتك المتعلَّمة من كل كلمات المحتوى (الأسماء والأفعال)، وأي الكلمات تفيدك أكثر بعد ذلك.';
+
+  @override
+  String coverageLearning(String percent) {
+    return 'كلماتك المتعلَّمة: $percent٪ من كل كلمات المحتوى في القرآن';
+  }
+
+  @override
+  String coverageStrong(String percent) {
+    return 'منها مثبتة: $percent٪';
+  }
+
+  @override
+  String coverageDeck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count كلمة في مفرداتك',
+      one: 'كلمة واحدة في مفرداتك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coverageMilestones => 'محطات';
+
+  @override
+  String coverageNeeded(int count, int percent) {
+    return 'أكثر $count كلمة تكرارًا تشكّل $percent٪';
+  }
+
+  @override
+  String get coverageNext => 'الأجدر بالتعلّم تاليًا';
+
+  @override
+  String coverageGain(String percent) {
+    return 'هذه الكلمات العشر تضيف معًا $percent٪.';
+  }
+
+  @override
+  String coverageWordLine(int count, String root) {
+    return '$count مرة في القرآن · الجذر $root';
+  }
+
+  @override
+  String coverageAddAll(int count) {
+    return 'أضف الـ$count كلها إلى مفرداتي';
+  }
+
+  @override
+  String get coverageAll => 'كل كلمات المحتوى موجودة في مفرداتك.';
+
+  @override
+  String coverageSource(int total, int content) {
+    return 'محسوبة من التحليل الصرفي لمدوّنة القرآن العربية: $total كلمة إجمالًا، منها $content كلمة محتوى ذات جذر. لا تُحتسب الحروف.';
+  }
 }

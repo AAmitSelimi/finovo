@@ -33,6 +33,8 @@ import '../../features/prayer/presentation/qibla_screen.dart';
 import '../../features/account/account_screen.dart';
 import '../../features/calendar/calendar_screen.dart';
 import '../../features/pro/audio_hifz.dart';
+import '../../features/pro/hifz_map.dart';
+import '../../features/pro/hifz_planner.dart';
 import '../../features/pro/learning_stats.dart';
 import '../../features/pro/memory_palace.dart';
 import '../../features/pro/mutashabihat_trainer.dart';
@@ -41,6 +43,7 @@ import '../../features/pro/pro_screen.dart';
 import '../../features/pro/root_network.dart';
 import '../../features/pro/time_capsule.dart';
 import '../../features/pro/weekly_verse.dart';
+import '../../features/pro/word_coverage.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
@@ -124,6 +127,9 @@ abstract final class Routes {
   static const proWeekly = '/profil/pro/wochenvers';
   static const proCapsule = '/profil/pro/zeitkapsel';
   static const proRootNetwork = '/profil/pro/wurzelnetz';
+  static const proHifzMap = '/profil/pro/hifzkarte';
+  static const proPlanner = '/profil/pro/planer';
+  static const proCoverage = '/profil/pro/wortschatz';
   static const journal = '/profil/journal';
   static const debts = '/profil/debts';
   static const sadaqah = '/profil/sadaqah';
@@ -306,6 +312,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                     GoRoute(path: 'palast', builder: (_, _) => const MemoryPalaceScreen()),
                     GoRoute(path: 'wochenvers', builder: (_, _) => const WeeklyVerseScreen()),
                     GoRoute(path: 'zeitkapsel', builder: (_, _) => const TimeCapsuleScreen()),
+                    GoRoute(path: 'hifzkarte', builder: (_, _) => const HifzMapScreen()),
+                    GoRoute(path: 'planer', builder: (_, _) => const HifzPlannerScreen()),
+                    GoRoute(path: 'wortschatz', builder: (_, _) => const WordCoverageScreen()),
                     GoRoute(
                       path: 'wurzelnetz',
                       builder: (_, s) => RootNetworkScreen(initialRoot: int.tryParse(s.uri.queryParameters['r'] ?? '')),

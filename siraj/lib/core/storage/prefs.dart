@@ -50,6 +50,7 @@ abstract final class PrefKeys {
   static const proPalace = '${kPrefsPrefix}pro.palace';
   static const proWeeklyVerse = '${kPrefsPrefix}pro.weekly';
   static const proTimeCapsule = '${kPrefsPrefix}pro.capsule';
+  static const proHifzGoal = '${kPrefsPrefix}pro.hifzgoal';
 }
 
 /// Reads a JSON map stored under [key]; returns null if absent or corrupt.

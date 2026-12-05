@@ -107,11 +107,14 @@ class ProFeature {
 List<ProFeature> proFeatures(AppLocalizations l) => [
       ProFeature(icon: Icons.auto_stories_outlined, title: l.pageMemTitle, description: l.pageMemShort, route: Routes.proPageMemory),
       ProFeature(icon: Icons.compare_arrows, title: l.mutaTitle, description: l.mutaShort, route: Routes.proMutashabihat),
+      ProFeature(icon: Icons.grid_view_outlined, title: l.hifzMapTitle, description: l.hifzMapShort, route: Routes.proHifzMap),
+      ProFeature(icon: Icons.event_note_outlined, title: l.plannerTitle, description: l.plannerShort, route: Routes.proPlanner),
       ProFeature(icon: Icons.headphones_outlined, title: l.headsetTitle, description: l.headsetShort, route: Routes.proHeadset),
       ProFeature(icon: Icons.playlist_play, title: l.revAudioTitle, description: l.revAudioShort, route: Routes.proRevisionAudio),
       ProFeature(icon: Icons.account_balance_outlined, title: l.palaceTitle, description: l.palaceShort, route: Routes.proPalace),
       ProFeature(icon: Icons.date_range_outlined, title: l.weeklyTitle, description: l.weeklyShort, route: Routes.proWeekly),
       ProFeature(icon: Icons.mark_email_unread_outlined, title: l.capsuleTitle, description: l.capsuleShort, route: Routes.proCapsule),
+      ProFeature(icon: Icons.donut_large_outlined, title: l.coverageTitle, description: l.coverageShort, route: Routes.proCoverage),
       ProFeature(icon: Icons.hub_outlined, title: l.rootNetTitle, description: l.rootNetShort, route: Routes.proRootNetwork),
       ProFeature(icon: Icons.insights_outlined, title: l.statsTitle, description: l.proFeatureStats, route: Routes.learningStats),
     ];

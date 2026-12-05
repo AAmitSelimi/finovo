@@ -6165,6 +6165,258 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Berechnet aus der Wortanalyse des Quranic Arabic Corpus (Lemmata und Wurzeln). Rangfolge: gemeinsame Verse im Verhältnis zu allen Versen beider Wurzeln. Bedeutungen werden nicht hinzugefügt.'**
   String get rootNetSource;
+
+  /// No description provided for @hifzMapTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Hifz-Karte'**
+  String get hifzMapTitle;
+
+  /// No description provided for @hifzMapShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle 604 Mushaf-Seiten auf einen Blick'**
+  String get hifzMapShort;
+
+  /// No description provided for @hifzMapDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Kästchen ist eine Seite des Madina-Mushafs, nach Juz geordnet. Die Farbe zeigt, was davon in deinem Hifz-Plan steht und was schon gefestigt ist. Tippe auf eine Seite für Details.'**
+  String get hifzMapDesc;
+
+  /// No description provided for @hifzMapPages.
+  ///
+  /// In de, this message translates to:
+  /// **'{done} von {total} Seiten vollständig im Plan'**
+  String hifzMapPages(int done, int total);
+
+  /// No description provided for @hifzMapAyahs.
+  ///
+  /// In de, this message translates to:
+  /// **'{ayahs} Verse im Plan ({percent} % des Quran), davon {strong} gefestigt'**
+  String hifzMapAyahs(int ayahs, int strong, String percent);
+
+  /// No description provided for @hifzMapNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht im Plan'**
+  String get hifzMapNone;
+
+  /// No description provided for @hifzMapPartly.
+  ///
+  /// In de, this message translates to:
+  /// **'Teilweise'**
+  String get hifzMapPartly;
+
+  /// No description provided for @hifzMapLearning.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganze Seite im Plan'**
+  String get hifzMapLearning;
+
+  /// No description provided for @hifzMapStrong.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganze Seite gefestigt'**
+  String get hifzMapStrong;
+
+  /// No description provided for @hifzMapPageLine.
+  ///
+  /// In de, this message translates to:
+  /// **'{inPlan} von {total} Versen im Plan, {strong} gefestigt'**
+  String hifzMapPageLine(int inPlan, int total, int strong);
+
+  /// No description provided for @hifzMapSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Seiten nach den Tanzil-Metadaten (Madina-Mushaf). „Gefestigt“ heißt: zuletzt mit mindestens drei Wochen Abstand richtig wiederholt.'**
+  String get hifzMapSource;
+
+  /// No description provided for @plannerTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Hifz-Planer'**
+  String get plannerTitle;
+
+  /// No description provided for @plannerShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederholungen der nächsten 30 Tage und dein Zieldatum'**
+  String get plannerShort;
+
+  /// No description provided for @plannerDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh, wie viele Wiederholungen auf dich zukommen, und plane, wann du eine Sure oder den ganzen Quran in deinen Plan aufgenommen hast.'**
+  String get plannerDesc;
+
+  /// No description provided for @plannerForecast.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederholungen'**
+  String get plannerForecast;
+
+  /// No description provided for @plannerToday.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Heute ist nichts fällig} =1{Heute fällig: 1 Vers} other{Heute fällig: {count} Verse}}'**
+  String plannerToday(int count);
+
+  /// No description provided for @plannerWeek.
+  ///
+  /// In de, this message translates to:
+  /// **'7 Tage: {week} Wiederholungen · höchstens {peak} an einem Tag'**
+  String plannerWeek(int week, int peak);
+
+  /// No description provided for @plannerInDays.
+  ///
+  /// In de, this message translates to:
+  /// **'in {days} Tagen'**
+  String plannerInDays(int days);
+
+  /// No description provided for @plannerForecastNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Stand heute. Jede Wiederholung verschiebt den nächsten Termin, die Zahlen ändern sich also mit deinem Lernen.'**
+  String get plannerForecastNote;
+
+  /// No description provided for @plannerGoal.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel'**
+  String get plannerGoal;
+
+  /// No description provided for @plannerScope.
+  ///
+  /// In de, this message translates to:
+  /// **'Was möchtest du auswendig lernen?'**
+  String get plannerScope;
+
+  /// No description provided for @plannerWholeQuran.
+  ///
+  /// In de, this message translates to:
+  /// **'Den ganzen Quran'**
+  String get plannerWholeQuran;
+
+  /// No description provided for @plannerPace.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 neuer Vers pro Tag} other{{count} neue Verse pro Tag}}'**
+  String plannerPace(int count);
+
+  /// No description provided for @plannerRemaining.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{Noch 1 Vers nicht im Plan} other{Noch {count} Verse nicht im Plan}}'**
+  String plannerRemaining(int count);
+
+  /// No description provided for @plannerFinish.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft am {date} (in {days} Tagen)'**
+  String plannerFinish(String date, int days);
+
+  /// No description provided for @plannerDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles davon steht schon in deinem Plan.'**
+  String get plannerDone;
+
+  /// No description provided for @plannerByMonths.
+  ///
+  /// In de, this message translates to:
+  /// **'In {months} Monaten: {perDay}/Tag'**
+  String plannerByMonths(int months, int perDay);
+
+  /// No description provided for @plannerNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Reine Rechnung mit deinem Plan auf diesem Gerät. Neue Verse fügst du wie gewohnt im Hifz-Bereich hinzu.'**
+  String get plannerNote;
+
+  /// No description provided for @coverageTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wortschatz-Abdeckung'**
+  String get coverageTitle;
+
+  /// No description provided for @coverageShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel des Quran-Wortschatzes du schon lernst'**
+  String get coverageShort;
+
+  /// No description provided for @coverageDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Viele Wörter kommen im Quran sehr oft vor. Hier siehst du, welchen Anteil aller Inhaltswörter (Nomen und Verben) deine Lernwörter ausmachen und welche Wörter dir als Nächstes am meisten bringen.'**
+  String get coverageDesc;
+
+  /// No description provided for @coverageLearning.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Lernwörter: {percent} % aller Inhaltswörter im Quran'**
+  String coverageLearning(String percent);
+
+  /// No description provided for @coverageStrong.
+  ///
+  /// In de, this message translates to:
+  /// **'Davon gefestigt: {percent} %'**
+  String coverageStrong(String percent);
+
+  /// No description provided for @coverageDeck.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Wort in deinem Wortschatz} other{{count} Wörter in deinem Wortschatz}}'**
+  String coverageDeck(int count);
+
+  /// No description provided for @coverageMilestones.
+  ///
+  /// In de, this message translates to:
+  /// **'Meilensteine'**
+  String get coverageMilestones;
+
+  /// No description provided for @coverageNeeded.
+  ///
+  /// In de, this message translates to:
+  /// **'Die {count} häufigsten Wörter machen {percent} % aus'**
+  String coverageNeeded(int count, int percent);
+
+  /// No description provided for @coverageNext.
+  ///
+  /// In de, this message translates to:
+  /// **'Als Nächstes lohnend'**
+  String get coverageNext;
+
+  /// No description provided for @coverageGain.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese zehn Wörter bringen dir zusammen weitere {percent} %.'**
+  String coverageGain(String percent);
+
+  /// No description provided for @coverageWordLine.
+  ///
+  /// In de, this message translates to:
+  /// **'{count}× im Quran · Wurzel {root}'**
+  String coverageWordLine(int count, String root);
+
+  /// No description provided for @coverageAddAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle {count} zum Wortschatz hinzufügen'**
+  String coverageAddAll(int count);
+
+  /// No description provided for @coverageAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Inhaltswörter sind schon in deinem Wortschatz.'**
+  String get coverageAll;
+
+  /// No description provided for @coverageSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Gezählt nach der Wortanalyse des Quranic Arabic Corpus: {total} Wörter insgesamt, davon {content} Inhaltswörter mit Wurzel. Partikeln werden nicht mitgezählt.'**
+  String coverageSource(int total, int content);
 }
 
 class _AppLocalizationsDelegate

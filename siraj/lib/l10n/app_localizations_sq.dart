@@ -3564,4 +3564,199 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get rootNetSource =>
       'Llogaritur nga analiza e fjalëve të Quranic Arabic Corpus (lema dhe rrënjë). Renditja: ajetet e përbashkëta në raport me të gjitha ajetet e të dyja rrënjëve. Nuk shtohen kuptime.';
+
+  @override
+  String get hifzMapTitle => 'Harta e hifzit';
+
+  @override
+  String get hifzMapShort => 'Të 604 faqet e Mushafit me një shikim';
+
+  @override
+  String get hifzMapDesc =>
+      'Çdo katror është një faqe e Mushafit të Medinës, e renditur sipas xhuzit. Ngjyra tregon çfarë prej saj është në planin tënd të hifzit dhe çfarë është ngulitur. Prek një faqe për hollësi.';
+
+  @override
+  String hifzMapPages(int done, int total) {
+    return '$done nga $total faqe plotësisht në plan';
+  }
+
+  @override
+  String hifzMapAyahs(int ayahs, int strong, String percent) {
+    return '$ayahs ajete në plan ($percent % e Kuranit), prej tyre $strong të ngulitura';
+  }
+
+  @override
+  String get hifzMapNone => 'Jo në plan';
+
+  @override
+  String get hifzMapPartly => 'Pjesërisht';
+
+  @override
+  String get hifzMapLearning => 'E gjithë faqja në plan';
+
+  @override
+  String get hifzMapStrong => 'E gjithë faqja e ngulitur';
+
+  @override
+  String hifzMapPageLine(int inPlan, int total, int strong) {
+    return '$inPlan nga $total ajete në plan, $strong të ngulitura';
+  }
+
+  @override
+  String get hifzMapSource =>
+      'Faqet sipas metadatave të Tanzil (Mushafi i Medinës). “E ngulitur” do të thotë: përsëritur saktë së fundi me një interval prej të paktën tri javësh.';
+
+  @override
+  String get plannerTitle => 'Planifikuesi i hifzit';
+
+  @override
+  String get plannerShort =>
+      'Përsëritjet e 30 ditëve të ardhshme dhe data e synimit';
+
+  @override
+  String get plannerDesc =>
+      'Shih sa përsëritje të presin dhe planifiko kur do ta kesh shtuar një sure ose gjithë Kuranin në planin tënd.';
+
+  @override
+  String get plannerForecast => 'Përsëritjet';
+
+  @override
+  String plannerToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sot: $count ajete',
+      one: 'Sot: 1 ajet',
+      zero: 'Sot nuk ka asgjë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeek(int week, int peak) {
+    return '7 ditë: $week përsëritje · më së shumti $peak në një ditë';
+  }
+
+  @override
+  String plannerInDays(int days) {
+    return 'pas $days ditësh';
+  }
+
+  @override
+  String get plannerForecastNote =>
+      'Sipas gjendjes së sotme. Çdo përsëritje e zhvendos datën e radhës, prandaj numrat ndryshojnë me mësimin tënd.';
+
+  @override
+  String get plannerGoal => 'Synimi';
+
+  @override
+  String get plannerScope => 'Çfarë dëshiron të mësosh përmendsh?';
+
+  @override
+  String get plannerWholeQuran => 'Gjithë Kuranin';
+
+  @override
+  String plannerPace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ajete të reja në ditë',
+      one: '1 ajet i ri në ditë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Edhe $count ajete jo në plan',
+      one: 'Edhe 1 ajet jo në plan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerFinish(String date, int days) {
+    return 'Gati më $date (për $days ditë)';
+  }
+
+  @override
+  String get plannerDone => 'E gjitha është tashmë në planin tënd.';
+
+  @override
+  String plannerByMonths(int months, int perDay) {
+    return 'Për $months muaj: $perDay/ditë';
+  }
+
+  @override
+  String get plannerNote =>
+      'Thjesht llogaritje me planin tënd në këtë pajisje. Ajetet e reja i shton si zakonisht te seksioni i hifzit.';
+
+  @override
+  String get coverageTitle => 'Mbulimi i fjalorit';
+
+  @override
+  String get coverageShort => 'Sa nga fjalori i Kuranit po mëson';
+
+  @override
+  String get coverageDesc =>
+      'Shumë fjalë përsëriten shpesh në Kuran. Shih çfarë pjese të të gjitha fjalëve të përmbajtjes (emra dhe folje) zënë fjalët që po mëson dhe cilat fjalë të ndihmojnë më shumë më pas.';
+
+  @override
+  String coverageLearning(String percent) {
+    return 'Fjalët e tua: $percent % e të gjitha fjalëve të përmbajtjes në Kuran';
+  }
+
+  @override
+  String coverageStrong(String percent) {
+    return 'Prej tyre të ngulitura: $percent %';
+  }
+
+  @override
+  String coverageDeck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fjalë në fjalorin tënd',
+      one: '1 fjalë në fjalorin tënd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coverageMilestones => 'Pikat kryesore';
+
+  @override
+  String coverageNeeded(int count, int percent) {
+    return '$count fjalët më të shpeshta përbëjnë $percent %';
+  }
+
+  @override
+  String get coverageNext => 'Ia vlen të mësohen më pas';
+
+  @override
+  String coverageGain(String percent) {
+    return 'Këto dhjetë fjalë së bashku shtojnë edhe $percent %.';
+  }
+
+  @override
+  String coverageWordLine(int count, String root) {
+    return '$count× në Kuran · rrënja $root';
+  }
+
+  @override
+  String coverageAddAll(int count) {
+    return 'Shtoji të $count në fjalor';
+  }
+
+  @override
+  String get coverageAll =>
+      'Të gjitha fjalët e përmbajtjes janë tashmë në fjalorin tënd.';
+
+  @override
+  String coverageSource(int total, int content) {
+    return 'Numëruar sipas analizës së fjalëve të Quranic Arabic Corpus: $total fjalë gjithsej, prej tyre $content fjalë përmbajtjeje me rrënjë. Pjesëzat nuk numërohen.';
+  }
 }

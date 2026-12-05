@@ -2057,5 +2057,206 @@
   },
   "rootNetOpenRoot": "Verse ansehen",
   "rootNetWords": "Wörter dieser Wurzel",
-  "rootNetSource": "Berechnet aus der Wortanalyse des Quranic Arabic Corpus (Lemmata und Wurzeln). Rangfolge: gemeinsame Verse im Verhältnis zu allen Versen beider Wurzeln. Bedeutungen werden nicht hinzugefügt."
+  "rootNetSource": "Berechnet aus der Wortanalyse des Quranic Arabic Corpus (Lemmata und Wurzeln). Rangfolge: gemeinsame Verse im Verhältnis zu allen Versen beider Wurzeln. Bedeutungen werden nicht hinzugefügt.",
+  "hifzMapTitle": "Hifz-Karte",
+  "hifzMapShort": "Alle 604 Mushaf-Seiten auf einen Blick",
+  "hifzMapDesc": "Jedes Kästchen ist eine Seite des Madina-Mushafs, nach Juz geordnet. Die Farbe zeigt, was davon in deinem Hifz-Plan steht und was schon gefestigt ist. Tippe auf eine Seite für Details.",
+  "hifzMapPages": "{done} von {total} Seiten vollständig im Plan",
+  "@hifzMapPages": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzMapAyahs": "{ayahs} Verse im Plan ({percent} % des Quran), davon {strong} gefestigt",
+  "@hifzMapAyahs": {
+    "placeholders": {
+      "ayahs": {
+        "type": "int"
+      },
+      "strong": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMapNone": "Nicht im Plan",
+  "hifzMapPartly": "Teilweise",
+  "hifzMapLearning": "Ganze Seite im Plan",
+  "hifzMapStrong": "Ganze Seite gefestigt",
+  "hifzMapPageLine": "{inPlan} von {total} Versen im Plan, {strong} gefestigt",
+  "@hifzMapPageLine": {
+    "placeholders": {
+      "inPlan": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "strong": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzMapSource": "Seiten nach den Tanzil-Metadaten (Madina-Mushaf). „Gefestigt“ heißt: zuletzt mit mindestens drei Wochen Abstand richtig wiederholt.",
+  "plannerTitle": "Hifz-Planer",
+  "plannerShort": "Wiederholungen der nächsten 30 Tage und dein Zieldatum",
+  "plannerDesc": "Sieh, wie viele Wiederholungen auf dich zukommen, und plane, wann du eine Sure oder den ganzen Quran in deinen Plan aufgenommen hast.",
+  "plannerForecast": "Wiederholungen",
+  "plannerToday": "{count, plural, =0{Heute ist nichts fällig} =1{Heute fällig: 1 Vers} other{Heute fällig: {count} Verse}}",
+  "@plannerToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerWeek": "7 Tage: {week} Wiederholungen · höchstens {peak} an einem Tag",
+  "@plannerWeek": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "peak": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerInDays": "in {days} Tagen",
+  "@plannerInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerForecastNote": "Stand heute. Jede Wiederholung verschiebt den nächsten Termin, die Zahlen ändern sich also mit deinem Lernen.",
+  "plannerGoal": "Ziel",
+  "plannerScope": "Was möchtest du auswendig lernen?",
+  "plannerWholeQuran": "Den ganzen Quran",
+  "plannerPace": "{count, plural, =1{1 neuer Vers pro Tag} other{{count} neue Verse pro Tag}}",
+  "@plannerPace": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerRemaining": "{count, plural, =1{Noch 1 Vers nicht im Plan} other{Noch {count} Verse nicht im Plan}}",
+  "@plannerRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerFinish": "Geschafft am {date} (in {days} Tagen)",
+  "@plannerFinish": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerDone": "Alles davon steht schon in deinem Plan.",
+  "plannerByMonths": "In {months} Monaten: {perDay}/Tag",
+  "@plannerByMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "perDay": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerNote": "Reine Rechnung mit deinem Plan auf diesem Gerät. Neue Verse fügst du wie gewohnt im Hifz-Bereich hinzu.",
+  "coverageTitle": "Wortschatz-Abdeckung",
+  "coverageShort": "Wie viel des Quran-Wortschatzes du schon lernst",
+  "coverageDesc": "Viele Wörter kommen im Quran sehr oft vor. Hier siehst du, welchen Anteil aller Inhaltswörter (Nomen und Verben) deine Lernwörter ausmachen und welche Wörter dir als Nächstes am meisten bringen.",
+  "coverageLearning": "Deine Lernwörter: {percent} % aller Inhaltswörter im Quran",
+  "@coverageLearning": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageStrong": "Davon gefestigt: {percent} %",
+  "@coverageStrong": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageDeck": "{count, plural, =1{1 Wort in deinem Wortschatz} other{{count} Wörter in deinem Wortschatz}}",
+  "@coverageDeck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coverageMilestones": "Meilensteine",
+  "coverageNeeded": "Die {count} häufigsten Wörter machen {percent} % aus",
+  "@coverageNeeded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "coverageNext": "Als Nächstes lohnend",
+  "coverageGain": "Diese zehn Wörter bringen dir zusammen weitere {percent} %.",
+  "@coverageGain": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageWordLine": "{count}× im Quran · Wurzel {root}",
+  "@coverageWordLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "root": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageAddAll": "Alle {count} zum Wortschatz hinzufügen",
+  "@coverageAddAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coverageAll": "Alle Inhaltswörter sind schon in deinem Wortschatz.",
+  "coverageSource": "Gezählt nach der Wortanalyse des Quranic Arabic Corpus: {total} Wörter insgesamt, davon {content} Inhaltswörter mit Wurzel. Partikeln werden nicht mitgezählt.",
+  "@coverageSource": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "content": {
+        "type": "int"
+      }
+    }
+  }
 }
