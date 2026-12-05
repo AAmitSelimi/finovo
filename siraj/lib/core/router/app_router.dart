@@ -32,8 +32,15 @@ import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/prayer/presentation/qibla_screen.dart';
 import '../../features/account/account_screen.dart';
 import '../../features/calendar/calendar_screen.dart';
+import '../../features/pro/audio_hifz.dart';
 import '../../features/pro/learning_stats.dart';
+import '../../features/pro/memory_palace.dart';
+import '../../features/pro/mutashabihat_trainer.dart';
+import '../../features/pro/page_memory.dart';
 import '../../features/pro/pro_screen.dart';
+import '../../features/pro/root_network.dart';
+import '../../features/pro/time_capsule.dart';
+import '../../features/pro/weekly_verse.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
@@ -109,6 +116,14 @@ abstract final class Routes {
   static const sources = '/profil/sources';
   static const account = '/profil/account';
   static const pro = '/profil/pro';
+  static const proPageMemory = '/profil/pro/seiten';
+  static const proMutashabihat = '/profil/pro/verwechslung';
+  static const proHeadset = '/profil/pro/kopfhoerer';
+  static const proRevisionAudio = '/profil/pro/revision';
+  static const proPalace = '/profil/pro/palast';
+  static const proWeekly = '/profil/pro/wochenvers';
+  static const proCapsule = '/profil/pro/zeitkapsel';
+  static const proRootNetwork = '/profil/pro/wurzelnetz';
   static const journal = '/profil/journal';
   static const debts = '/profil/debts';
   static const sadaqah = '/profil/sadaqah';
@@ -280,7 +295,23 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
                 GoRoute(path: 'sources', builder: (_, _) => const SourcesScreen()),
                 GoRoute(path: 'account', builder: (_, _) => const AccountScreen()),
-                GoRoute(path: 'pro', builder: (_, _) => const ProScreen()),
+                GoRoute(
+                  path: 'pro',
+                  builder: (_, _) => const ProScreen(),
+                  routes: [
+                    GoRoute(path: 'seiten', builder: (_, _) => const PageMemoryScreen()),
+                    GoRoute(path: 'verwechslung', builder: (_, _) => const MutashabihatScreen()),
+                    GoRoute(path: 'kopfhoerer', builder: (_, _) => const AudioHifzScreen(daily: false)),
+                    GoRoute(path: 'revision', builder: (_, _) => const AudioHifzScreen(daily: true)),
+                    GoRoute(path: 'palast', builder: (_, _) => const MemoryPalaceScreen()),
+                    GoRoute(path: 'wochenvers', builder: (_, _) => const WeeklyVerseScreen()),
+                    GoRoute(path: 'zeitkapsel', builder: (_, _) => const TimeCapsuleScreen()),
+                    GoRoute(
+                      path: 'wurzelnetz',
+                      builder: (_, s) => RootNetworkScreen(initialRoot: int.tryParse(s.uri.queryParameters['r'] ?? '')),
+                    ),
+                  ],
+                ),
                 GoRoute(path: 'journal', builder: (_, _) => const JournalScreen()),
                 GoRoute(path: 'debts', builder: (_, _) => const DebtsScreen()),
                 GoRoute(path: 'sadaqah', builder: (_, _) => const SadaqahScreen()),

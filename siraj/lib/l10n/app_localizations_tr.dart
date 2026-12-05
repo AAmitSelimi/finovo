@@ -2790,7 +2790,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proTitle => 'SIRAJ Pro';
 
   @override
-  String get proTagline => 'SIRAJ’ı destekle ve öğrenmen için ek analizler al.';
+  String get proTagline =>
+      'SIRAJ’ı destekle, hıfz ve öğrenme için ek araçlar al.';
 
   @override
   String get proFreeStays =>
@@ -3037,7 +3038,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proLearnMore => 'SIRAJ Pro’yu incele';
 
   @override
-  String get proProfileSubtitle => 'Öğrenme istatistiği ve destek';
+  String get proProfileSubtitle =>
+      'Hıfz araçları, öğrenme istatistiği ve destek';
 
   @override
   String get proAccountDeleteWarning =>
@@ -3081,4 +3083,438 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statsKept => 'SIRAJ son 90 günün cevaplarını saklar.';
+
+  @override
+  String get newRound => 'Yeni tur';
+
+  @override
+  String pageN(int n) {
+    return 'Sayfa $n';
+  }
+
+  @override
+  String get pageRight => 'Sağ sayfa';
+
+  @override
+  String get pageLeft => 'Sol sayfa';
+
+  @override
+  String get pageMemTitle => 'Sayfa hafızası';
+
+  @override
+  String get pageMemShort => 'Bir ayet Mushaf’ın hangi sayfasında?';
+
+  @override
+  String get pageMemDesc =>
+      'Hafızlar bir ayetin Mushaf’ta nerede olduğunu hatırlar. Sayfa numarasını, sağ ya da sol sayfayı ve sayfanın başlangıcını çalış – 604 sayfalık Medine Mushafı’na göre.';
+
+  @override
+  String get pageMemSource => 'Ayetler';
+
+  @override
+  String get pageMemOwnHifz => 'Hıfz bölümlerim';
+
+  @override
+  String get pageMemSource604 =>
+      'Sayfa düzeni: Tanzil verilerine göre Medine Mushafı (604 sayfa). Basılı Mushaf’ta tek sayfalar sağdadır.';
+
+  @override
+  String get pageMemAskPage => 'Bu ayet hangi sayfada?';
+
+  @override
+  String get pageMemAskSide => 'Bu ayet sağ sayfada mı, sol sayfada mı?';
+
+  @override
+  String pageMemAskStart(int page) {
+    return '$page. sayfa nasıl başlar?';
+  }
+
+  @override
+  String get mutaTitle => 'Benzer ayet antrenörü';
+
+  @override
+  String get mutaShort => 'Neredeyse aynı ayetleri ayırt et (müteşabihat)';
+
+  @override
+  String get mutaDesc =>
+      'Neredeyse aynı ayetler yan yana, farklar kelime kelime işaretli. Alıştırmada hangi ayetin hangisi olduğunu bulursun; karıştırdığın çiftler hıfz planına göre tekrar gelir.';
+
+  @override
+  String get mutaOnlyHifz => 'Yalnızca hıfz bölümlerimdeki çiftler';
+
+  @override
+  String mutaPairCount(int pairs, int saved) {
+    return '$pairs çift · $saved tekrar için kayıtlı';
+  }
+
+  @override
+  String get mutaWhich => 'Bu hangi ayet?';
+
+  @override
+  String get mutaCompare => 'Farklar';
+
+  @override
+  String get mutaSavedHint =>
+      'Karıştırdığın çiftler kaydedildi ve sonraki turlarda önce gelir.';
+
+  @override
+  String get mutaBackToList => 'Listeye dön';
+
+  @override
+  String get mutaNone =>
+      'Hıfz bölümlerinde neredeyse aynı ayet yok. Tüm çiftleri görmek için filtreyi kapat.';
+
+  @override
+  String get mutaStartDrill => 'Alıştırmayı başlat (10 soru)';
+
+  @override
+  String get mutaSource =>
+      'Çiftler doğrulanmış Osmanî metnin kelime karşılaştırmasından; yalnızca farklı kelimeler işaretlenir. Metnin kendisi asla değiştirilmez.';
+
+  @override
+  String get headsetTitle => 'Kulaklıkla hıfz';
+
+  @override
+  String get headsetShort => 'Ekransız çalış – kulaklık tuşuyla ayet ayet';
+
+  @override
+  String get headsetDesc =>
+      'Yolda: Her ayetten önce çalma durur. Ayeti kendin okursun, sonra oynat’a basarsın – kulaklıkta, kilit ekranında ya da burada – ve kontrol için dinlersin.';
+
+  @override
+  String get headsetRange => 'Hıfz bölümü';
+
+  @override
+  String get headsetHowTitle => 'Nasıl çalışır';
+
+  @override
+  String get headsetHow =>
+      '1. Başlat, sonra oynat’a bas: Bölümden önceki ayeti giriş olarak duyarsın (bölüm 1. ayetle başlıyorsa hemen kendin okursun).\n2. Çalma durur – sonraki ayeti oku.\n3. Oynat’a bas ve karşılaştır. Sonra yine durur.';
+
+  @override
+  String get headsetStart => 'Hazırla';
+
+  @override
+  String get headsetYourTurn => 'Sıra sende: bu ayeti oku, sonra oynat’a bas.';
+
+  @override
+  String get headsetListening => 'Karşılaştırma için: kâri okuyor.';
+
+  @override
+  String get headsetPaused => 'Duraklatıldı';
+
+  @override
+  String get headsetCheck => 'Dinle';
+
+  @override
+  String get headsetShowText => 'Metni göster';
+
+  @override
+  String headsetRatePrev(String ref) {
+    return '$ref ne kadar iyi biliyordun?';
+  }
+
+  @override
+  String get headsetAgain => 'Tekrar';
+
+  @override
+  String get headsetKnew => 'Biliyordum';
+
+  @override
+  String get revAudioTitle => 'Günlük tekrar (ses)';
+
+  @override
+  String get revAudioShort =>
+      'Bugün tekrarlanacak hıfz ayetleri dinleme listesi olarak';
+
+  @override
+  String get revAudioDesc =>
+      'SIRAJ hıfz planından bugün tekrarlanacak ayetleri toplar ve arka arkaya çalar – arka planda da.';
+
+  @override
+  String revAudioCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bugün: $count ayet',
+      one: 'Bugün: 1 ayet',
+      zero: 'Bugün tekrarlanacak bir şey yok.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revAudioStepwise => 'Sorma modu';
+
+  @override
+  String get revAudioStepwiseHint =>
+      'Önce kendin okuman için her ayetten önce dur';
+
+  @override
+  String get revAudioStart => 'Tekrarı çal';
+
+  @override
+  String get audioHifzNoRanges =>
+      'Önce hıfz bölümünde neyi ezberlediğini belirle.';
+
+  @override
+  String get audioHifzOpenHifz => 'Hıfzı aç';
+
+  @override
+  String get audioHifzPrivacy =>
+      'Ses seçilen kâriden (internet gerekir). Değerlendirmeler yalnızca bu cihazdaki hıfz planına gider.';
+
+  @override
+  String get palaceTitle => 'Hafıza sarayı';
+
+  @override
+  String get palaceShort => 'Surenin bölümlerini kendi yerlerinle bağla';
+
+  @override
+  String get palaceDesc =>
+      'Denenmiş bir ezber tekniği: Surenin her bölümüne bir yer ya da resim ver, örneğin “1–5. ayetler: ön kapı”. Gezintide bölümleri sırayla hatırlarsın. Yerler yalnızca senden gelir.';
+
+  @override
+  String get palaceSurah => 'Sure';
+
+  @override
+  String get palaceAdd => 'Durak ekle';
+
+  @override
+  String get palaceFrom => 'Ayetten';
+
+  @override
+  String get palaceTo => 'Ayete';
+
+  @override
+  String get palacePlace => 'Yer ya da resim';
+
+  @override
+  String get palacePlaceHint => 'ör. ön kapı';
+
+  @override
+  String palaceErrRange(int count) {
+    return 'Lütfen 1 ile $count arasında ayet gir (başlangıç ≤ bitiş).';
+  }
+
+  @override
+  String get palaceErrOverlap => 'Bu ayetler zaten başka bir durağa ait.';
+
+  @override
+  String get palaceErrEmpty => 'Lütfen bir yer gir.';
+
+  @override
+  String get palaceEmpty => 'Bu sure için henüz durak yok.';
+
+  @override
+  String get palaceWalk => 'Gezintiyi başlat';
+
+  @override
+  String get palaceRecall =>
+      'Bu yere hangi ayetler ait? Oku, sonra kontrol et.';
+
+  @override
+  String get palaceReveal => 'Ayetleri göster';
+
+  @override
+  String palaceRange(int surah, int from, int to) {
+    return '$surah:$from–$to ayetleri';
+  }
+
+  @override
+  String get palaceEndWalk => 'Gezintiyi bitir';
+
+  @override
+  String get weeklyTitle => 'Bir ayet – yedi gün';
+
+  @override
+  String get weeklyShort => 'Haftada bir ayet, günde bir adım';
+
+  @override
+  String get weeklyDesc =>
+      'Bir ayetle bir hafta: oku, kelimeler, tefsir, ezberle, düşün, hayata geçir, geriye bak. Her gün bir adım açılır.';
+
+  @override
+  String get weeklyChoose => 'Başka ayet seç';
+
+  @override
+  String get weeklyRefLabel => 'Sure:ayet';
+
+  @override
+  String get weeklyRefInvalid => 'Böyle bir ayet yok.';
+
+  @override
+  String weeklyDayTitle(int day, String title) {
+    return '$day. gün: $title';
+  }
+
+  @override
+  String weeklyOpensOnDay(int day) {
+    return 'Haftanın $day. günü açılır.';
+  }
+
+  @override
+  String get weeklyStep1 => 'Oku';
+
+  @override
+  String get weeklyStep2 => 'Kelimeler';
+
+  @override
+  String get weeklyStep3 => 'Tefsir';
+
+  @override
+  String get weeklyStep4 => 'Ezber';
+
+  @override
+  String get weeklyStep5 => 'Düşün';
+
+  @override
+  String get weeklyStep6 => 'Uygula';
+
+  @override
+  String get weeklyStep7 => 'Geriye bak';
+
+  @override
+  String get weeklyHint1 => 'Ayeti mealiyle oku ve birkaç kez dinle.';
+
+  @override
+  String get weeklyHint2 => 'Kelimelere, köklerine ve biçimlerine bak.';
+
+  @override
+  String get weeklyHint3 =>
+      'Tefsir eserlerinin bu ayet hakkında açıkladıklarını oku.';
+
+  @override
+  String get weeklyHint4 => 'Ayeti ezberle; ardından hıfz planına girer.';
+
+  @override
+  String get weeklyHint5 =>
+      'Bu ayet sana kişisel olarak ne söylüyor? Kendi sözlerinle yaz.';
+
+  @override
+  String get weeklyHint6 => 'Günlük hayat için somut bir şey belirle.';
+
+  @override
+  String get weeklyHint7 => 'Ayeti ezberden oku ve haftanın notlarını oku.';
+
+  @override
+  String get weeklyListen => 'Dinle (3×)';
+
+  @override
+  String get weeklyOpenWords => 'Kelimeleri aç';
+
+  @override
+  String get weeklyOpenTafsir => 'Tefsiri aç';
+
+  @override
+  String get weeklyAddHifz => 'Hıfz planına ekle';
+
+  @override
+  String get weeklyInHifz => 'Zaten hıfz planında.';
+
+  @override
+  String get weeklyReflection => 'Düşüncelerim';
+
+  @override
+  String get weeklyIntention => 'Niyetim';
+
+  @override
+  String get capsuleTitle => 'Ramazan zaman kapsülü';
+
+  @override
+  String get capsuleShort => 'Gelecek Ramazan açılan kendine bir mektup';
+
+  @override
+  String get capsuleDesc =>
+      'Kendine yaz: Neye niyet ediyorsun, neye şükrediyorsun? Mektup mühürlenir ve ancak gelecek Ramazan başladığında açılır.';
+
+  @override
+  String get capsuleWrite => 'Mektubun';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Tahminen $date tarihinde açılır (1 Ramazan, hesaplanmış).';
+  }
+
+  @override
+  String get capsuleSeal => 'Mühürle';
+
+  @override
+  String get capsuleSealTitle => 'Mektup mühürlensin mi?';
+
+  @override
+  String capsuleSealConfirm(String date) {
+    return '$date tarihine kadar mektubu okuyamaz ve değiştiremezsin, yalnızca silebilirsin.';
+  }
+
+  @override
+  String capsuleWrittenOn(String date) {
+    return '$date tarihinde yazıldı';
+  }
+
+  @override
+  String capsuleSealed(String date) {
+    return '$date tarihine kadar mühürlü';
+  }
+
+  @override
+  String get capsuleDeleteConfirm => 'Bu mektup kalıcı olarak silinsin mi?';
+
+  @override
+  String get capsuleNote =>
+      'Yalnızca bu cihazda saklanır, eşitlenmez. Mektup gizlidir ama şifreli değildir ve veri dışa aktarımına dahildir. Tarih hesaplanmıştır (Ümmü’l-Kurâ ve Hicrî düzeltmen) ve hilal gözleminden farklı olabilir.';
+
+  @override
+  String get rootNetTitle => 'Kök ağı';
+
+  @override
+  String get rootNetShort => 'Kur’an’da hangi Arapça kökler birlikte geçer';
+
+  @override
+  String get rootNetDesc =>
+      'Bir kök seç: Ağ, onunla en çok aynı ayetlerde geçen kökleri ve bu kökün tüm kelimelerini gösterir. Devam etmek için bir köke dokun.';
+
+  @override
+  String get rootNetSearch => 'Kök gir (Arapça harfler)';
+
+  @override
+  String get rootNetNotFound => 'Bu kök Kur’an’da geçmiyor.';
+
+  @override
+  String get rootNetFrequent => 'Sık geçen kökler';
+
+  @override
+  String get rootNetBack => 'Geri';
+
+  @override
+  String rootNetVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayette',
+      one: '1 ayette',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rootNetShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ortak ayet',
+      one: '1 ortak ayet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rootNetOpenRoot => 'Ayetleri gör';
+
+  @override
+  String get rootNetWords => 'Bu kökün kelimeleri';
+
+  @override
+  String get rootNetSource =>
+      'Quranic Arabic Corpus’un kelime analizinden (lemma ve kökler) hesaplanmıştır. Sıralama: ortak ayetlerin iki kökün tüm ayetlerine oranı. Anlam eklenmez.';
 }

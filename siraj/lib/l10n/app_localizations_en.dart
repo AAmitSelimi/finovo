@@ -2809,7 +2809,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proTagline =>
-      'Support SIRAJ and get extra insights into your learning.';
+      'Support SIRAJ and get extra tools for hifz and learning.';
 
   @override
   String get proFreeStays =>
@@ -3083,7 +3083,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proLearnMore => 'See SIRAJ Pro';
 
   @override
-  String get proProfileSubtitle => 'Learning statistics and support';
+  String get proProfileSubtitle =>
+      'Hifz tools, learning statistics and support';
 
   @override
   String get proAccountDeleteWarning =>
@@ -3127,4 +3128,445 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsKept => 'SIRAJ keeps the answers of the last 90 days.';
+
+  @override
+  String get newRound => 'New round';
+
+  @override
+  String pageN(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get pageRight => 'Right-hand page';
+
+  @override
+  String get pageLeft => 'Left-hand page';
+
+  @override
+  String get pageMemTitle => 'Page memory';
+
+  @override
+  String get pageMemShort => 'On which mushaf page is a verse?';
+
+  @override
+  String get pageMemDesc =>
+      'Huffaz remember where a verse stands in the mushaf. Practise the page number, right or left page and how a page begins – based on the 604-page Madinah mushaf.';
+
+  @override
+  String get pageMemSource => 'Verses from';
+
+  @override
+  String get pageMemOwnHifz => 'My hifz ranges';
+
+  @override
+  String get pageMemSource604 =>
+      'Page layout: Madinah mushaf (604 pages) from the Tanzil metadata. In the printed mushaf odd pages are on the right.';
+
+  @override
+  String get pageMemAskPage => 'On which page is this verse?';
+
+  @override
+  String get pageMemAskSide =>
+      'Is this verse on a right-hand or left-hand page?';
+
+  @override
+  String pageMemAskStart(int page) {
+    return 'How does page $page begin?';
+  }
+
+  @override
+  String get mutaTitle => 'Look-alike verse trainer';
+
+  @override
+  String get mutaShort => 'Tell near-identical verses apart (mutashabihat)';
+
+  @override
+  String get mutaDesc =>
+      'Near-identical verses side by side with the differences marked word by word. In the drill you tell which verse is which; pairs you mix up come back on the hifz schedule.';
+
+  @override
+  String get mutaOnlyHifz => 'Only pairs from my hifz ranges';
+
+  @override
+  String mutaPairCount(int pairs, int saved) {
+    return '$pairs pairs · $saved saved for review';
+  }
+
+  @override
+  String get mutaWhich => 'Which verse is this?';
+
+  @override
+  String get mutaCompare => 'The differences';
+
+  @override
+  String get mutaSavedHint =>
+      'Pairs you mixed up are saved and come first in the next rounds.';
+
+  @override
+  String get mutaBackToList => 'Back to the list';
+
+  @override
+  String get mutaNone =>
+      'There are no near-identical verses in your hifz ranges. Turn off the filter to see all pairs.';
+
+  @override
+  String get mutaStartDrill => 'Start drill (10 questions)';
+
+  @override
+  String get mutaSource =>
+      'Pairs from a word comparison of the verified Uthmani text; only words that differ are marked. The text itself is never changed.';
+
+  @override
+  String get headsetTitle => 'Headphone hifz';
+
+  @override
+  String get headsetShort =>
+      'Practise without the screen – verse by verse with the headphone button';
+
+  @override
+  String get headsetDesc =>
+      'For on the go: playback stops before every verse. You recite it yourself, then press play – on the headphones, the lock screen or here – and hear it to check.';
+
+  @override
+  String get headsetRange => 'Hifz range';
+
+  @override
+  String get headsetHowTitle => 'How it works';
+
+  @override
+  String get headsetHow =>
+      '1. Start, then press play: you hear the verse before the range as a cue (if the range begins with verse 1, you recite straight away).\n2. Playback stops – recite the next verse.\n3. Press play and compare. Then it stops again.';
+
+  @override
+  String get headsetStart => 'Get ready';
+
+  @override
+  String get headsetYourTurn =>
+      'Your turn: recite this verse, then press play.';
+
+  @override
+  String get headsetListening => 'To compare: the reciter is reading.';
+
+  @override
+  String get headsetPaused => 'Paused';
+
+  @override
+  String get headsetCheck => 'Listen';
+
+  @override
+  String get headsetShowText => 'Show text';
+
+  @override
+  String headsetRatePrev(String ref) {
+    return 'How well did you know $ref?';
+  }
+
+  @override
+  String get headsetAgain => 'Again';
+
+  @override
+  String get headsetKnew => 'I knew it';
+
+  @override
+  String get revAudioTitle => 'Daily revision (audio)';
+
+  @override
+  String get revAudioShort => 'Today’s due hifz verses as a playlist';
+
+  @override
+  String get revAudioDesc =>
+      'SIRAJ collects the verses from your hifz plan that are due today and plays them one after another – also in the background.';
+
+  @override
+  String revAudioCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due today: $count verses',
+      one: 'Due today: 1 verse',
+      zero: 'Nothing is due today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revAudioStepwise => 'Quiz mode';
+
+  @override
+  String get revAudioStepwiseHint =>
+      'Stop before every verse so you recite it yourself first';
+
+  @override
+  String get revAudioStart => 'Play revision';
+
+  @override
+  String get audioHifzNoRanges =>
+      'First set in the hifz section what you are memorising.';
+
+  @override
+  String get audioHifzOpenHifz => 'Open hifz';
+
+  @override
+  String get audioHifzPrivacy =>
+      'Audio from the chosen reciter (internet needed). Ratings only go into your hifz plan on this device.';
+
+  @override
+  String get palaceTitle => 'Memory palace';
+
+  @override
+  String get palaceShort => 'Link sections of a surah to places of your own';
+
+  @override
+  String get palaceDesc =>
+      'A proven memory technique: give each section of a surah a place or picture, e.g. “verses 1–5: front door”. On the walk you recall the sections in order. The places come only from you.';
+
+  @override
+  String get palaceSurah => 'Surah';
+
+  @override
+  String get palaceAdd => 'Add station';
+
+  @override
+  String get palaceFrom => 'From verse';
+
+  @override
+  String get palaceTo => 'To verse';
+
+  @override
+  String get palacePlace => 'Place or picture';
+
+  @override
+  String get palacePlaceHint => 'e.g. front door';
+
+  @override
+  String palaceErrRange(int count) {
+    return 'Please enter verses between 1 and $count (from ≤ to).';
+  }
+
+  @override
+  String get palaceErrOverlap =>
+      'These verses already belong to another station.';
+
+  @override
+  String get palaceErrEmpty => 'Please enter a place.';
+
+  @override
+  String get palaceEmpty => 'There are no stations for this surah yet.';
+
+  @override
+  String get palaceWalk => 'Start the walk';
+
+  @override
+  String get palaceRecall =>
+      'Which verses belong to this place? Recite them, then check.';
+
+  @override
+  String get palaceReveal => 'Show verses';
+
+  @override
+  String palaceRange(int surah, int from, int to) {
+    return 'Verses $surah:$from–$to';
+  }
+
+  @override
+  String get palaceEndWalk => 'End the walk';
+
+  @override
+  String get weeklyTitle => 'One verse – seven days';
+
+  @override
+  String get weeklyShort => 'One verse a week, one step a day';
+
+  @override
+  String get weeklyDesc =>
+      'A week with one verse: read, words, tafsir, memorise, reflect, put into practice, look back. One step opens each day.';
+
+  @override
+  String get weeklyChoose => 'Choose another verse';
+
+  @override
+  String get weeklyRefLabel => 'Surah:verse';
+
+  @override
+  String get weeklyRefInvalid => 'This verse does not exist.';
+
+  @override
+  String weeklyDayTitle(int day, String title) {
+    return 'Day $day: $title';
+  }
+
+  @override
+  String weeklyOpensOnDay(int day) {
+    return 'Opens on day $day of the week.';
+  }
+
+  @override
+  String get weeklyStep1 => 'Read';
+
+  @override
+  String get weeklyStep2 => 'Words';
+
+  @override
+  String get weeklyStep3 => 'Tafsir';
+
+  @override
+  String get weeklyStep4 => 'Memorise';
+
+  @override
+  String get weeklyStep5 => 'Reflect';
+
+  @override
+  String get weeklyStep6 => 'Put into practice';
+
+  @override
+  String get weeklyStep7 => 'Look back';
+
+  @override
+  String get weeklyHint1 =>
+      'Read the verse with its translation and listen to it several times.';
+
+  @override
+  String get weeklyHint2 => 'Look at the words, their roots and forms.';
+
+  @override
+  String get weeklyHint3 =>
+      'Read what the tafsir works explain about this verse.';
+
+  @override
+  String get weeklyHint4 =>
+      'Memorise the verse; it then goes into your hifz plan.';
+
+  @override
+  String get weeklyHint5 =>
+      'What does this verse say to you personally? Write it down in your own words.';
+
+  @override
+  String get weeklyHint6 =>
+      'Set yourself one concrete thing for everyday life.';
+
+  @override
+  String get weeklyHint7 =>
+      'Recite the verse from memory and read your notes of the week.';
+
+  @override
+  String get weeklyListen => 'Listen (3×)';
+
+  @override
+  String get weeklyOpenWords => 'Open words';
+
+  @override
+  String get weeklyOpenTafsir => 'Open tafsir';
+
+  @override
+  String get weeklyAddHifz => 'Add to the hifz plan';
+
+  @override
+  String get weeklyInHifz => 'Already in your hifz plan.';
+
+  @override
+  String get weeklyReflection => 'My thoughts';
+
+  @override
+  String get weeklyIntention => 'My intention';
+
+  @override
+  String get capsuleTitle => 'Ramadan time capsule';
+
+  @override
+  String get capsuleShort => 'A letter to yourself that opens next Ramadan';
+
+  @override
+  String get capsuleDesc =>
+      'Write to yourself: what do you resolve, what are you grateful for? The letter is sealed and opens only when the next Ramadan begins.';
+
+  @override
+  String get capsuleWrite => 'Your letter';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Expected to open on $date (1 Ramadan, calculated).';
+  }
+
+  @override
+  String get capsuleSeal => 'Seal';
+
+  @override
+  String get capsuleSealTitle => 'Seal the letter?';
+
+  @override
+  String capsuleSealConfirm(String date) {
+    return 'Until $date you can not read or change the letter, only delete it.';
+  }
+
+  @override
+  String capsuleWrittenOn(String date) {
+    return 'Written on $date';
+  }
+
+  @override
+  String capsuleSealed(String date) {
+    return 'Sealed until $date';
+  }
+
+  @override
+  String get capsuleDeleteConfirm => 'Delete this letter for good?';
+
+  @override
+  String get capsuleNote =>
+      'Stored only on this device, never synced. The letter is hidden but not encrypted and is part of the data export. The date is calculated (Umm al-Qura and your Hijri adjustment) and may differ from the moon sighting.';
+
+  @override
+  String get rootNetTitle => 'Root network';
+
+  @override
+  String get rootNetShort => 'Which Arabic roots occur together in the Quran';
+
+  @override
+  String get rootNetDesc =>
+      'Choose a root: the network shows the roots most strongly sharing verses with it and all words of the root. Tap a root to move on.';
+
+  @override
+  String get rootNetSearch => 'Enter a root (Arabic letters)';
+
+  @override
+  String get rootNetNotFound => 'This root does not occur in the Quran.';
+
+  @override
+  String get rootNetFrequent => 'Frequent roots';
+
+  @override
+  String get rootNetBack => 'Back';
+
+  @override
+  String rootNetVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count verses',
+      one: 'In 1 verse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rootNetShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shared verses',
+      one: '1 shared verse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rootNetOpenRoot => 'See verses';
+
+  @override
+  String get rootNetWords => 'Words of this root';
+
+  @override
+  String get rootNetSource =>
+      'Computed from the word analysis of the Quranic Arabic Corpus (lemmas and roots). Ranking: shared verses relative to all verses of both roots. No meanings are added.';
 }

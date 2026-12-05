@@ -2819,7 +2819,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get proTagline =>
-      'Sostieni SIRAJ e ottieni analisi aggiuntive sul tuo studio.';
+      'Sostieni SIRAJ e ottieni strumenti aggiuntivi per hifz e studio.';
 
   @override
   String get proFreeStays =>
@@ -3096,7 +3096,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get proLearnMore => 'Scopri SIRAJ Pro';
 
   @override
-  String get proProfileSubtitle => 'Statistiche di studio e sostegno';
+  String get proProfileSubtitle => 'Strumenti di hifz, statistiche e sostegno';
 
   @override
   String get proAccountDeleteWarning =>
@@ -3141,4 +3141,447 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get statsKept => 'SIRAJ conserva le risposte degli ultimi 90 giorni.';
+
+  @override
+  String get newRound => 'Nuovo turno';
+
+  @override
+  String pageN(int n) {
+    return 'Pagina $n';
+  }
+
+  @override
+  String get pageRight => 'Pagina destra';
+
+  @override
+  String get pageLeft => 'Pagina sinistra';
+
+  @override
+  String get pageMemTitle => 'Memoria delle pagine';
+
+  @override
+  String get pageMemShort => 'In quale pagina del mushaf si trova un versetto?';
+
+  @override
+  String get pageMemDesc =>
+      'Gli huffaz ricordano dove si trova un versetto nel mushaf. Esercita numero di pagina, pagina destra o sinistra e inizio della pagina – secondo il mushaf di Medina di 604 pagine.';
+
+  @override
+  String get pageMemSource => 'Versetti da';
+
+  @override
+  String get pageMemOwnHifz => 'I miei tratti di hifz';
+
+  @override
+  String get pageMemSource604 =>
+      'Suddivisione delle pagine: mushaf di Medina (604 pagine) dai metadati Tanzil. Nel mushaf stampato le pagine dispari sono a destra.';
+
+  @override
+  String get pageMemAskPage => 'In quale pagina si trova questo versetto?';
+
+  @override
+  String get pageMemAskSide =>
+      'Questo versetto è su una pagina destra o sinistra?';
+
+  @override
+  String pageMemAskStart(int page) {
+    return 'Come inizia la pagina $page?';
+  }
+
+  @override
+  String get mutaTitle => 'Allenatore dei versetti simili';
+
+  @override
+  String get mutaShort => 'Distinguere versetti quasi identici (mutashabihat)';
+
+  @override
+  String get mutaDesc =>
+      'Versetti quasi identici affiancati, con le differenze evidenziate parola per parola. Nell’esercizio riconosci quale versetto è quale; le coppie confuse ritornano secondo il piano di hifz.';
+
+  @override
+  String get mutaOnlyHifz => 'Solo coppie dai miei tratti di hifz';
+
+  @override
+  String mutaPairCount(int pairs, int saved) {
+    return '$pairs coppie · $saved salvate da ripassare';
+  }
+
+  @override
+  String get mutaWhich => 'Quale versetto è questo?';
+
+  @override
+  String get mutaCompare => 'Le differenze';
+
+  @override
+  String get mutaSavedHint =>
+      'Le coppie confuse sono salvate e vengono per prime nei prossimi turni.';
+
+  @override
+  String get mutaBackToList => 'Torna all’elenco';
+
+  @override
+  String get mutaNone =>
+      'Nei tuoi tratti di hifz non ci sono versetti quasi identici. Disattiva il filtro per vedere tutte le coppie.';
+
+  @override
+  String get mutaStartDrill => 'Avvia l’esercizio (10 domande)';
+
+  @override
+  String get mutaSource =>
+      'Coppie da un confronto parola per parola del testo uthmani verificato; sono evidenziate solo le parole diverse. Il testo non viene mai modificato.';
+
+  @override
+  String get headsetTitle => 'Hifz con le cuffie';
+
+  @override
+  String get headsetShort =>
+      'Esercitati senza schermo – versetto per versetto con il tasto delle cuffie';
+
+  @override
+  String get headsetDesc =>
+      'Per quando sei in giro: la riproduzione si ferma prima di ogni versetto. Lo reciti tu, poi premi play – sulle cuffie, nella schermata di blocco o qui – e lo ascolti per verificare.';
+
+  @override
+  String get headsetRange => 'Tratto di hifz';
+
+  @override
+  String get headsetHowTitle => 'Come funziona';
+
+  @override
+  String get headsetHow =>
+      '1. Avvia, poi premi play: ascolti il versetto prima del tratto come spunto (se il tratto inizia dal versetto 1, reciti subito tu).\n2. La riproduzione si ferma – recita il versetto successivo.\n3. Premi play e confronta. Poi si ferma di nuovo.';
+
+  @override
+  String get headsetStart => 'Prepara';
+
+  @override
+  String get headsetYourTurn =>
+      'Tocca a te: recita questo versetto, poi premi play.';
+
+  @override
+  String get headsetListening => 'Per confronto: il recitatore sta leggendo.';
+
+  @override
+  String get headsetPaused => 'In pausa';
+
+  @override
+  String get headsetCheck => 'Ascolta';
+
+  @override
+  String get headsetShowText => 'Mostra il testo';
+
+  @override
+  String headsetRatePrev(String ref) {
+    return 'Quanto bene sapevi $ref?';
+  }
+
+  @override
+  String get headsetAgain => 'Di nuovo';
+
+  @override
+  String get headsetKnew => 'Lo sapevo';
+
+  @override
+  String get revAudioTitle => 'Ripasso del giorno (audio)';
+
+  @override
+  String get revAudioShort => 'I versetti di hifz di oggi come playlist';
+
+  @override
+  String get revAudioDesc =>
+      'SIRAJ raccoglie dal tuo piano di hifz i versetti da ripassare oggi e li riproduce uno dopo l’altro – anche in background.';
+
+  @override
+  String revAudioCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Da ripassare oggi: $count versetti',
+      one: 'Da ripassare oggi: 1 versetto',
+      zero: 'Oggi non c’è nulla da ripassare.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revAudioStepwise => 'Modalità verifica';
+
+  @override
+  String get revAudioStepwiseHint =>
+      'Fermati prima di ogni versetto per recitarlo prima tu';
+
+  @override
+  String get revAudioStart => 'Riproduci il ripasso';
+
+  @override
+  String get audioHifzNoRanges =>
+      'Indica prima nella sezione hifz cosa stai memorizzando.';
+
+  @override
+  String get audioHifzOpenHifz => 'Apri hifz';
+
+  @override
+  String get audioHifzPrivacy =>
+      'Audio del recitatore scelto (serve internet). Le valutazioni vanno solo nel tuo piano di hifz su questo dispositivo.';
+
+  @override
+  String get palaceTitle => 'Palazzo della memoria';
+
+  @override
+  String get palaceShort => 'Collega le sezioni di una sura a luoghi tuoi';
+
+  @override
+  String get palaceDesc =>
+      'Una tecnica di memoria collaudata: assegna a ogni sezione di una sura un luogo o un’immagine, ad es. “versetti 1–5: porta di casa”. Durante il giro richiami le sezioni in ordine. I luoghi vengono solo da te.';
+
+  @override
+  String get palaceSurah => 'Sura';
+
+  @override
+  String get palaceAdd => 'Aggiungi tappa';
+
+  @override
+  String get palaceFrom => 'Dal versetto';
+
+  @override
+  String get palaceTo => 'Al versetto';
+
+  @override
+  String get palacePlace => 'Luogo o immagine';
+
+  @override
+  String get palacePlaceHint => 'ad es. porta di casa';
+
+  @override
+  String palaceErrRange(int count) {
+    return 'Inserisci versetti tra 1 e $count (da ≤ a).';
+  }
+
+  @override
+  String get palaceErrOverlap =>
+      'Questi versetti appartengono già a un’altra tappa.';
+
+  @override
+  String get palaceErrEmpty => 'Inserisci un luogo.';
+
+  @override
+  String get palaceEmpty => 'Non ci sono ancora tappe per questa sura.';
+
+  @override
+  String get palaceWalk => 'Inizia il giro';
+
+  @override
+  String get palaceRecall =>
+      'Quali versetti appartengono a questo luogo? Recitali, poi controlla.';
+
+  @override
+  String get palaceReveal => 'Mostra i versetti';
+
+  @override
+  String palaceRange(int surah, int from, int to) {
+    return 'Versetti $surah:$from–$to';
+  }
+
+  @override
+  String get palaceEndWalk => 'Termina il giro';
+
+  @override
+  String get weeklyTitle => 'Un versetto – sette giorni';
+
+  @override
+  String get weeklyShort => 'Un versetto a settimana, un passo al giorno';
+
+  @override
+  String get weeklyDesc =>
+      'Una settimana con un versetto: leggere, parole, tafsir, memorizzare, riflettere, mettere in pratica, ripensare. Ogni giorno si apre un passo.';
+
+  @override
+  String get weeklyChoose => 'Scegli un altro versetto';
+
+  @override
+  String get weeklyRefLabel => 'Sura:versetto';
+
+  @override
+  String get weeklyRefInvalid => 'Questo versetto non esiste.';
+
+  @override
+  String weeklyDayTitle(int day, String title) {
+    return 'Giorno $day: $title';
+  }
+
+  @override
+  String weeklyOpensOnDay(int day) {
+    return 'Si apre il giorno $day della settimana.';
+  }
+
+  @override
+  String get weeklyStep1 => 'Leggere';
+
+  @override
+  String get weeklyStep2 => 'Parole';
+
+  @override
+  String get weeklyStep3 => 'Tafsir';
+
+  @override
+  String get weeklyStep4 => 'Memorizzare';
+
+  @override
+  String get weeklyStep5 => 'Riflettere';
+
+  @override
+  String get weeklyStep6 => 'Mettere in pratica';
+
+  @override
+  String get weeklyStep7 => 'Ripensare';
+
+  @override
+  String get weeklyHint1 =>
+      'Leggi il versetto con la traduzione e ascoltalo più volte.';
+
+  @override
+  String get weeklyHint2 => 'Guarda le parole, le loro radici e forme.';
+
+  @override
+  String get weeklyHint3 =>
+      'Leggi cosa spiegano le opere di tafsir su questo versetto.';
+
+  @override
+  String get weeklyHint4 =>
+      'Memorizza il versetto; entrerà poi nel tuo piano di hifz.';
+
+  @override
+  String get weeklyHint5 =>
+      'Cosa ti dice personalmente questo versetto? Scrivilo con parole tue.';
+
+  @override
+  String get weeklyHint6 =>
+      'Proponiti una cosa concreta per la vita di tutti i giorni.';
+
+  @override
+  String get weeklyHint7 =>
+      'Recita il versetto a memoria e leggi i tuoi appunti della settimana.';
+
+  @override
+  String get weeklyListen => 'Ascolta (3×)';
+
+  @override
+  String get weeklyOpenWords => 'Apri le parole';
+
+  @override
+  String get weeklyOpenTafsir => 'Apri il tafsir';
+
+  @override
+  String get weeklyAddHifz => 'Aggiungi al piano di hifz';
+
+  @override
+  String get weeklyInHifz => 'È già nel tuo piano di hifz.';
+
+  @override
+  String get weeklyReflection => 'I miei pensieri';
+
+  @override
+  String get weeklyIntention => 'Il mio proposito';
+
+  @override
+  String get capsuleTitle => 'Capsula del tempo del Ramadan';
+
+  @override
+  String get capsuleShort =>
+      'Una lettera a te stesso che si apre il prossimo Ramadan';
+
+  @override
+  String get capsuleDesc =>
+      'Scrivi a te stesso: cosa ti proponi, di cosa sei grato? La lettera viene sigillata e si apre solo all’inizio del prossimo Ramadan.';
+
+  @override
+  String get capsuleWrite => 'La tua lettera';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Si aprirà presumibilmente il $date (1° Ramadan, calcolato).';
+  }
+
+  @override
+  String get capsuleSeal => 'Sigilla';
+
+  @override
+  String get capsuleSealTitle => 'Sigillare la lettera?';
+
+  @override
+  String capsuleSealConfirm(String date) {
+    return 'Fino al $date non potrai leggere né modificare la lettera, solo eliminarla.';
+  }
+
+  @override
+  String capsuleWrittenOn(String date) {
+    return 'Scritta il $date';
+  }
+
+  @override
+  String capsuleSealed(String date) {
+    return 'Sigillata fino al $date';
+  }
+
+  @override
+  String get capsuleDeleteConfirm =>
+      'Eliminare definitivamente questa lettera?';
+
+  @override
+  String get capsuleNote =>
+      'Salvata solo su questo dispositivo, mai sincronizzata. La lettera è nascosta ma non cifrata ed è inclusa nell’esportazione dei dati. La data è calcolata (Umm al-Qura e la tua correzione hijri) e può differire dall’avvistamento della luna.';
+
+  @override
+  String get rootNetTitle => 'Rete delle radici';
+
+  @override
+  String get rootNetShort => 'Quali radici arabe compaiono insieme nel Corano';
+
+  @override
+  String get rootNetDesc =>
+      'Scegli una radice: la rete mostra le radici che condividono più versetti con essa e tutte le parole della radice. Tocca una radice per proseguire.';
+
+  @override
+  String get rootNetSearch => 'Inserisci una radice (lettere arabe)';
+
+  @override
+  String get rootNetNotFound => 'Questa radice non compare nel Corano.';
+
+  @override
+  String get rootNetFrequent => 'Radici frequenti';
+
+  @override
+  String get rootNetBack => 'Indietro';
+
+  @override
+  String rootNetVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count versetti',
+      one: 'In 1 versetto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rootNetShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versetti in comune',
+      one: '1 versetto in comune',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rootNetOpenRoot => 'Vedi i versetti';
+
+  @override
+  String get rootNetWords => 'Parole di questa radice';
+
+  @override
+  String get rootNetSource =>
+      'Calcolato dall’analisi delle parole del Quranic Arabic Corpus (lemmi e radici). Ordine: versetti in comune rispetto a tutti i versetti delle due radici. Non vengono aggiunti significati.';
 }

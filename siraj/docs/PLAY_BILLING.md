@@ -30,7 +30,7 @@ Google Play ── Real-time Developer Notifications ──► Pub/Sub ──►
   - Ein Kauf ist immer an das SIRAJ-Konto gebunden: Ohne Anmeldung gibt es keinen Kauf.
   - Ein Token, das für Konto A gekauft wurde, kann Konto B nicht übernehmen.
   - Nach der Anmeldung auf einem anderen Gerät kommt Pro aus dem Konto, auch ohne Play-Kauf auf diesem Gerät.
-- **Free-Funktionen:** Alle bisherigen Funktionen bleiben unverändert kostenlos. Pro schaltet die neue **Lernstatistik** frei (Antworten und Trefferquote je Bereich über 12 Wochen, nur lokale Daten).
+- **Free-Funktionen:** Alle bisherigen Funktionen bleiben unverändert kostenlos. Pro schaltet die Funktionen im Menü „Pro-Funktionen“ auf der Pro-Seite frei (Liste in `docs/FEATURE_EXPANSION.md`, Teil H). Pro-Funktionen stehen nur dort und nicht zwischen den kostenlosen Funktionen.
 
 ### Dateien
 

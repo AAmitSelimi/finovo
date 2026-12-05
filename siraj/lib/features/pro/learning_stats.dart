@@ -38,7 +38,7 @@ class LearningStatsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    return SirajPage(title: l.statsTitle, showBack: true, children: const [ProGate(child: _Stats())]);
+    return SirajPage(title: l.statsTitle, showBack: true, children: [ProGate(body: l.proFeatureStats, child: const _Stats())]);
   }
 }
 

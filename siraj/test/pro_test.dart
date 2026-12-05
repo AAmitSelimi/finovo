@@ -427,6 +427,7 @@ void main() {
       await pump(tester, const ProScreen(), await setup(uid: userA, withBackend: false));
       expect(find.text(de.proNoBackend), findsOneWidget);
       expect(find.text(de.proSubscribe), findsNothing);
+      await tester.scrollUntilVisible(find.text(de.proFreeStays), 300, scrollable: find.byType(Scrollable).first);
       expect(find.text(de.proFreeStays), findsOneWidget);
     });
 
@@ -445,9 +446,7 @@ void main() {
       expect(find.text('7 Tage kostenlos'), findsOneWidget);
       expect(find.text('danach 2,99 € / Monat'), findsOneWidget);
       expect(find.text('24,99 € / Jahr'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text(de.proLegal), 300, scrollable: find.byType(Scrollable).first);
-      expect(find.text(de.proLegal), findsOneWidget);
-      await tester.scrollUntilVisible(find.text(de.proSubscribe).first, -300, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(find.text(de.proSubscribe).first);
       await tester.tap(find.text(de.proSubscribe).first);
       await flush(tester);
       expect(g.bought?.offerId, 'trial-7d');
@@ -455,6 +454,8 @@ void main() {
       g.emit(BillingStatus.canceled, needsCompletion: false);
       await flush(tester);
       expect(find.text(de.proPhaseCanceled), findsOneWidget);
+      await tester.scrollUntilVisible(find.text(de.proLegal), 300, scrollable: find.byType(Scrollable).first);
+      expect(find.text(de.proLegal), findsOneWidget);
     });
 
     testWidgets('no offers configured in Play Console: says so', (tester) async {
@@ -468,6 +469,7 @@ void main() {
       expect(find.text(de.proActive), findsOneWidget);
       expect(find.text(de.proRenewsOn('2. Januar 2027')), findsOneWidget);
       expect(find.text(de.proTestPurchase), findsOneWidget);
+      await tester.scrollUntilVisible(find.text(de.proManage), 300, scrollable: find.byType(Scrollable).first);
       expect(find.text(de.proManage), findsOneWidget);
       expect(find.text(de.proRestore), findsOneWidget);
       expect(find.text(de.proSubscribe), findsNothing);
@@ -481,7 +483,9 @@ void main() {
 
     testWidgets('Pro menu: every Pro feature listed, locked without Pro, opens with Pro', (tester) async {
       await pump(tester, const ProScreen(), await setup(uid: userA, backend: FakeBackend()..token = tok('free'), gateway: FakeGateway()));
+      await tester.scrollUntilVisible(find.text(de.proMenuTitle), 300, scrollable: find.byType(Scrollable).first);
       expect(find.text(de.proMenuTitle), findsOneWidget);
+      await tester.scrollUntilVisible(find.text(de.proMenuLocked), 300, scrollable: find.byType(Scrollable).first);
       expect(find.text(de.proMenuLocked), findsOneWidget);
       await tester.tap(find.text(de.statsTitle));
       await flush(tester);
@@ -489,6 +493,9 @@ void main() {
 
       await pump(tester, const ProScreen(), await setup(uid: userA, backend: FakeBackend()..token = tok('pro'), gateway: FakeGateway()));
       expect(find.text(de.proMenuLocked), findsNothing);
+      await tester.scrollUntilVisible(find.text(de.statsTitle), 300, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(find.text(de.statsTitle));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(de.statsTitle));
       await flush(tester);
       expect(find.byType(LearningStatsScreen), findsOneWidget);

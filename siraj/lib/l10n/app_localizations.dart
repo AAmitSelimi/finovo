@@ -5011,7 +5011,7 @@ abstract class AppLocalizations {
   /// No description provided for @proTagline.
   ///
   /// In de, this message translates to:
-  /// **'Unterstütze SIRAJ und erhalte zusätzliche Auswertungen für dein Lernen.'**
+  /// **'Unterstütze SIRAJ und erhalte zusätzliche Werkzeuge für Hifz und Lernen.'**
   String get proTagline;
 
   /// No description provided for @proFreeStays.
@@ -5365,7 +5365,7 @@ abstract class AppLocalizations {
   /// No description provided for @proProfileSubtitle.
   ///
   /// In de, this message translates to:
-  /// **'Lernstatistik und Unterstützung'**
+  /// **'Hifz-Werkzeuge, Lernstatistik und Unterstützung'**
   String get proProfileSubtitle;
 
   /// No description provided for @proAccountDeleteWarning.
@@ -5439,6 +5439,732 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'SIRAJ speichert die Antworten der letzten 90 Tage.'**
   String get statsKept;
+
+  /// No description provided for @newRound.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Runde'**
+  String get newRound;
+
+  /// No description provided for @pageN.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n}'**
+  String pageN(int n);
+
+  /// No description provided for @pageRight.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechte Seite'**
+  String get pageRight;
+
+  /// No description provided for @pageLeft.
+  ///
+  /// In de, this message translates to:
+  /// **'Linke Seite'**
+  String get pageLeft;
+
+  /// No description provided for @pageMemTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Seiten-Gedächtnis'**
+  String get pageMemTitle;
+
+  /// No description provided for @pageMemShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf welcher Mushaf-Seite steht ein Vers?'**
+  String get pageMemShort;
+
+  /// No description provided for @pageMemDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Huffaz merken sich, wo ein Vers im Mushaf steht. Übe Seitenzahl, rechte oder linke Seite und den Anfang einer Seite – nach dem Madina-Mushaf mit 604 Seiten.'**
+  String get pageMemDesc;
+
+  /// No description provided for @pageMemSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse aus'**
+  String get pageMemSource;
+
+  /// No description provided for @pageMemOwnHifz.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Hifz-Bereiche'**
+  String get pageMemOwnHifz;
+
+  /// No description provided for @pageMemSource604.
+  ///
+  /// In de, this message translates to:
+  /// **'Seitenaufteilung: Madina-Mushaf (604 Seiten) nach den Tanzil-Metadaten. Im gedruckten Mushaf stehen ungerade Seiten rechts.'**
+  String get pageMemSource604;
+
+  /// No description provided for @pageMemAskPage.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf welcher Seite steht dieser Vers?'**
+  String get pageMemAskPage;
+
+  /// No description provided for @pageMemAskSide.
+  ///
+  /// In de, this message translates to:
+  /// **'Steht dieser Vers auf einer rechten oder linken Seite?'**
+  String get pageMemAskSide;
+
+  /// No description provided for @pageMemAskStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Womit beginnt Seite {page}?'**
+  String pageMemAskStart(int page);
+
+  /// No description provided for @mutaTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwechslungs-Trainer'**
+  String get mutaTitle;
+
+  /// No description provided for @mutaShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast gleiche Verse auseinanderhalten (Mutashabihat)'**
+  String get mutaShort;
+
+  /// No description provided for @mutaDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast gleiche Verse nebeneinander, die Unterschiede Wort für Wort markiert. Im Drill erkennst du, welcher Vers welcher ist; verwechselte Paare kommen nach dem Hifz-Plan wieder.'**
+  String get mutaDesc;
+
+  /// No description provided for @mutaOnlyHifz.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Paare aus meinen Hifz-Bereichen'**
+  String get mutaOnlyHifz;
+
+  /// No description provided for @mutaPairCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{pairs} Paare · {saved} zum Wiederholen gemerkt'**
+  String mutaPairCount(int pairs, int saved);
+
+  /// No description provided for @mutaWhich.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Vers ist das?'**
+  String get mutaWhich;
+
+  /// No description provided for @mutaCompare.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Unterschiede'**
+  String get mutaCompare;
+
+  /// No description provided for @mutaSavedHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwechselte Paare sind gemerkt und kommen in den nächsten Runden zuerst.'**
+  String get mutaSavedHint;
+
+  /// No description provided for @mutaBackToList.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Liste'**
+  String get mutaBackToList;
+
+  /// No description provided for @mutaNone.
+  ///
+  /// In de, this message translates to:
+  /// **'In deinen Hifz-Bereichen gibt es keine fast gleichen Verse. Schalte den Filter aus, um alle Paare zu sehen.'**
+  String get mutaNone;
+
+  /// No description provided for @mutaStartDrill.
+  ///
+  /// In de, this message translates to:
+  /// **'Drill starten (10 Fragen)'**
+  String get mutaStartDrill;
+
+  /// No description provided for @mutaSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Paare aus einem Wortvergleich des geprüften Uthmani-Textes; markiert sind nur Wörter, die sich unterscheiden. Der Text selbst wird nicht verändert.'**
+  String get mutaSource;
+
+  /// No description provided for @headsetTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopfhörer-Hifz'**
+  String get headsetTitle;
+
+  /// No description provided for @headsetShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Bildschirm üben – Vers für Vers mit der Kopfhörer-Taste'**
+  String get headsetShort;
+
+  /// No description provided for @headsetDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Für unterwegs: Vor jedem Vers hält die Wiedergabe an. Du rezitierst ihn selbst, dann drückst du Play – am Kopfhörer, auf dem Sperrbildschirm oder hier – und hörst ihn zur Kontrolle.'**
+  String get headsetDesc;
+
+  /// No description provided for @headsetRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Hifz-Bereich'**
+  String get headsetRange;
+
+  /// No description provided for @headsetHowTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'So geht es'**
+  String get headsetHowTitle;
+
+  /// No description provided for @headsetHow.
+  ///
+  /// In de, this message translates to:
+  /// **'1. Starten, dann Play drücken: Du hörst den Vers vor dem Bereich als Einstieg (beginnt der Bereich mit Vers 1, rezitierst du gleich selbst).\n2. Die Wiedergabe hält an – rezitiere den nächsten Vers.\n3. Play drücken und vergleichen. Danach hält sie wieder an.'**
+  String get headsetHow;
+
+  /// No description provided for @headsetStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbereiten'**
+  String get headsetStart;
+
+  /// No description provided for @headsetYourTurn.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du: rezitiere diesen Vers, dann Play drücken.'**
+  String get headsetYourTurn;
+
+  /// No description provided for @headsetListening.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Vergleich: der Rezitator liest.'**
+  String get headsetListening;
+
+  /// No description provided for @headsetPaused.
+  ///
+  /// In de, this message translates to:
+  /// **'Angehalten'**
+  String get headsetPaused;
+
+  /// No description provided for @headsetCheck.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhören'**
+  String get headsetCheck;
+
+  /// No description provided for @headsetShowText.
+  ///
+  /// In de, this message translates to:
+  /// **'Text anzeigen'**
+  String get headsetShowText;
+
+  /// No description provided for @headsetRatePrev.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gut konntest du {ref}?'**
+  String headsetRatePrev(String ref);
+
+  /// No description provided for @headsetAgain.
+  ///
+  /// In de, this message translates to:
+  /// **'Nochmal'**
+  String get headsetAgain;
+
+  /// No description provided for @headsetKnew.
+  ///
+  /// In de, this message translates to:
+  /// **'Konnte ich'**
+  String get headsetKnew;
+
+  /// No description provided for @revAudioTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tages-Revision (Audio)'**
+  String get revAudioTitle;
+
+  /// No description provided for @revAudioShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Die heute fälligen Hifz-Verse als Hörliste'**
+  String get revAudioShort;
+
+  /// No description provided for @revAudioDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'SIRAJ stellt aus deinem Hifz-Plan die Verse zusammen, die heute zur Wiederholung fällig sind, und spielt sie nacheinander ab – auch im Hintergrund.'**
+  String get revAudioDesc;
+
+  /// No description provided for @revAudioCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Heute ist nichts fällig.} =1{Heute fällig: 1 Vers} other{Heute fällig: {count} Verse}}'**
+  String revAudioCount(int count);
+
+  /// No description provided for @revAudioStepwise.
+  ///
+  /// In de, this message translates to:
+  /// **'Abfrage-Modus'**
+  String get revAudioStepwise;
+
+  /// No description provided for @revAudioStepwiseHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Vor jedem Vers anhalten, damit du ihn zuerst selbst rezitierst'**
+  String get revAudioStepwiseHint;
+
+  /// No description provided for @revAudioStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Revision abspielen'**
+  String get revAudioStart;
+
+  /// No description provided for @audioHifzNoRanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Lege zuerst im Hifz-Bereich fest, was du auswendig lernst.'**
+  String get audioHifzNoRanges;
+
+  /// No description provided for @audioHifzOpenHifz.
+  ///
+  /// In de, this message translates to:
+  /// **'Hifz öffnen'**
+  String get audioHifzOpenHifz;
+
+  /// No description provided for @audioHifzPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Audio vom gewählten Rezitator (Internet nötig). Bewertungen fließen nur in deinen Hifz-Plan auf diesem Gerät.'**
+  String get audioHifzPrivacy;
+
+  /// No description provided for @palaceTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gedächtnis-Palast'**
+  String get palaceTitle;
+
+  /// No description provided for @palaceShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitte einer Sure mit eigenen Orten verknüpfen'**
+  String get palaceShort;
+
+  /// No description provided for @palaceDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine bewährte Merktechnik: Ordne jedem Abschnitt einer Sure einen Ort oder ein Bild zu, etwa „Vers 1–5: Haustür“. Beim Rundgang rufst du die Abschnitte der Reihe nach ab. Die Orte kommen nur von dir.'**
+  String get palaceDesc;
+
+  /// No description provided for @palaceSurah.
+  ///
+  /// In de, this message translates to:
+  /// **'Sure'**
+  String get palaceSurah;
+
+  /// No description provided for @palaceAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Station hinzufügen'**
+  String get palaceAdd;
+
+  /// No description provided for @palaceFrom.
+  ///
+  /// In de, this message translates to:
+  /// **'Von Vers'**
+  String get palaceFrom;
+
+  /// No description provided for @palaceTo.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis Vers'**
+  String get palaceTo;
+
+  /// No description provided for @palacePlace.
+  ///
+  /// In de, this message translates to:
+  /// **'Ort oder Bild'**
+  String get palacePlace;
+
+  /// No description provided for @palacePlaceHint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Haustür'**
+  String get palacePlaceHint;
+
+  /// No description provided for @palaceErrRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte Verse zwischen 1 und {count} angeben (von ≤ bis).'**
+  String palaceErrRange(int count);
+
+  /// No description provided for @palaceErrOverlap.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Verse gehören schon zu einer anderen Station.'**
+  String get palaceErrOverlap;
+
+  /// No description provided for @palaceErrEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen Ort eingeben.'**
+  String get palaceErrEmpty;
+
+  /// No description provided for @palaceEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diese Sure gibt es noch keine Stationen.'**
+  String get palaceEmpty;
+
+  /// No description provided for @palaceWalk.
+  ///
+  /// In de, this message translates to:
+  /// **'Rundgang starten'**
+  String get palaceWalk;
+
+  /// No description provided for @palaceRecall.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Verse gehören zu diesem Ort? Rezitiere sie, dann prüfe.'**
+  String get palaceRecall;
+
+  /// No description provided for @palaceReveal.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse zeigen'**
+  String get palaceReveal;
+
+  /// No description provided for @palaceRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse {surah}:{from}–{to}'**
+  String palaceRange(int surah, int from, int to);
+
+  /// No description provided for @palaceEndWalk.
+  ///
+  /// In de, this message translates to:
+  /// **'Rundgang beenden'**
+  String get palaceEndWalk;
+
+  /// No description provided for @weeklyTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Vers – sieben Tage'**
+  String get weeklyTitle;
+
+  /// No description provided for @weeklyShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Woche ein Vers, jeden Tag eine Stufe'**
+  String get weeklyShort;
+
+  /// No description provided for @weeklyDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Woche mit einem Vers: lesen, Wörter, Tafsir, auswendig lernen, nachdenken, im Alltag umsetzen, Rückblick. Jeden Tag öffnet sich eine Stufe.'**
+  String get weeklyDesc;
+
+  /// No description provided for @weeklyChoose.
+  ///
+  /// In de, this message translates to:
+  /// **'Anderen Vers wählen'**
+  String get weeklyChoose;
+
+  /// No description provided for @weeklyRefLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Sure:Vers'**
+  String get weeklyRefLabel;
+
+  /// No description provided for @weeklyRefInvalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Vers gibt es nicht.'**
+  String get weeklyRefInvalid;
+
+  /// No description provided for @weeklyDayTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tag {day}: {title}'**
+  String weeklyDayTitle(int day, String title);
+
+  /// No description provided for @weeklyOpensOnDay.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnet sich an Tag {day} der Woche.'**
+  String weeklyOpensOnDay(int day);
+
+  /// No description provided for @weeklyStep1.
+  ///
+  /// In de, this message translates to:
+  /// **'Lesen'**
+  String get weeklyStep1;
+
+  /// No description provided for @weeklyStep2.
+  ///
+  /// In de, this message translates to:
+  /// **'Wörter'**
+  String get weeklyStep2;
+
+  /// No description provided for @weeklyStep3.
+  ///
+  /// In de, this message translates to:
+  /// **'Tafsir'**
+  String get weeklyStep3;
+
+  /// No description provided for @weeklyStep4.
+  ///
+  /// In de, this message translates to:
+  /// **'Auswendig'**
+  String get weeklyStep4;
+
+  /// No description provided for @weeklyStep5.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachdenken'**
+  String get weeklyStep5;
+
+  /// No description provided for @weeklyStep6.
+  ///
+  /// In de, this message translates to:
+  /// **'Umsetzen'**
+  String get weeklyStep6;
+
+  /// No description provided for @weeklyStep7.
+  ///
+  /// In de, this message translates to:
+  /// **'Rückblick'**
+  String get weeklyStep7;
+
+  /// No description provided for @weeklyHint1.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies den Vers mit Übersetzung und höre ihn mehrmals.'**
+  String get weeklyHint1;
+
+  /// No description provided for @weeklyHint2.
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dir die Wörter, ihre Wurzeln und Formen an.'**
+  String get weeklyHint2;
+
+  /// No description provided for @weeklyHint3.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies, was die Tafsir-Werke zu diesem Vers erklären.'**
+  String get weeklyHint3;
+
+  /// No description provided for @weeklyHint4.
+  ///
+  /// In de, this message translates to:
+  /// **'Lerne den Vers auswendig; er kommt dann in deinen Hifz-Plan.'**
+  String get weeklyHint4;
+
+  /// No description provided for @weeklyHint5.
+  ///
+  /// In de, this message translates to:
+  /// **'Was sagt dir dieser Vers persönlich? Schreib es in deinen Worten auf.'**
+  String get weeklyHint5;
+
+  /// No description provided for @weeklyHint6.
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm dir eine konkrete Sache für den Alltag vor.'**
+  String get weeklyHint6;
+
+  /// No description provided for @weeklyHint7.
+  ///
+  /// In de, this message translates to:
+  /// **'Rezitiere den Vers aus dem Gedächtnis und lies deine Notizen der Woche.'**
+  String get weeklyHint7;
+
+  /// No description provided for @weeklyListen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhören (3×)'**
+  String get weeklyListen;
+
+  /// No description provided for @weeklyOpenWords.
+  ///
+  /// In de, this message translates to:
+  /// **'Wörter öffnen'**
+  String get weeklyOpenWords;
+
+  /// No description provided for @weeklyOpenTafsir.
+  ///
+  /// In de, this message translates to:
+  /// **'Tafsir öffnen'**
+  String get weeklyOpenTafsir;
+
+  /// No description provided for @weeklyAddHifz.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Hifz-Plan hinzufügen'**
+  String get weeklyAddHifz;
+
+  /// No description provided for @weeklyInHifz.
+  ///
+  /// In de, this message translates to:
+  /// **'Steht schon in deinem Hifz-Plan.'**
+  String get weeklyInHifz;
+
+  /// No description provided for @weeklyReflection.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Gedanken'**
+  String get weeklyReflection;
+
+  /// No description provided for @weeklyIntention.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Vorsatz'**
+  String get weeklyIntention;
+
+  /// No description provided for @capsuleTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ramadan-Zeitkapsel'**
+  String get capsuleTitle;
+
+  /// No description provided for @capsuleShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Brief an dich, der sich im nächsten Ramadan öffnet'**
+  String get capsuleShort;
+
+  /// No description provided for @capsuleDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib dir selbst: Was nimmst du dir vor, wofür bist du dankbar? Der Brief wird versiegelt und öffnet sich erst, wenn der nächste Ramadan beginnt.'**
+  String get capsuleDesc;
+
+  /// No description provided for @capsuleWrite.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Brief'**
+  String get capsuleWrite;
+
+  /// No description provided for @capsuleOpensOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnet sich voraussichtlich am {date} (1. Ramadan, berechnet).'**
+  String capsuleOpensOn(String date);
+
+  /// No description provided for @capsuleSeal.
+  ///
+  /// In de, this message translates to:
+  /// **'Versiegeln'**
+  String get capsuleSeal;
+
+  /// No description provided for @capsuleSealTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Brief versiegeln?'**
+  String get capsuleSealTitle;
+
+  /// No description provided for @capsuleSealConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis {date} kannst du den Brief nicht lesen und nicht ändern, nur löschen.'**
+  String capsuleSealConfirm(String date);
+
+  /// No description provided for @capsuleWrittenOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschrieben am {date}'**
+  String capsuleWrittenOn(String date);
+
+  /// No description provided for @capsuleSealed.
+  ///
+  /// In de, this message translates to:
+  /// **'Versiegelt bis {date}'**
+  String capsuleSealed(String date);
+
+  /// No description provided for @capsuleDeleteConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Brief endgültig löschen?'**
+  String get capsuleDeleteConfirm;
+
+  /// No description provided for @capsuleNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur auf diesem Gerät gespeichert, nicht synchronisiert. Der Brief ist verborgen, aber nicht verschlüsselt, und im Datenexport enthalten. Das Datum ist berechnet (Umm al-Qura und deine Hijri-Korrektur) und kann von der Mondsichtung abweichen.'**
+  String get capsuleNote;
+
+  /// No description provided for @rootNetTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wurzel-Netz'**
+  String get rootNetTitle;
+
+  /// No description provided for @rootNetShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche arabischen Wurzeln im Quran zusammen vorkommen'**
+  String get rootNetShort;
+
+  /// No description provided for @rootNetDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle eine Wurzel: Das Netz zeigt die Wurzeln, die am stärksten mit ihr in denselben Versen stehen, und alle Wörter dieser Wurzel. Tippe auf eine Wurzel, um weiterzuwandern.'**
+  String get rootNetDesc;
+
+  /// No description provided for @rootNetSearch.
+  ///
+  /// In de, this message translates to:
+  /// **'Wurzel eingeben (arabische Buchstaben)'**
+  String get rootNetSearch;
+
+  /// No description provided for @rootNetNotFound.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Wurzel kommt im Quran nicht vor.'**
+  String get rootNetNotFound;
+
+  /// No description provided for @rootNetFrequent.
+  ///
+  /// In de, this message translates to:
+  /// **'Häufige Wurzeln'**
+  String get rootNetFrequent;
+
+  /// No description provided for @rootNetBack.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get rootNetBack;
+
+  /// No description provided for @rootNetVerses.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{In 1 Vers} other{In {count} Versen}}'**
+  String rootNetVerses(int count);
+
+  /// No description provided for @rootNetShared.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 gemeinsamer Vers} other{{count} gemeinsame Verse}}'**
+  String rootNetShared(int count);
+
+  /// No description provided for @rootNetOpenRoot.
+  ///
+  /// In de, this message translates to:
+  /// **'Verse ansehen'**
+  String get rootNetOpenRoot;
+
+  /// No description provided for @rootNetWords.
+  ///
+  /// In de, this message translates to:
+  /// **'Wörter dieser Wurzel'**
+  String get rootNetWords;
+
+  /// No description provided for @rootNetSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Berechnet aus der Wortanalyse des Quranic Arabic Corpus (Lemmata und Wurzeln). Rangfolge: gemeinsame Verse im Verhältnis zu allen Versen beider Wurzeln. Bedeutungen werden nicht hinzugefügt.'**
+  String get rootNetSource;
 }
 
 class _AppLocalizationsDelegate

@@ -10,14 +10,34 @@ import '../data/quran_user_state.dart';
 import 'reciters.dart';
 
 class QuranAudioState {
-  const QuranAudioState({this.surah, this.ayah, this.playing = false, this.loading = false, this.error});
+  const QuranAudioState({this.surah, this.ayah, this.playing = false, this.loading = false, this.error, this.index = 0, this.length = 0, this.stepwise = false});
   final int? surah;
   final int? ayah;
   final bool playing;
   final bool loading;
   final String? error;
 
+  /// Position in the current playlist and its length.
+  final int index;
+  final int length;
+
+  /// Stepwise mode (headset hifz): playback pauses at the start of every
+  /// ayah so the user can recite it first; play (or the headset button)
+  /// then plays it for checking.
+  final bool stepwise;
+
   bool get active => surah != null;
+
+  QuranAudioState copyWith({int? surah, int? ayah, bool? playing, bool? loading, String? error, int? index}) => QuranAudioState(
+        surah: surah ?? this.surah,
+        ayah: ayah ?? this.ayah,
+        playing: playing ?? this.playing,
+        loading: loading ?? this.loading,
+        error: error,
+        index: index ?? this.index,
+        length: length,
+        stepwise: stepwise,
+      );
 }
 
 /// Ayah-by-ayah Quran playback with repeat and speed; continues in the
@@ -47,7 +67,8 @@ class QuranAudioController extends Notifier<QuranAudioState> {
       _subs.add(p.currentIndexStream.listen((i) {
         if (i == null || i >= _playlist.length) return;
         final (s, a) = _playlist[i];
-        state = QuranAudioState(surah: s, ayah: a, playing: p.playing, loading: state.loading);
+        if (pauseOnIndexChange(stepwise: state.stepwise, previous: state.index, next: i)) p.pause();
+        state = state.copyWith(surah: s, ayah: a, playing: p.playing, index: i);
       }));
       _subs.add(p.playerStateStream.listen((ps) {
         final loading = ps.processingState == ProcessingState.loading || ps.processingState == ProcessingState.buffering;
@@ -55,8 +76,8 @@ class QuranAudioController extends Notifier<QuranAudioState> {
           state = const QuranAudioState();
           return;
         }
-        state = QuranAudioState(surah: state.surah, ayah: state.ayah, playing: ps.playing, loading: loading);
-      }, onError: (Object e) => state = QuranAudioState(surah: state.surah, ayah: state.ayah, error: '$e')));
+        state = state.copyWith(playing: ps.playing, loading: loading);
+      }, onError: (Object e) => state = state.copyWith(playing: false, loading: false, error: '$e')));
     }
     return p;
   }
@@ -68,25 +89,50 @@ class QuranAudioController extends Notifier<QuranAudioState> {
     final user = ref.read(quranUserProvider);
     final meta = await ref.read(quranMetaProvider.future);
     final info = meta.surah(surah);
-    final reciter = reciterById(user.reciter);
     final once = buildPlaylist(surah, fromAyah, (toAyah ?? info.ayahCount).clamp(fromAyah, info.ayahCount), repeat ?? user.repeat);
-    _playlist = [for (var c = 0; c < cycles.clamp(1, 20); c++) ...once];
-    state = QuranAudioState(surah: surah, ayah: fromAyah, loading: true);
+    await _start([for (var c = 0; c < cycles.clamp(1, 20); c++) ...once]);
+  }
+
+  /// Plays the given ayahs once each, in this order (they may come from
+  /// several surahs). With [stepwise] nothing plays until the user presses
+  /// play, and playback pauses again before every following ayah.
+  Future<void> playRefs(List<(int, int)> ayahs, {bool stepwise = false}) => _start(ayahs, stepwise: stepwise);
+
+  Future<void> _start(List<(int, int)> list, {bool stepwise = false}) async {
+    if (list.isEmpty) return;
+    final user = ref.read(quranUserProvider);
+    final meta = await ref.read(quranMetaProvider.future);
+    final reciter = reciterById(user.reciter);
+    _playlist = list;
+    final (s0, a0) = list.first;
+    state = QuranAudioState(surah: s0, ayah: a0, loading: true, length: list.length, stepwise: stepwise);
     try {
       final p = _ensurePlayer();
       await p.setAudioSources([
         for (final (s, a) in _playlist)
           AudioSource.uri(
             ayahAudioUrl(reciter, s, a),
-            tag: MediaItem(id: '$s:$a', title: '${info.transliteration} $s:$a', album: 'Quran', artist: reciter.name),
+            tag: MediaItem(id: '$s:$a', title: '${meta.surah(s).transliteration} $s:$a', album: 'Quran', artist: reciter.name),
           ),
       ]);
       await p.setSpeed(user.speed);
-      unawaited(p.play());
+      // Stepwise: wait for the user (screen or headset button) to start.
+      if (stepwise) {
+        state = state.copyWith(loading: false);
+      } else {
+        unawaited(p.play());
+      }
     } catch (e) {
       debugPrint('quran audio: $e');
-      state = QuranAudioState(surah: surah, ayah: fromAyah, error: '$e');
+      state = QuranAudioState(surah: s0, ayah: a0, error: '$e', length: list.length, stepwise: stepwise);
     }
+  }
+
+  /// Jumps to playlist position [i] (paused in stepwise mode).
+  Future<void> seekToIndex(int i) async {
+    final p = _player;
+    if (p == null || i < 0 || i >= _playlist.length) return;
+    await p.seek(Duration.zero, index: i);
   }
 
   Future<void> toggle() async {
@@ -100,6 +146,10 @@ class QuranAudioController extends Notifier<QuranAudioState> {
     state = const QuranAudioState();
   }
 }
+
+/// Stepwise mode pauses whenever playback moves on to a new ayah, so the
+/// user recites it before hearing it.
+bool pauseOnIndexChange({required bool stepwise, required int previous, required int next}) => stepwise && next != previous;
 
 final quranAudioProvider = NotifierProvider<QuranAudioController, QuranAudioState>(QuranAudioController.new);
 

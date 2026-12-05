@@ -2803,7 +2803,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get proTagline =>
-      'Mbështet SIRAJ dhe merr analiza shtesë për mësimin tënd.';
+      'Mbështet SIRAJ dhe merr mjete shtesë për hifz dhe mësim.';
 
   @override
   String get proFreeStays =>
@@ -3078,7 +3078,8 @@ class AppLocalizationsSq extends AppLocalizations {
   String get proLearnMore => 'Shiko SIRAJ Pro';
 
   @override
-  String get proProfileSubtitle => 'Statistika e mësimit dhe mbështetje';
+  String get proProfileSubtitle =>
+      'Mjete hifzi, statistika e mësimit dhe mbështetje';
 
   @override
   String get proAccountDeleteWarning =>
@@ -3122,4 +3123,445 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get statsKept => 'SIRAJ ruan përgjigjet e 90 ditëve të fundit.';
+
+  @override
+  String get newRound => 'Raund i ri';
+
+  @override
+  String pageN(int n) {
+    return 'Faqja $n';
+  }
+
+  @override
+  String get pageRight => 'Faqja e djathtë';
+
+  @override
+  String get pageLeft => 'Faqja e majtë';
+
+  @override
+  String get pageMemTitle => 'Kujtesa e faqeve';
+
+  @override
+  String get pageMemShort => 'Në cilën faqe të Mushafit është ajeti?';
+
+  @override
+  String get pageMemDesc =>
+      'Hafëzët e mbajnë mend ku qëndron ajeti në Mushaf. Ushtro numrin e faqes, faqen e djathtë a të majtë dhe fillimin e faqes – sipas Mushafit të Medinës me 604 faqe.';
+
+  @override
+  String get pageMemSource => 'Ajetet nga';
+
+  @override
+  String get pageMemOwnHifz => 'Pjesët e mia të hifzit';
+
+  @override
+  String get pageMemSource604 =>
+      'Ndarja e faqeve: Mushafi i Medinës (604 faqe) sipas metadatave të Tanzil. Në Mushafin e shtypur faqet tek janë djathtas.';
+
+  @override
+  String get pageMemAskPage => 'Në cilën faqe është ky ajet?';
+
+  @override
+  String get pageMemAskSide =>
+      'A është ky ajet në një faqe të djathtë apo të majtë?';
+
+  @override
+  String pageMemAskStart(int page) {
+    return 'Si fillon faqja $page?';
+  }
+
+  @override
+  String get mutaTitle => 'Trajneri i ajeteve të ngjashme';
+
+  @override
+  String get mutaShort => 'Dallo ajetet pothuajse të njëjta (mutashabihat)';
+
+  @override
+  String get mutaDesc =>
+      'Ajete pothuajse të njëjta krah për krah, me dallimet të shënuara fjalë për fjalë. Në ushtrim dallon cili ajet është cili; çiftet që i ngatërron rikthehen sipas planit të hifzit.';
+
+  @override
+  String get mutaOnlyHifz => 'Vetëm çifte nga pjesët e mia të hifzit';
+
+  @override
+  String mutaPairCount(int pairs, int saved) {
+    return '$pairs çifte · $saved të ruajtura për përsëritje';
+  }
+
+  @override
+  String get mutaWhich => 'Cili ajet është ky?';
+
+  @override
+  String get mutaCompare => 'Dallimet';
+
+  @override
+  String get mutaSavedHint =>
+      'Çiftet që i ngatërrove janë ruajtur dhe vijnë të parat në raundet e ardhshme.';
+
+  @override
+  String get mutaBackToList => 'Te lista';
+
+  @override
+  String get mutaNone =>
+      'Në pjesët e tua të hifzit nuk ka ajete pothuajse të njëjta. Fik filtrin për t’i parë të gjitha çiftet.';
+
+  @override
+  String get mutaStartDrill => 'Fillo ushtrimin (10 pyetje)';
+
+  @override
+  String get mutaSource =>
+      'Çiftet nga krahasimi i fjalëve të tekstit të verifikuar Uthmani; shënohen vetëm fjalët që ndryshojnë. Teksti nuk ndryshohet kurrë.';
+
+  @override
+  String get headsetTitle => 'Hifz me kufje';
+
+  @override
+  String get headsetShort =>
+      'Ushtro pa ekran – ajet pas ajeti me butonin e kufjeve';
+
+  @override
+  String get headsetDesc =>
+      'Për rrugë: para çdo ajeti luajtja ndalet. E recitoni vetë, pastaj shtyp Luaj – te kufjet, në ekranin e kyçur ose këtu – dhe e dëgjon për kontroll.';
+
+  @override
+  String get headsetRange => 'Pjesa e hifzit';
+
+  @override
+  String get headsetHowTitle => 'Si funksionon';
+
+  @override
+  String get headsetHow =>
+      '1. Fillo, pastaj shtyp Luaj: dëgjon ajetin para pjesës si hyrje (nëse pjesa fillon me ajetin 1, recitoni menjëherë).\n2. Luajtja ndalet – recito ajetin tjetër.\n3. Shtyp Luaj dhe krahaso. Pastaj ndalet sërish.';
+
+  @override
+  String get headsetStart => 'Përgatit';
+
+  @override
+  String get headsetYourTurn =>
+      'Radha jote: recito këtë ajet, pastaj shtyp Luaj.';
+
+  @override
+  String get headsetListening => 'Për krahasim: lexuesi po lexon.';
+
+  @override
+  String get headsetPaused => 'Në pauzë';
+
+  @override
+  String get headsetCheck => 'Dëgjo';
+
+  @override
+  String get headsetShowText => 'Shfaq tekstin';
+
+  @override
+  String headsetRatePrev(String ref) {
+    return 'Sa mirë e dije $ref?';
+  }
+
+  @override
+  String get headsetAgain => 'Edhe një herë';
+
+  @override
+  String get headsetKnew => 'E dija';
+
+  @override
+  String get revAudioTitle => 'Përsëritja e ditës (audio)';
+
+  @override
+  String get revAudioShort => 'Ajetet e hifzit që duhen sot si listë dëgjimi';
+
+  @override
+  String get revAudioDesc =>
+      'SIRAJ mbledh nga plani yt i hifzit ajetet që duhen përsëritur sot dhe i luan njëri pas tjetrit – edhe në sfond.';
+
+  @override
+  String revAudioCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sot: $count ajete',
+      one: 'Sot: 1 ajet',
+      zero: 'Sot nuk ka asgjë për përsëritje.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revAudioStepwise => 'Modaliteti i pyetjes';
+
+  @override
+  String get revAudioStepwiseHint =>
+      'Ndal para çdo ajeti që ta recitosh vetë më parë';
+
+  @override
+  String get revAudioStart => 'Luaj përsëritjen';
+
+  @override
+  String get audioHifzNoRanges =>
+      'Përcakto fillimisht te seksioni i hifzit çfarë po mëson përmendsh.';
+
+  @override
+  String get audioHifzOpenHifz => 'Hap hifzin';
+
+  @override
+  String get audioHifzPrivacy =>
+      'Audio nga lexuesi i zgjedhur (nevojitet internet). Vlerësimet shkojnë vetëm në planin tënd të hifzit në këtë pajisje.';
+
+  @override
+  String get palaceTitle => 'Pallati i kujtesës';
+
+  @override
+  String get palaceShort => 'Lidh pjesët e sures me vende të tuat';
+
+  @override
+  String get palaceDesc =>
+      'Një teknikë e provuar kujtese: jepi çdo pjese të sures një vend ose figurë, p.sh. “ajetet 1–5: dera e shtëpisë”. Gjatë shëtitjes i kujton pjesët me radhë. Vendet vijnë vetëm nga ti.';
+
+  @override
+  String get palaceSurah => 'Sureja';
+
+  @override
+  String get palaceAdd => 'Shto stacion';
+
+  @override
+  String get palaceFrom => 'Nga ajeti';
+
+  @override
+  String get palaceTo => 'Deri te ajeti';
+
+  @override
+  String get palacePlace => 'Vendi ose figura';
+
+  @override
+  String get palacePlaceHint => 'p.sh. dera e shtëpisë';
+
+  @override
+  String palaceErrRange(int count) {
+    return 'Shkruaj ajete nga 1 deri në $count (nga ≤ deri).';
+  }
+
+  @override
+  String get palaceErrOverlap =>
+      'Këto ajete i përkasin tashmë një stacioni tjetër.';
+
+  @override
+  String get palaceErrEmpty => 'Shkruaj një vend.';
+
+  @override
+  String get palaceEmpty => 'Ende nuk ka stacione për këtë sure.';
+
+  @override
+  String get palaceWalk => 'Fillo shëtitjen';
+
+  @override
+  String get palaceRecall =>
+      'Cilat ajete i përkasin këtij vendi? Recitoji, pastaj kontrollo.';
+
+  @override
+  String get palaceReveal => 'Shfaq ajetet';
+
+  @override
+  String palaceRange(int surah, int from, int to) {
+    return 'Ajetet $surah:$from–$to';
+  }
+
+  @override
+  String get palaceEndWalk => 'Përfundo shëtitjen';
+
+  @override
+  String get weeklyTitle => 'Një ajet – shtatë ditë';
+
+  @override
+  String get weeklyShort => 'Një ajet në javë, një hap në ditë';
+
+  @override
+  String get weeklyDesc =>
+      'Një javë me një ajet: lexo, fjalët, tefsiri, mëso përmendsh, mendo, zbato në jetë, rishiko. Çdo ditë hapet një hap.';
+
+  @override
+  String get weeklyChoose => 'Zgjidh një ajet tjetër';
+
+  @override
+  String get weeklyRefLabel => 'Sureja:ajeti';
+
+  @override
+  String get weeklyRefInvalid => 'Ky ajet nuk ekziston.';
+
+  @override
+  String weeklyDayTitle(int day, String title) {
+    return 'Dita $day: $title';
+  }
+
+  @override
+  String weeklyOpensOnDay(int day) {
+    return 'Hapet në ditën $day të javës.';
+  }
+
+  @override
+  String get weeklyStep1 => 'Lexo';
+
+  @override
+  String get weeklyStep2 => 'Fjalët';
+
+  @override
+  String get weeklyStep3 => 'Tefsiri';
+
+  @override
+  String get weeklyStep4 => 'Përmendsh';
+
+  @override
+  String get weeklyStep5 => 'Mendo';
+
+  @override
+  String get weeklyStep6 => 'Zbato';
+
+  @override
+  String get weeklyStep7 => 'Rishiko';
+
+  @override
+  String get weeklyHint1 => 'Lexo ajetin me përkthimin dhe dëgjoje disa herë.';
+
+  @override
+  String get weeklyHint2 => 'Shiko fjalët, rrënjët dhe format e tyre.';
+
+  @override
+  String get weeklyHint3 =>
+      'Lexo çfarë shpjegojnë veprat e tefsirit për këtë ajet.';
+
+  @override
+  String get weeklyHint4 =>
+      'Mësoje ajetin përmendsh; pastaj hyn në planin tënd të hifzit.';
+
+  @override
+  String get weeklyHint5 =>
+      'Çfarë të thotë ty personalisht ky ajet? Shkruaje me fjalët e tua.';
+
+  @override
+  String get weeklyHint6 =>
+      'Vendos për vete një gjë konkrete për përditshmërinë.';
+
+  @override
+  String get weeklyHint7 =>
+      'Recito ajetin përmendsh dhe lexo shënimet e javës.';
+
+  @override
+  String get weeklyListen => 'Dëgjo (3×)';
+
+  @override
+  String get weeklyOpenWords => 'Hap fjalët';
+
+  @override
+  String get weeklyOpenTafsir => 'Hap tefsirin';
+
+  @override
+  String get weeklyAddHifz => 'Shto në planin e hifzit';
+
+  @override
+  String get weeklyInHifz => 'Është tashmë në planin tënd të hifzit.';
+
+  @override
+  String get weeklyReflection => 'Mendimet e mia';
+
+  @override
+  String get weeklyIntention => 'Qëllimi im';
+
+  @override
+  String get capsuleTitle => 'Kapsula kohore e Ramazanit';
+
+  @override
+  String get capsuleShort =>
+      'Një letër për veten që hapet Ramazanin e ardhshëm';
+
+  @override
+  String get capsuleDesc =>
+      'Shkruaji vetes: çfarë synon, për çfarë je mirënjohës? Letra vuloset dhe hapet vetëm kur fillon Ramazani i ardhshëm.';
+
+  @override
+  String get capsuleWrite => 'Letra jote';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Pritet të hapet më $date (1 Ramazan, i llogaritur).';
+  }
+
+  @override
+  String get capsuleSeal => 'Vulos';
+
+  @override
+  String get capsuleSealTitle => 'Ta vulosësh letrën?';
+
+  @override
+  String capsuleSealConfirm(String date) {
+    return 'Deri më $date nuk mund ta lexosh as ta ndryshosh letrën, vetëm ta fshish.';
+  }
+
+  @override
+  String capsuleWrittenOn(String date) {
+    return 'Shkruar më $date';
+  }
+
+  @override
+  String capsuleSealed(String date) {
+    return 'E vulosur deri më $date';
+  }
+
+  @override
+  String get capsuleDeleteConfirm => 'Ta fshish këtë letër përgjithmonë?';
+
+  @override
+  String get capsuleNote =>
+      'Ruhet vetëm në këtë pajisje, nuk sinkronizohet. Letra është e fshehur, por jo e enkriptuar, dhe përfshihet në eksportin e të dhënave. Data është e llogaritur (Umm el-Kura dhe korrigjimi yt hixhri) dhe mund të ndryshojë nga shikimi i hënës.';
+
+  @override
+  String get rootNetTitle => 'Rrjeti i rrënjëve';
+
+  @override
+  String get rootNetShort => 'Cilat rrënjë arabe shfaqen bashkë në Kuran';
+
+  @override
+  String get rootNetDesc =>
+      'Zgjidh një rrënjë: rrjeti tregon rrënjët që ndajnë më shumë ajete me të dhe të gjitha fjalët e saj. Prek një rrënjë për të vazhduar.';
+
+  @override
+  String get rootNetSearch => 'Shkruaj një rrënjë (shkronja arabe)';
+
+  @override
+  String get rootNetNotFound => 'Kjo rrënjë nuk gjendet në Kuran.';
+
+  @override
+  String get rootNetFrequent => 'Rrënjë të shpeshta';
+
+  @override
+  String get rootNetBack => 'Prapa';
+
+  @override
+  String rootNetVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Në $count ajete',
+      one: 'Në 1 ajet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rootNetShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ajete të përbashkëta',
+      one: '1 ajet i përbashkët',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rootNetOpenRoot => 'Shiko ajetet';
+
+  @override
+  String get rootNetWords => 'Fjalët e kësaj rrënje';
+
+  @override
+  String get rootNetSource =>
+      'Llogaritur nga analiza e fjalëve të Quranic Arabic Corpus (lema dhe rrënjë). Renditja: ajetet e përbashkëta në raport me të gjitha ajetet e të dyja rrënjëve. Nuk shtohen kuptime.';
 }

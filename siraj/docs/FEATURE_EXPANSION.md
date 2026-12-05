@@ -476,3 +476,24 @@ Entry points: Learn tab (plan card + "Quran study" section), Quran tab (chips un
 | Microphone on a real device | Recording is tested with a fake microphone only; the Android/iOS permissions are declared. | Manual check on a phone. |
 
 Fixed along the way: "delete all data" now also resets the Wave 2/3 screens immediately (previously they showed old values until restart) and deletes recordings.
+
+
+## Part H – SIRAJ Pro features (built and tested)
+
+All Pro features are listed only in the "Pro-Funktionen" menu on the Pro page (`proFeatures()` in `lib/features/pro/pro_screen.dart`). Each screen is wrapped in `ProGate`, so it only works with a server-signed entitlement (or in the owner-only preview build, see `kProPreviewBuild`). All personal data stays on the device (prefs keys `siraj.pro.*`, part of the data export and of "delete local data").
+
+| Feature | What it does | Data / honesty | Tests (`test/pro_features_test.dart`) |
+|---|---|---|---|
+| Seiten-Gedächtnis | Quiz: page number of a verse, right/left page, how a page begins. Source: own hifz ranges or any juz. | Page starts from the Tanzil metadata (Madani mushaf, 604 pages). Odd pages are on the right. Position within a page is not offered, because there is no verified line data. | Juz and page facts, questions always contain the true answer, verbatim verse openings |
+| Verwechslungs-Trainer | Near-identical verse pairs with the differing words marked; drill "which verse is this?". Mixed-up pairs go into a review deck. | Pairs from `similar.json`, differences from a word comparison; the text is never changed. | No duplicate pairs, real differences only, marked text joins back to the verse, deck saved |
+| Kopfhörer-Hifz | Plays the verse before a hifz range as a cue, then pauses before every verse. The user recites, then presses play (headphone button, lock screen or app) to hear it. Optional rating on screen feeds the hifz plan. | Uses the existing player (`playRefs(stepwise: true)`). Single press = play/pause. Double-press gestures differ between headsets and are not used. | Pause rule, cue playlist, screen shows the user's ranges |
+| Tages-Revision (Audio) | Today's due hifz verses as a playlist, optionally in stepwise quiz mode. | From the hifz schedule; listening alone does not mark verses as reviewed. | Due verses in mushaf order |
+| Gedächtnis-Palast | The user links sections of a surah to their own places; a walk asks for each section and reveals the verses. | Content only from the user. | Validation (range, overlap, empty), persistence, add-and-walk screen |
+| Ein Vers – sieben Tage | One verse per week (suggestion from the curated verse-of-the-day list, or own choice), one step per day: read, words, tafsir, memorise, reflect, intention, look back. | Steps open existing verified tools (words, tafsir, hifz); reflection and intention are the user's words. | Week start, steps per day, persistence, new week resets |
+| Ramadan-Zeitkapsel | A letter sealed until 1 Ramadan of the next Ramadan (written during Ramadan → the following year's). | Date calculated with Umm al-Qura and the user's Hijri offset; the screen says that it can differ from the moon sighting. Hidden, not encrypted; part of the export. | Opening date is 1 Ramadan, sealing, closed until the date |
+| Wurzel-Netz | Graph of the roots that most strongly share verses with a chosen root, plus all words of the root. | From the Quranic Arabic Corpus annotation; ranking = shared verses / verses of either root. No meanings are added. | Links exclude the root itself, sorted, shared counts checked against the verses |
+| Lernstatistik | Answers and accuracy per area over 12 weeks. | Local study log. | `test/pro_test.dart` |
+
+Not built, on purpose: **Verse-Orte** (would need a map service and stores locations – a privacy risk for personal religious activity) and **Situations-Duas** (would need an external weather service and motion detection; not verifiable here).
+
+Not testable in this environment: the real headphone button and lock-screen controls (Android media session). The stepwise pause logic and the playlists are unit-tested; the player itself needs a device.

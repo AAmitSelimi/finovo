@@ -105,6 +105,14 @@ class ProFeature {
 }
 
 List<ProFeature> proFeatures(AppLocalizations l) => [
+      ProFeature(icon: Icons.auto_stories_outlined, title: l.pageMemTitle, description: l.pageMemShort, route: Routes.proPageMemory),
+      ProFeature(icon: Icons.compare_arrows, title: l.mutaTitle, description: l.mutaShort, route: Routes.proMutashabihat),
+      ProFeature(icon: Icons.headphones_outlined, title: l.headsetTitle, description: l.headsetShort, route: Routes.proHeadset),
+      ProFeature(icon: Icons.playlist_play, title: l.revAudioTitle, description: l.revAudioShort, route: Routes.proRevisionAudio),
+      ProFeature(icon: Icons.account_balance_outlined, title: l.palaceTitle, description: l.palaceShort, route: Routes.proPalace),
+      ProFeature(icon: Icons.date_range_outlined, title: l.weeklyTitle, description: l.weeklyShort, route: Routes.proWeekly),
+      ProFeature(icon: Icons.mark_email_unread_outlined, title: l.capsuleTitle, description: l.capsuleShort, route: Routes.proCapsule),
+      ProFeature(icon: Icons.hub_outlined, title: l.rootNetTitle, description: l.rootNetShort, route: Routes.proRootNetwork),
       ProFeature(icon: Icons.insights_outlined, title: l.statsTitle, description: l.proFeatureStats, route: Routes.learningStats),
     ];
 
@@ -126,6 +134,27 @@ class ProScreen extends ConsumerWidget {
     return SirajPage(title: l.proTitle, showBack: true, children: [
       Text(l.proTagline, style: tt.bodyLarge),
       const SizedBox(height: SirajSpace.m),
+      if (kProPreviewBuild)
+        SirajCard(
+          child: Row(children: [
+            Icon(Icons.visibility_outlined, color: t.primary),
+            const SizedBox(width: SirajSpace.m),
+            Expanded(child: Text(l.proPreviewBuild, style: tt.bodyMedium)),
+          ]),
+        )
+      else
+        _StatusCard(status: status, isPro: isPro),
+      if (!isPro && canTransact) ...[
+        const SizedBox(height: SirajSpace.l),
+        SectionHeader(l.proChoosePlan, icon: Icons.workspace_premium_outlined),
+        const SizedBox(height: SirajSpace.s),
+        _Offers(busy: busy),
+      ],
+      if (flow.phase != PurchasePhase.idle) ...[
+        const SizedBox(height: SirajSpace.m),
+        _FlowBanner(flow: flow),
+      ],
+      const SizedBox(height: SirajSpace.l),
       SectionHeader(l.proMenuTitle, icon: Icons.workspace_premium_outlined),
       const SizedBox(height: SirajSpace.s),
       SirajCard(
@@ -155,27 +184,6 @@ class ProScreen extends ConsumerWidget {
           _Bullet(Icons.lock_open_outlined, l.proFreeStays, color: t.textSecondary),
         ]),
       ),
-      const SizedBox(height: SirajSpace.m),
-      if (kProPreviewBuild)
-        SirajCard(
-          child: Row(children: [
-            Icon(Icons.visibility_outlined, color: t.primary),
-            const SizedBox(width: SirajSpace.m),
-            Expanded(child: Text(l.proPreviewBuild, style: tt.bodyMedium)),
-          ]),
-        )
-      else
-        _StatusCard(status: status, isPro: isPro),
-      if (flow.phase != PurchasePhase.idle) ...[
-        const SizedBox(height: SirajSpace.m),
-        _FlowBanner(flow: flow),
-      ],
-      if (!isPro && canTransact) ...[
-        const SizedBox(height: SirajSpace.l),
-        SectionHeader(l.proChoosePlan, icon: Icons.workspace_premium_outlined),
-        const SizedBox(height: SirajSpace.s),
-        _Offers(busy: busy),
-      ],
       if (status.block == null && status.userId != null && gateway == null) ...[
         const SizedBox(height: SirajSpace.m),
         SirajCard(child: Text(l.proAndroidOnly, style: tt.bodyMedium)),
@@ -391,8 +399,11 @@ class _Offers extends ConsumerWidget {
 
 /// Shows [child] only with an active, server-confirmed Pro entitlement.
 class ProGate extends ConsumerWidget {
-  const ProGate({super.key, required this.child});
+  const ProGate({super.key, required this.child, this.body});
   final Widget child;
+
+  /// What the locked feature does (shown with the lock).
+  final String? body;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -402,7 +413,7 @@ class ProGate extends ConsumerWidget {
       child: InfoState(
         icon: Icons.workspace_premium_outlined,
         title: l.proLocked,
-        body: l.proFeatureStats,
+        body: body ?? l.proMenuLocked,
         action: FilledButton(onPressed: () => context.push(Routes.pro), child: Text(l.proLearnMore)),
       ),
     );

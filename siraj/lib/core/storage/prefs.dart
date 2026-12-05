@@ -46,6 +46,10 @@ abstract final class PrefKeys {
   static const studyCapacity = '${kPrefsPrefix}study.capacity';
   /// Last server-signed SIRAJ Pro entitlement (see pro_entitlement.dart).
   static const proEntitlement = '${kPrefsPrefix}pro.entitlement';
+  static const proConfusions = '${kPrefsPrefix}pro.confusions';
+  static const proPalace = '${kPrefsPrefix}pro.palace';
+  static const proWeeklyVerse = '${kPrefsPrefix}pro.weekly';
+  static const proTimeCapsule = '${kPrefsPrefix}pro.capsule';
 }
 
 /// Reads a JSON map stored under [key]; returns null if absent or corrupt.

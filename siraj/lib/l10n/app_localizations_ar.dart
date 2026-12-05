@@ -2782,7 +2782,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proTitle => 'سراج برو';
 
   @override
-  String get proTagline => 'ادعم سراج واحصل على تحليلات إضافية لتعلّمك.';
+  String get proTagline => 'ادعم سراج واحصل على أدوات إضافية للحفظ والتعلّم.';
 
   @override
   String get proFreeStays =>
@@ -3053,7 +3053,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proLearnMore => 'اطّلع على سراج برو';
 
   @override
-  String get proProfileSubtitle => 'إحصاءات التعلّم والدعم';
+  String get proProfileSubtitle => 'أدوات الحفظ وإحصاءات التعلّم والدعم';
 
   @override
   String get proAccountDeleteWarning =>
@@ -3097,4 +3097,433 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statsKept => 'يحفظ سراج إجابات آخر 90 يومًا.';
+
+  @override
+  String get newRound => 'جولة جديدة';
+
+  @override
+  String pageN(int n) {
+    return 'صفحة $n';
+  }
+
+  @override
+  String get pageRight => 'الصفحة اليمنى';
+
+  @override
+  String get pageLeft => 'الصفحة اليسرى';
+
+  @override
+  String get pageMemTitle => 'ذاكرة الصفحات';
+
+  @override
+  String get pageMemShort => 'في أي صفحة من المصحف تقع الآية؟';
+
+  @override
+  String get pageMemDesc =>
+      'يتذكّر الحفّاظ موضع الآية في المصحف. تدرّب على رقم الصفحة، والصفحة اليمنى أو اليسرى، وبداية الصفحة – وفق مصحف المدينة ذي 604 صفحات.';
+
+  @override
+  String get pageMemSource => 'الآيات من';
+
+  @override
+  String get pageMemOwnHifz => 'مقاطع حفظي';
+
+  @override
+  String get pageMemSource604 =>
+      'تقسيم الصفحات: مصحف المدينة (604 صفحات) وفق بيانات تنزيل. في المصحف المطبوع تكون الصفحات الفردية على اليمين.';
+
+  @override
+  String get pageMemAskPage => 'في أي صفحة تقع هذه الآية؟';
+
+  @override
+  String get pageMemAskSide => 'هل تقع هذه الآية في صفحة يمنى أم يسرى؟';
+
+  @override
+  String pageMemAskStart(int page) {
+    return 'بماذا تبدأ الصفحة $page؟';
+  }
+
+  @override
+  String get mutaTitle => 'مدرّب المتشابهات';
+
+  @override
+  String get mutaShort => 'التمييز بين الآيات المتشابهة';
+
+  @override
+  String get mutaDesc =>
+      'آيات متشابهة جنبًا إلى جنب مع تمييز الفروق كلمةً كلمة. في التمرين تميّز أي آية هي؛ والأزواج التي تخلط بينها تعود وفق جدول الحفظ.';
+
+  @override
+  String get mutaOnlyHifz => 'الأزواج من مقاطع حفظي فقط';
+
+  @override
+  String mutaPairCount(int pairs, int saved) {
+    return '$pairs زوجًا · $saved محفوظة للمراجعة';
+  }
+
+  @override
+  String get mutaWhich => 'أي آية هذه؟';
+
+  @override
+  String get mutaCompare => 'الفروق';
+
+  @override
+  String get mutaSavedHint =>
+      'الأزواج التي خلطت بينها محفوظة وتأتي أولًا في الجولات القادمة.';
+
+  @override
+  String get mutaBackToList => 'العودة إلى القائمة';
+
+  @override
+  String get mutaNone =>
+      'لا توجد آيات متشابهة في مقاطع حفظك. أوقف التصفية لرؤية كل الأزواج.';
+
+  @override
+  String get mutaStartDrill => 'ابدأ التمرين (10 أسئلة)';
+
+  @override
+  String get mutaSource =>
+      'الأزواج من مقارنة كلمات النص العثماني الموثّق؛ تُميَّز الكلمات المختلفة فقط. لا يُغيَّر النص أبدًا.';
+
+  @override
+  String get headsetTitle => 'الحفظ بالسماعة';
+
+  @override
+  String get headsetShort => 'تدرّب دون شاشة – آيةً آية بزر السماعة';
+
+  @override
+  String get headsetDesc =>
+      'للتنقّل: يتوقف التشغيل قبل كل آية. تتلوها بنفسك ثم تضغط تشغيل – في السماعة أو شاشة القفل أو هنا – فتسمعها للتحقق.';
+
+  @override
+  String get headsetRange => 'مقطع الحفظ';
+
+  @override
+  String get headsetHowTitle => 'طريقة الاستخدام';
+
+  @override
+  String get headsetHow =>
+      '1. ابدأ ثم اضغط تشغيل: تسمع الآية التي قبل المقطع مدخلًا (إن بدأ المقطع بالآية 1 فاتلُ مباشرة).\n2. يتوقف التشغيل – اتلُ الآية التالية.\n3. اضغط تشغيل وقارن. ثم يتوقف من جديد.';
+
+  @override
+  String get headsetStart => 'تجهيز';
+
+  @override
+  String get headsetYourTurn => 'دورك: اتلُ هذه الآية ثم اضغط تشغيل.';
+
+  @override
+  String get headsetListening => 'للمقارنة: القارئ يتلو.';
+
+  @override
+  String get headsetPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get headsetCheck => 'استمع';
+
+  @override
+  String get headsetShowText => 'إظهار النص';
+
+  @override
+  String headsetRatePrev(String ref) {
+    return 'ما مدى إتقانك لـ $ref؟';
+  }
+
+  @override
+  String get headsetAgain => 'مرة أخرى';
+
+  @override
+  String get headsetKnew => 'أتقنتها';
+
+  @override
+  String get revAudioTitle => 'مراجعة اليوم (صوت)';
+
+  @override
+  String get revAudioShort => 'آيات الحفظ المستحقة اليوم كقائمة استماع';
+
+  @override
+  String get revAudioDesc =>
+      'يجمع سراج من خطة حفظك الآيات المستحقة للمراجعة اليوم ويشغّلها تباعًا – حتى في الخلفية.';
+
+  @override
+  String revAudioCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'المستحق اليوم: $count آيات',
+      one: 'المستحق اليوم: آية واحدة',
+      zero: 'لا شيء مستحق اليوم.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revAudioStepwise => 'وضع التسميع';
+
+  @override
+  String get revAudioStepwiseHint => 'التوقف قبل كل آية لتتلوها بنفسك أولًا';
+
+  @override
+  String get revAudioStart => 'تشغيل المراجعة';
+
+  @override
+  String get audioHifzNoRanges => 'حدّد أولًا في قسم الحفظ ما تحفظه.';
+
+  @override
+  String get audioHifzOpenHifz => 'فتح الحفظ';
+
+  @override
+  String get audioHifzPrivacy =>
+      'الصوت من القارئ المختار (يتطلب الإنترنت). التقييمات تدخل في خطة حفظك على هذا الجهاز فقط.';
+
+  @override
+  String get palaceTitle => 'قصر الذاكرة';
+
+  @override
+  String get palaceShort => 'اربط مقاطع السورة بأماكن من اختيارك';
+
+  @override
+  String get palaceDesc =>
+      'تقنية حفظ مجرَّبة: اجعل لكل مقطع من السورة مكانًا أو صورة، مثل «الآيات 1–5: باب البيت». في الجولة تستحضر المقاطع بالترتيب. الأماكن من اختيارك وحدك.';
+
+  @override
+  String get palaceSurah => 'السورة';
+
+  @override
+  String get palaceAdd => 'إضافة محطة';
+
+  @override
+  String get palaceFrom => 'من الآية';
+
+  @override
+  String get palaceTo => 'إلى الآية';
+
+  @override
+  String get palacePlace => 'المكان أو الصورة';
+
+  @override
+  String get palacePlaceHint => 'مثل: باب البيت';
+
+  @override
+  String palaceErrRange(int count) {
+    return 'أدخل آيات بين 1 و$count (من ≤ إلى).';
+  }
+
+  @override
+  String get palaceErrOverlap => 'هذه الآيات تابعة لمحطة أخرى.';
+
+  @override
+  String get palaceErrEmpty => 'أدخل مكانًا.';
+
+  @override
+  String get palaceEmpty => 'لا توجد محطات لهذه السورة بعد.';
+
+  @override
+  String get palaceWalk => 'ابدأ الجولة';
+
+  @override
+  String get palaceRecall =>
+      'ما الآيات التي تنتمي إلى هذا المكان؟ اتلُها ثم تحقّق.';
+
+  @override
+  String get palaceReveal => 'أظهر الآيات';
+
+  @override
+  String palaceRange(int surah, int from, int to) {
+    return 'الآيات $surah:$from–$to';
+  }
+
+  @override
+  String get palaceEndWalk => 'إنهاء الجولة';
+
+  @override
+  String get weeklyTitle => 'آية واحدة – سبعة أيام';
+
+  @override
+  String get weeklyShort => 'آية كل أسبوع وخطوة كل يوم';
+
+  @override
+  String get weeklyDesc =>
+      'أسبوع مع آية واحدة: القراءة، الكلمات، التفسير، الحفظ، التدبّر، التطبيق، المراجعة. تُفتح خطوة كل يوم.';
+
+  @override
+  String get weeklyChoose => 'اختر آية أخرى';
+
+  @override
+  String get weeklyRefLabel => 'السورة:الآية';
+
+  @override
+  String get weeklyRefInvalid => 'هذه الآية غير موجودة.';
+
+  @override
+  String weeklyDayTitle(int day, String title) {
+    return 'اليوم $day: $title';
+  }
+
+  @override
+  String weeklyOpensOnDay(int day) {
+    return 'تُفتح في اليوم $day من الأسبوع.';
+  }
+
+  @override
+  String get weeklyStep1 => 'القراءة';
+
+  @override
+  String get weeklyStep2 => 'الكلمات';
+
+  @override
+  String get weeklyStep3 => 'التفسير';
+
+  @override
+  String get weeklyStep4 => 'الحفظ';
+
+  @override
+  String get weeklyStep5 => 'التدبّر';
+
+  @override
+  String get weeklyStep6 => 'التطبيق';
+
+  @override
+  String get weeklyStep7 => 'المراجعة';
+
+  @override
+  String get weeklyHint1 => 'اقرأ الآية مع الترجمة واستمع إليها مرات.';
+
+  @override
+  String get weeklyHint2 => 'تأمّل الكلمات وجذورها وصيغها.';
+
+  @override
+  String get weeklyHint3 => 'اقرأ ما تشرحه كتب التفسير عن هذه الآية.';
+
+  @override
+  String get weeklyHint4 => 'احفظ الآية؛ ستدخل بعدها في خطة حفظك.';
+
+  @override
+  String get weeklyHint5 => 'ماذا تقول لك هذه الآية شخصيًا؟ اكتب ذلك بكلماتك.';
+
+  @override
+  String get weeklyHint6 => 'حدّد لنفسك أمرًا عمليًا واحدًا في حياتك اليومية.';
+
+  @override
+  String get weeklyHint7 => 'اتلُ الآية من حفظك واقرأ ملاحظات الأسبوع.';
+
+  @override
+  String get weeklyListen => 'استمع (3×)';
+
+  @override
+  String get weeklyOpenWords => 'فتح الكلمات';
+
+  @override
+  String get weeklyOpenTafsir => 'فتح التفسير';
+
+  @override
+  String get weeklyAddHifz => 'أضف إلى خطة الحفظ';
+
+  @override
+  String get weeklyInHifz => 'موجودة في خطة حفظك.';
+
+  @override
+  String get weeklyReflection => 'خواطري';
+
+  @override
+  String get weeklyIntention => 'نيّتي';
+
+  @override
+  String get capsuleTitle => 'كبسولة رمضان الزمنية';
+
+  @override
+  String get capsuleShort => 'رسالة إلى نفسك تُفتح في رمضان القادم';
+
+  @override
+  String get capsuleDesc =>
+      'اكتب لنفسك: ماذا تنوي، وعلى ماذا أنت شاكر؟ تُختم الرسالة ولا تُفتح إلا مع بداية رمضان القادم.';
+
+  @override
+  String get capsuleWrite => 'رسالتك';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'يُتوقع أن تُفتح في $date (1 رمضان، محسوب).';
+  }
+
+  @override
+  String get capsuleSeal => 'اختم';
+
+  @override
+  String get capsuleSealTitle => 'ختم الرسالة؟';
+
+  @override
+  String capsuleSealConfirm(String date) {
+    return 'حتى $date لا يمكنك قراءة الرسالة أو تعديلها، بل حذفها فقط.';
+  }
+
+  @override
+  String capsuleWrittenOn(String date) {
+    return 'كُتبت في $date';
+  }
+
+  @override
+  String capsuleSealed(String date) {
+    return 'مختومة حتى $date';
+  }
+
+  @override
+  String get capsuleDeleteConfirm => 'حذف هذه الرسالة نهائيًا؟';
+
+  @override
+  String get capsuleNote =>
+      'محفوظة على هذا الجهاز فقط ولا تُزامَن. الرسالة مخفية لكنها غير مشفّرة، وهي ضمن تصدير البيانات. التاريخ محسوب (أم القرى وتعديلك الهجري) وقد يختلف عن رؤية الهلال.';
+
+  @override
+  String get rootNetTitle => 'شبكة الجذور';
+
+  @override
+  String get rootNetShort => 'أي الجذور العربية ترد معًا في القرآن';
+
+  @override
+  String get rootNetDesc =>
+      'اختر جذرًا: تُظهر الشبكة الجذور الأكثر اشتراكًا معه في الآيات نفسها وكل كلمات هذا الجذر. اضغط على جذر للانتقال إليه.';
+
+  @override
+  String get rootNetSearch => 'أدخل جذرًا (حروف عربية)';
+
+  @override
+  String get rootNetNotFound => 'هذا الجذر غير وارد في القرآن.';
+
+  @override
+  String get rootNetFrequent => 'جذور شائعة';
+
+  @override
+  String get rootNetBack => 'رجوع';
+
+  @override
+  String rootNetVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'في $count آية',
+      one: 'في آية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rootNetShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آيات مشتركة',
+      one: 'آية مشتركة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rootNetOpenRoot => 'عرض الآيات';
+
+  @override
+  String get rootNetWords => 'كلمات هذا الجذر';
+
+  @override
+  String get rootNetSource =>
+      'محسوبة من التحليل الصرفي لمدوّنة القرآن العربية (المداخل والجذور). الترتيب: الآيات المشتركة نسبةً إلى كل آيات الجذرين. لا تُضاف معانٍ.';
 }
