@@ -213,3 +213,101 @@ class PrayerFigurePainter extends CustomPainter {
   @override
   bool shouldRepaint(PrayerFigurePainter old) => old.pose != pose || old.color != color || old.accent != accent;
 }
+
+/// Fuller, more lifelike figure for the same movements: a person in a long
+/// prayer garment (qamis) and cap, seen from the side, without a face.
+class PrayerSilhouettePainter extends CustomPainter {
+  PrayerSilhouettePainter(
+    this.pose, {
+    required this.garment,
+    required this.skin,
+    required this.cap,
+    required this.accent,
+  });
+  final Skeleton pose;
+  final Color garment, skin, cap, accent;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width / 100;
+    Offset o(Offset p) => Offset(p.dx * s, p.dy * s);
+    Paint stroke(Color c, double w) => Paint()
+      ..color = c
+      ..strokeWidth = w * s
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+    void seg(Offset a, Offset b, Color c, double w) => canvas.drawLine(o(a), o(b), stroke(c, w));
+    Offset mix(Offset a, Offset b, double t) => Offset.lerp(a, b, t)!;
+    final far = Color.lerp(garment, const Color(0xFF000000), 0.25)!;
+    final farSkin = Color.lerp(skin, const Color(0xFF000000), 0.2)!;
+    const back = Offset(-2.5, 0);
+
+    // prayer mat
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(6 * s, 89 * s, 88 * s, 5 * s), Radius.circular(2 * s)),
+        Paint()..color = accent.withValues(alpha: 0.45));
+
+    final p = pose;
+    final hem = mix(p.knee, p.ankle, 0.55);
+
+    // far leg and arm (slightly behind, darker)
+    seg(p.knee + back, p.ankle + back, farSkin, 5.5);
+    seg(p.ankle + back, p.toe + back, farSkin, 4.5);
+    seg(p.hip + back, p.knee + back, far, 12);
+    seg(p.knee + back, hem + back, far, 12);
+    seg(p.shoulder + back, p.elbow + back, far, 7);
+    seg(p.elbow + back, mix(p.elbow, p.hand, 0.8) + back, far, 6.5);
+    canvas.drawCircle(o(p.hand + back), 2.8 * s, Paint()..color = farSkin);
+
+    // near leg below the garment
+    seg(p.knee, p.ankle, skin, 5.5);
+    seg(p.ankle, p.toe, skin, 4.5);
+
+    // garment: torso, thigh and skirt down to mid-shin
+    final down = p.hip - p.neck;
+    final top = p.neck + down / down.distance * 3.5;
+    canvas.drawLine(o(top), o(p.hip), stroke(garment, 15)..strokeCap = StrokeCap.butt);
+    canvas.drawCircle(o(top), 6.5 * s, Paint()..color = garment);
+    canvas.drawCircle(o(p.hip), 7 * s, Paint()..color = garment);
+    seg(p.hip, p.knee, garment, 13);
+    seg(p.knee, hem, garment, 13);
+    final skirt = Path()
+      ..moveTo(o(p.hip).dx, o(p.hip).dy)
+      ..lineTo(o(p.knee).dx, o(p.knee).dy)
+      ..lineTo(o(hem).dx, o(hem).dy)
+      ..close();
+    canvas.drawPath(skirt, Paint()..color = garment);
+
+    // near arm: sleeve and hand
+    seg(p.shoulder, p.elbow, garment, 7.5);
+    seg(p.elbow, mix(p.elbow, p.hand, 0.8), garment, 7);
+    canvas.drawCircle(o(p.hand), 3 * s, Paint()..color = skin);
+
+    // neck and head with cap on the crown (away from the neck)
+    seg(p.neck, mix(p.neck, p.head, 0.5), skin, 5);
+    final head = o(p.head);
+    canvas.drawCircle(head, 7 * s, Paint()..color = skin);
+    final angle = (p.head - p.neck).direction;
+    canvas.drawArc(Rect.fromCircle(center: head, radius: 7.3 * s), angle - 1.35, 2.7, false, Paint()..color = cap);
+
+    if (p.headTurn.abs() > 0.05) {
+      canvas.drawArc(
+        Rect.fromCircle(center: head, radius: 13 * s),
+        p.headTurn > 0 ? -0.9 : 2.2,
+        1.6,
+        false,
+        stroke(accent.withValues(alpha: p.headTurn.abs().clamp(0.0, 1.0)), 3),
+      );
+    }
+    final tri = Path()
+      ..moveTo(96 * s, 8 * s)
+      ..lineTo(88 * s, 4 * s)
+      ..lineTo(88 * s, 12 * s)
+      ..close();
+    canvas.drawPath(tri, Paint()..color = accent);
+  }
+
+  @override
+  bool shouldRepaint(PrayerSilhouettePainter old) =>
+      old.pose != pose || old.garment != garment || old.skin != skin || old.cap != cap;
+}

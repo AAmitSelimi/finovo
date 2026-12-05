@@ -27,7 +27,14 @@ void main() {
       final recorder = ui.PictureRecorder();
       final canvas = Canvas(recorder);
       canvas.drawRect(const Rect.fromLTWH(0, 0, 400, 400), Paint()..color = const Color(0xFFF7F3EA));
-      PrayerFigurePainter(pose, color: const Color(0xFF1F4D3A), accent: const Color(0xFFC08A2B)).paint(canvas, const Size(400, 400));
+      final CustomPainter painter = Platform.environment['PREVIEW_STYLE'] == 'figure'
+          ? PrayerFigurePainter(pose, color: const Color(0xFF1F4D3A), accent: const Color(0xFFC08A2B))
+          : PrayerSilhouettePainter(pose,
+              garment: const Color(0xFF2E5A4C),
+              skin: const Color(0xFFC6956B),
+              cap: const Color(0xFFF4F1EA),
+              accent: const Color(0xFFC08A2B));
+      painter.paint(canvas, const Size(400, 400));
       final img = await tester.runAsync(() => recorder.endRecording().toImage(400, 400));
       final bytes = await tester.runAsync(() => img!.toByteData(format: ui.ImageByteFormat.png));
       File('$dir/f${n.toString().padLeft(4, '0')}_$label.png').writeAsBytesSync(bytes!.buffer.asUint8List());
