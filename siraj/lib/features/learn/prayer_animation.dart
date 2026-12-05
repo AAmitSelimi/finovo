@@ -216,20 +216,21 @@ class PrayerFigurePainter extends CustomPainter {
   bool shouldRepaint(PrayerFigurePainter old) => old.pose != pose || old.color != color || old.accent != accent;
 }
 
-/// Illustrated person for the same movements: a man in a long prayer
-/// garment (qamis) and cap, seen from the side, with shading, a profile face
-/// with short beard, hands and feet. Drawn in vector shapes, not a photo.
+/// Illustrated person for the same movements, in a flat, friendly style:
+/// light shirt (thobe top), grey trousers, white cap, bare feet and no face.
+/// Seen from the side. Original vector drawing, not a photo.
 class PrayerPersonPainter extends CustomPainter {
   PrayerPersonPainter(
     this.pose, {
-    this.garment = const Color(0xFF2F5D50),
-    this.skin = const Color(0xFFC89470),
-    this.cap = const Color(0xFFF3EFE6),
-    this.hair = const Color(0xFF3A2A20),
+    this.shirt = const Color(0xFFE6E4E1),
+    this.trousers = const Color(0xFFA7A7AA),
+    this.skin = const Color(0xFFF1C69A),
+    this.cap = const Color(0xFFFAFAF8),
+    this.hair = const Color(0xFF6E4127),
     this.accent = const Color(0xFFC08A2B),
   });
   final Skeleton pose;
-  final Color garment, skin, cap, hair, accent;
+  final Color shirt, trousers, skin, cap, hair, accent;
 
   static Color _shade(Color c, double t) =>
       t >= 0 ? Color.lerp(c, const Color(0xFFFFFFFF), t)! : Color.lerp(c, const Color(0xFF000000), -t)!;
@@ -241,8 +242,9 @@ class PrayerPersonPainter extends CustomPainter {
     Offset mix(Offset a, Offset b, double t) => Offset.lerp(a, b, t)!;
     Offset unit(Offset d) => d.distance < 1e-6 ? const Offset(0, -1) : d / d.distance;
 
-    /// Tapered, shaded limb from [a] (radius [ra]) to [b] (radius [rb]).
-    void limb(Offset a, Offset b, double ra, double rb, Color c, {double light = 0.22, double dark = 0.28}) {
+    /// Tapered limb from [a] (radius [ra]) to [b] (radius [rb]) with a soft,
+    /// flat two-tone shading (light from the top left).
+    void limb(Offset a, Offset b, double ra, double rb, Color c) {
       final u = unit(b - a);
       final n = Offset(-u.dy, u.dx);
       final path = Path.combine(
@@ -254,31 +256,31 @@ class PrayerPersonPainter extends CustomPainter {
         ),
         Path()..addOval(Rect.fromCircle(center: o(b), radius: rb * s)),
       );
-      final lightN = (n.dx + n.dy) < 0 ? n : -n; // light from the top left
+      final lightN = (n.dx + n.dy) < 0 ? n : -n;
       final r = math.max(ra, rb);
       final m = (a + b) / 2;
       canvas.drawPath(
         path,
         Paint()
           ..shader = ui.Gradient.linear(o(m + lightN * r), o(m - lightN * r),
-              [_shade(c, light), c, _shade(c, -dark)], [0, 0.45, 1]),
+              [c, c, _shade(c, -0.12), _shade(c, -0.12)], [0, 0.55, 0.62, 1]),
       );
     }
 
-    void fold(Offset a, Offset b, Color c) => canvas.drawLine(
+    void crease(Offset a, Offset b, Color c) => canvas.drawLine(
         o(a),
         o(b),
         Paint()
-          ..color = _shade(c, -0.35).withValues(alpha: 0.55)
-          ..strokeWidth = 0.5 * s
+          ..color = _shade(c, -0.18)
+          ..strokeWidth = 0.55 * s
           ..strokeCap = StrokeCap.round);
 
     final p = pose;
-    final floorY = 88.0;
+    const floorY = 88.0;
 
-    // prayer mat with border
+    // prayer mat
     final mat = RRect.fromRectAndRadius(Rect.fromLTWH(5 * s, 88.5 * s, 90 * s, 4.5 * s), Radius.circular(1.5 * s));
-    canvas.drawRRect(mat, Paint()..color = const Color(0xFF8E3B2E));
+    canvas.drawRRect(mat, Paint()..color = const Color(0xFF8E4E3A));
     canvas.drawRRect(mat.deflate(1 * s), Paint()
       ..color = accent.withValues(alpha: 0.8)
       ..style = PaintingStyle.stroke
@@ -290,121 +292,71 @@ class PrayerPersonPainter extends CustomPainter {
     canvas.drawOval(
       Rect.fromLTRB((minX - 4) * s, (floorY - 1.2) * s, (maxX + 4) * s, (floorY + 1.6) * s),
       Paint()
-        ..color = const Color(0x33000000)
+        ..color = const Color(0x26000000)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, 1.2 * s),
     );
 
-    final hem = mix(p.knee, p.ankle, 0.6);
-    final wrist = mix(p.elbow, p.hand, 0.78);
+    final wrist = mix(p.elbow, p.hand, 0.8);
+    final tail = mix(p.hip, p.knee, 0.42); // the shirt reaches mid-thigh
     const back = Offset(-2.2, 0);
-    final farG = _shade(garment, -0.25), farS = _shade(skin, -0.2);
+    final farShirt = _shade(shirt, -0.1), farTrousers = _shade(trousers, -0.12), farSkin = _shade(skin, -0.1);
 
     void foot(Offset ankle, Offset toe, Color c) {
       final u = unit(toe - ankle);
-      limb(ankle - u * 0.8, toe, 2.4, 1.6, c);
+      limb(ankle - u * 0.9, toe, 2.3, 1.5, c);
     }
 
     void hand(Offset w, Offset h, Color c) {
       final u = unit(h - w);
-      limb(w, h + u * 1.2, 1.7, 1.9, c, light: 0.15);
+      limb(w, h + u * 1.3, 1.7, 2.0, c);
     }
 
     // far leg and arm
-    limb(p.knee + back, p.ankle + back, 2.3, 1.9, farS);
-    foot(p.ankle + back, p.toe + back, farS);
-    limb(p.hip + back, p.knee + back, 6.2, 5.6, farG);
-    limb(p.knee + back, hem + back, 5.6, 6.0, farG);
-    limb(p.shoulder + back, p.elbow + back, 3.4, 3.0, farG);
-    limb(p.elbow + back, wrist + back, 3.0, 2.7, farG);
-    hand(wrist + back, p.hand + back, farS);
+    foot(p.ankle + back, p.toe + back, farSkin);
+    limb(p.hip + back, p.knee + back, 5.2, 4.4, farTrousers);
+    limb(p.knee + back, p.ankle + back, 4.4, 3.4, farTrousers);
+    limb(p.shoulder + back, p.elbow + back, 3.3, 2.9, farShirt);
+    limb(p.elbow + back, wrist + back, 2.9, 2.6, farShirt);
+    hand(wrist + back, p.hand + back, farSkin);
 
-    // near shin and foot under the hem
-    limb(p.knee, p.ankle, 2.4, 2.0, skin);
+    // near leg: trousers down to the ankle, bare foot
     foot(p.ankle, p.toe, skin);
+    limb(p.hip, p.knee, 5.6, 4.6, trousers);
+    limb(p.knee, p.ankle, 4.6, 3.5, trousers);
+    crease(mix(p.knee, p.ankle, 0.25), mix(p.knee, p.ankle, 0.8), trousers);
 
-    // garment: thigh, skirt and torso
-    limb(p.hip, p.knee, 6.8, 6.0, garment);
-    limb(p.knee, hem, 6.0, 6.6, garment);
-    final skirt = Path()..addPolygon([o(p.hip), o(p.knee), o(hem)], true);
-    canvas.drawPath(skirt, Paint()..color = garment);
+    // shirt: torso and tail over the thigh
     final down = unit(p.hip - p.neck);
     final top = p.neck + down * 3.2;
-    limb(top, p.hip, 7.2, 7.4, garment);
+    limb(p.hip, tail, 7.0, 6.2, shirt);
+    limb(top, p.hip, 7.0, 7.2, shirt);
     final tn = Offset(-down.dy, down.dx);
-    fold(mix(top, p.hip, 0.35) + tn * 2.5, mix(top, p.hip, 0.95) + tn * 3.2, garment);
-    fold(mix(top, p.hip, 0.5) - tn * 1.5, mix(top, p.hip, 1.0) - tn * 2.0, garment);
-    fold(mix(p.knee, hem, 0.2), mix(p.knee, hem, 0.95), garment);
+    crease(mix(top, p.hip, 0.55) - tn * 1.5, mix(top, p.hip, 0.95) - tn * 2.6, shirt);
+    // collar placket
+    crease(p.neck + down * 3.0 + tn * 3.0, p.neck + down * 7.5 + tn * 3.6, shirt);
 
-    // neck and head
+    // neck and head: faceless, hair at the back, cap on the crown
     limb(p.neck, mix(p.neck, p.head, 0.6), 2.4, 2.4, skin);
     final up = unit(p.head - p.neck);
-    final fwd = Offset(-up.dy, up.dx); // the face looks this way
+    final fwd = Offset(-up.dy, up.dx);
     final h = p.head;
     Offset at(double f, double u) => h + fwd * f + up * u;
-
-    // skull with shading
-    canvas.drawCircle(
-      o(h),
-      6.0 * s,
-      Paint()
-        ..shader = ui.Gradient.radial(o(at(1.5, 1.5)), 7.5 * s, [_shade(skin, 0.15), skin, _shade(skin, -0.25)], [0, 0.6, 1]),
-    );
-    // face profile: brow, nose, lips, chin
-    final face = Path()
-      ..moveTo(o(at(0, 2)).dx, o(at(0, 2)).dy);
-    for (final q in [
-      at(5.6, 2.2), at(6.0, 0.9), at(7.3, -0.9), at(6.2, -1.5), at(6.5, -2.4),
-      at(6.1, -3.0), at(6.0, -4.4), at(4.8, -5.6), at(1.5, -5.8), at(-1.5, -4.0),
-    ]) {
-      face.lineTo(o(q).dx, o(q).dy);
-    }
-    face.close();
-    canvas.drawPath(face, Paint()..color = skin);
-    // short beard along the jaw and moustache
-    final beard = Path()..moveTo(o(at(1.0, -0.8)).dx, o(at(1.0, -0.8)).dy);
-    for (final q in [
-      at(2.2, -2.6), at(4.6, -3.4), at(6.0, -3.3), at(6.2, -4.7), at(5.0, -6.4),
-      at(2.6, -6.8), at(0.2, -5.6), at(-0.9, -3.4), at(-0.3, -1.6),
-    ]) {
-      beard.lineTo(o(q).dx, o(q).dy);
-    }
-    beard.close();
-    canvas.drawPath(beard, Paint()..color = hair);
-    canvas.drawLine(o(at(5.0, -1.9)), o(at(6.4, -2.1)), Paint()
-      ..color = hair
-      ..strokeWidth = 0.9 * s
-      ..strokeCap = StrokeCap.round);
-    // hair at the back of the head below the cap
-    canvas.drawArc(Rect.fromCircle(center: o(h), radius: 6.0 * s), (-up).direction - 0.2, -1.6, true,
+    canvas.drawCircle(o(h), 6.2 * s, Paint()..color = skin);
+    // ear and hair at the back of the head
+    canvas.drawArc(Rect.fromCircle(center: o(h), radius: 6.25 * s), (-up).direction + 0.2, 1.9, true,
         Paint()..color = hair);
-    // ear
-    canvas.drawOval(
-      Rect.fromCenter(center: o(at(-0.6, -0.4)), width: 2.4 * s, height: 2.4 * s),
-      Paint()..color = _shade(skin, -0.12),
-    );
-    // lowered eye
-    canvas.drawLine(o(at(4.0, 0.7)), o(at(5.0, 0.4)), Paint()
-      ..color = _shade(hair, -0.2)
-      ..strokeWidth = 0.6 * s
-      ..strokeCap = StrokeCap.round);
-    // cap (kufi) on the crown with a band
-    final capCentre = at(0, 0.6);
-    canvas.drawArc(Rect.fromCircle(center: o(capCentre), radius: 6.2 * s), up.direction - 1.5, 3.0, false,
-        Paint()..shader = ui.Gradient.linear(o(at(-4, 6)), o(at(4, 2)), [_shade(cap, -0.12), cap]));
-    canvas.drawLine(
-        o(capCentre + fwd * 6.0 * math.cos(1.5) + up * 6.0 * math.sin(0.07)),
-        o(capCentre - fwd * 6.0 * math.cos(0.07)),
-        Paint()
-          ..color = _shade(cap, -0.2)
-          ..strokeWidth = 0.5 * s);
+    canvas.drawOval(Rect.fromCenter(center: o(at(-0.4, -0.6)), width: 2.3 * s, height: 2.6 * s),
+        Paint()..color = _shade(skin, -0.08));
+    // cap
+    final capCentre = at(0, 0.7);
+    canvas.drawArc(Rect.fromCircle(center: o(capCentre), radius: 6.4 * s), up.direction - 1.55, 3.1, false,
+        Paint()..color = cap);
+    canvas.drawArc(Rect.fromCircle(center: o(capCentre), radius: 6.4 * s), up.direction - 1.55, 1.1, false,
+        Paint()..color = _shade(cap, -0.06));
 
-    // near arm: sleeve with cuff and hand, in front of the body
-    limb(p.shoulder, p.elbow, 3.6, 3.2, garment);
-    limb(p.elbow, wrist, 3.2, 2.9, garment);
-    final au = unit(wrist - p.elbow);
-    canvas.drawLine(o(wrist - Offset(-au.dy, au.dx) * 2.9), o(wrist + Offset(-au.dy, au.dx) * 2.9), Paint()
-      ..color = _shade(garment, -0.35)
-      ..strokeWidth = 0.5 * s);
+    // near arm: sleeve and hand, in front of the body
+    limb(p.shoulder, p.elbow, 3.5, 3.1, shirt);
+    limb(p.elbow, wrist, 3.1, 2.8, shirt);
     hand(wrist, p.hand, skin);
 
     if (p.headTurn.abs() > 0.05) {
@@ -430,5 +382,5 @@ class PrayerPersonPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(PrayerPersonPainter old) =>
-      old.pose != pose || old.garment != garment || old.skin != skin || old.cap != cap || old.hair != hair;
+      old.pose != pose || old.shirt != shirt || old.trousers != trousers || old.skin != skin || old.cap != cap || old.hair != hair;
 }
