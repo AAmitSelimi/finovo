@@ -3844,18 +3844,4 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get guidePoseTaslimLeft => 'Selami majtas';
-
-  @override
-  String get guideViewPhoto => 'Foto';
-
-  @override
-  String get guideViewDrawing => 'Vizatim';
-
-  @override
-  String get guidePhotoAi =>
-      'Imazh i krijuar me IA. Tregon qëndrimin, jo një person të vërtetë.';
-
-  @override
-  String get guidePhotoMissing =>
-      'Për këtë hap ende nuk ka foto të përshtatshme, prandaj sheh vizatimin.';
 }

@@ -3868,18 +3868,4 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guidePoseTaslimLeft => 'Friedensgruß nach links';
-
-  @override
-  String get guideViewPhoto => 'Foto';
-
-  @override
-  String get guideViewDrawing => 'Zeichnung';
-
-  @override
-  String get guidePhotoAi =>
-      'Bild mit KI erzeugt. Es zeigt die Haltung, keine echte Person.';
-
-  @override
-  String get guidePhotoMissing =>
-      'Für diesen Schritt gibt es noch kein passendes Foto, deshalb siehst du die Zeichnung.';
 }

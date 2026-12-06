@@ -29,10 +29,6 @@ S6 = {
  'guidePoseTaslimRight': ['Friedensgruß nach rechts', 'Salam to the right', 'التسليم عن اليمين', 'Selami djathtas', 'Saluto a destra', 'Sağa selam'],
  'guidePoseTaslimLeft': ['Friedensgruß nach links', 'Salam to the left', 'التسليم عن اليسار', 'Selami majtas', 'Saluto a sinistra', 'Sola selam'],
 
- 'guideViewPhoto': ['Foto', 'Photo', 'صورة', 'Foto', 'Foto', 'Fotoğraf'],
- 'guideViewDrawing': ['Zeichnung', 'Drawing', 'رسم', 'Vizatim', 'Disegno', 'Çizim'],
- 'guidePhotoAi': ['Bild mit KI erzeugt. Es zeigt die Haltung, keine echte Person.', 'Image created with AI. It shows the posture, not a real person.', 'صورة مُنشأة بالذكاء الاصطناعي، تُظهر الهيئة وليست لشخص حقيقي.', 'Imazh i krijuar me IA. Tregon qëndrimin, jo një person të vërtetë.', 'Immagine creata con l’IA. Mostra la postura, non una persona reale.', 'Yapay zekâ ile oluşturulmuş görsel. Duruşu gösterir, gerçek bir kişi değildir.'],
- 'guidePhotoMissing': ['Für diesen Schritt gibt es noch kein passendes Foto, deshalb siehst du die Zeichnung.', 'There is no suitable photo for this step yet, so you see the drawing.', 'لا توجد صورة مناسبة لهذه الخطوة بعد، لذلك يظهر الرسم.', 'Për këtë hap ende nuk ka foto të përshtatshme, prandaj sheh vizatimin.', 'Per questo passo non c’è ancora una foto adatta, quindi vedi il disegno.', 'Bu adım için henüz uygun bir fotoğraf yok, bu yüzden çizimi görüyorsun.'],
 }
 P6 = {
  'guideFard': {'n': 'int'},

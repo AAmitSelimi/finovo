@@ -1077,9 +1077,5 @@
   "guidePoseTashahhud": "Teşehhüd",
   "guidePoseSalawat": "Salli-Bârik",
   "guidePoseTaslimRight": "Sağa selam",
-  "guidePoseTaslimLeft": "Sola selam",
-  "guideViewPhoto": "Fotoğraf",
-  "guideViewDrawing": "Çizim",
-  "guidePhotoAi": "Yapay zekâ ile oluşturulmuş görsel. Duruşu gösterir, gerçek bir kişi değildir.",
-  "guidePhotoMissing": "Bu adım için henüz uygun bir fotoğraf yok, bu yüzden çizimi görüyorsun."
+  "guidePoseTaslimLeft": "Sola selam"
 }

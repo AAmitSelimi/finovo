@@ -3796,18 +3796,4 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guidePoseTaslimLeft => 'Sola selam';
-
-  @override
-  String get guideViewPhoto => 'Fotoğraf';
-
-  @override
-  String get guideViewDrawing => 'Çizim';
-
-  @override
-  String get guidePhotoAi =>
-      'Yapay zekâ ile oluşturulmuş görsel. Duruşu gösterir, gerçek bir kişi değildir.';
-
-  @override
-  String get guidePhotoMissing =>
-      'Bu adım için henüz uygun bir fotoğraf yok, bu yüzden çizimi görüyorsun.';
 }

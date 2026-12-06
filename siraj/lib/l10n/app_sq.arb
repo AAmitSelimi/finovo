@@ -1077,9 +1077,5 @@
   "guidePoseTashahhud": "Ulja me teshehud",
   "guidePoseSalawat": "Salavati për Pejgamberin ﷺ",
   "guidePoseTaslimRight": "Selami djathtas",
-  "guidePoseTaslimLeft": "Selami majtas",
-  "guideViewPhoto": "Foto",
-  "guideViewDrawing": "Vizatim",
-  "guidePhotoAi": "Imazh i krijuar me IA. Tregon qëndrimin, jo një person të vërtetë.",
-  "guidePhotoMissing": "Për këtë hap ende nuk ka foto të përshtatshme, prandaj sheh vizatimin."
+  "guidePoseTaslimLeft": "Selami majtas"
 }

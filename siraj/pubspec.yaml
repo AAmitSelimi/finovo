@@ -83,7 +83,6 @@ flutter:
     - assets/data/
     - assets/content/
     - assets/images/art/
-    - assets/images/prayer/
   fonts:
     - family: Cormorant
       fonts:
