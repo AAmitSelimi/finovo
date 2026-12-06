@@ -120,18 +120,18 @@ abstract final class Routes {
   static const privacy = '/profil/privacy';
   static const sources = '/profil/sources';
   static const account = '/profil/account';
-  static const pro = '/profil/pro';
-  static const proPageMemory = '/profil/pro/seiten';
-  static const proMutashabihat = '/profil/pro/verwechslung';
-  static const proHeadset = '/profil/pro/kopfhoerer';
-  static const proRevisionAudio = '/profil/pro/revision';
-  static const proPalace = '/profil/pro/palast';
-  static const proWeekly = '/profil/pro/wochenvers';
-  static const proCapsule = '/profil/pro/zeitkapsel';
-  static const proRootNetwork = '/profil/pro/wurzelnetz';
-  static const proHifzMap = '/profil/pro/hifzkarte';
-  static const proPlanner = '/profil/pro/planer';
-  static const proCoverage = '/profil/pro/wortschatz';
+  static const pro = '/home/pro';
+  static const proPageMemory = '/home/pro/seiten';
+  static const proMutashabihat = '/home/pro/verwechslung';
+  static const proHeadset = '/home/pro/kopfhoerer';
+  static const proRevisionAudio = '/home/pro/revision';
+  static const proPalace = '/home/pro/palast';
+  static const proWeekly = '/home/pro/wochenvers';
+  static const proCapsule = '/home/pro/zeitkapsel';
+  static const proRootNetwork = '/home/pro/wurzelnetz';
+  static const proHifzMap = '/home/pro/hifzkarte';
+  static const proPlanner = '/home/pro/planer';
+  static const proCoverage = '/home/pro/wortschatz';
   static const journal = '/profil/journal';
   static const debts = '/profil/debts';
   static const sadaqah = '/profil/sadaqah';
@@ -180,7 +180,32 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, shell) => SirajShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
+            GoRoute(
+              path: Routes.home,
+              builder: (_, _) => const HomeScreen(),
+              routes: [
+                GoRoute(
+                  path: 'pro',
+                  builder: (_, _) => const ProScreen(),
+                  routes: [
+                    GoRoute(path: 'seiten', builder: (_, _) => const PageMemoryScreen()),
+                    GoRoute(path: 'verwechslung', builder: (_, _) => const MutashabihatScreen()),
+                    GoRoute(path: 'kopfhoerer', builder: (_, _) => const AudioHifzScreen(daily: false)),
+                    GoRoute(path: 'revision', builder: (_, _) => const AudioHifzScreen(daily: true)),
+                    GoRoute(path: 'palast', builder: (_, _) => const MemoryPalaceScreen()),
+                    GoRoute(path: 'wochenvers', builder: (_, _) => const WeeklyVerseScreen()),
+                    GoRoute(path: 'zeitkapsel', builder: (_, _) => const TimeCapsuleScreen()),
+                    GoRoute(path: 'hifzkarte', builder: (_, _) => const HifzMapScreen()),
+                    GoRoute(path: 'planer', builder: (_, _) => const HifzPlannerScreen()),
+                    GoRoute(path: 'wortschatz', builder: (_, _) => const WordCoverageScreen()),
+                    GoRoute(
+                      path: 'wurzelnetz',
+                      builder: (_, s) => RootNetworkScreen(initialRoot: int.tryParse(s.uri.queryParameters['r'] ?? '')),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
@@ -304,26 +329,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
                 GoRoute(path: 'sources', builder: (_, _) => const SourcesScreen()),
                 GoRoute(path: 'account', builder: (_, _) => const AccountScreen()),
-                GoRoute(
-                  path: 'pro',
-                  builder: (_, _) => const ProScreen(),
-                  routes: [
-                    GoRoute(path: 'seiten', builder: (_, _) => const PageMemoryScreen()),
-                    GoRoute(path: 'verwechslung', builder: (_, _) => const MutashabihatScreen()),
-                    GoRoute(path: 'kopfhoerer', builder: (_, _) => const AudioHifzScreen(daily: false)),
-                    GoRoute(path: 'revision', builder: (_, _) => const AudioHifzScreen(daily: true)),
-                    GoRoute(path: 'palast', builder: (_, _) => const MemoryPalaceScreen()),
-                    GoRoute(path: 'wochenvers', builder: (_, _) => const WeeklyVerseScreen()),
-                    GoRoute(path: 'zeitkapsel', builder: (_, _) => const TimeCapsuleScreen()),
-                    GoRoute(path: 'hifzkarte', builder: (_, _) => const HifzMapScreen()),
-                    GoRoute(path: 'planer', builder: (_, _) => const HifzPlannerScreen()),
-                    GoRoute(path: 'wortschatz', builder: (_, _) => const WordCoverageScreen()),
-                    GoRoute(
-                      path: 'wurzelnetz',
-                      builder: (_, s) => RootNetworkScreen(initialRoot: int.tryParse(s.uri.queryParameters['r'] ?? '')),
-                    ),
-                  ],
-                ),
                 GoRoute(path: 'journal', builder: (_, _) => const JournalScreen()),
                 GoRoute(path: 'debts', builder: (_, _) => const DebtsScreen()),
                 GoRoute(path: 'sadaqah', builder: (_, _) => const SadaqahScreen()),

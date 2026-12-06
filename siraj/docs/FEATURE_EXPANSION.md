@@ -480,6 +480,8 @@ Fixed along the way: "delete all data" now also resets the Wave 2/3 screens imme
 
 ## Part H – SIRAJ Pro features (built and tested)
 
+Zugang: auf der Startseite über das Logo (bei aktivem Pro „SIRAJ Pro“) oder den Pro-Knopf oben rechts; Routen unter `/home/pro/…`. Nicht mehr im Profil.
+
 All Pro features are listed only in the "Pro-Funktionen" menu on the Pro page (`proFeatures()` in `lib/features/pro/pro_screen.dart`). Each screen is wrapped in `ProGate`, so it only works with a server-signed entitlement (or in the owner-only preview build, see `kProPreviewBuild`). All personal data stays on the device (prefs keys `siraj.pro.*`, part of the data export and of "delete local data").
 
 | Feature | What it does | Data / honesty | Tests (`test/pro_features_test.dart`) |

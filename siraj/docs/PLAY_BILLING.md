@@ -164,7 +164,7 @@ In der CI dieselben Werte als GitHub-Secrets anlegen: `SUPABASE_URL`, `SUPABASE_
 
 | # | Schritt | Erwartet |
 |---|---|---|
-| 1 | Profil → SIRAJ Pro, abgemeldet | Hinweis „Melde dich an …“, keine Kauf-Buttons |
+| 1 | Startseite → SIRAJ Pro (Logo oder Pro-Knopf oben), abgemeldet | Hinweis „Melde dich an …“, keine Kauf-Buttons |
 | 2 | Anmelden | Monats- und Jahresabo mit Preisen aus Play; Testangebot, falls angelegt |
 | 3 | Abonnieren, „Testkarte, immer genehmigt“ | Google-Dialog; danach „Kauf wird bestätigt …“, dann „Danke! SIRAJ Pro ist jetzt aktiv.“; Status zeigt „Testkauf“; Supabase-Tabelle `play_subscriptions`: `ACTIVE`, `acknowledged = true` |
 | 4 | Lernen → Mein Lernplan → Lernstatistik | Statistik sichtbar (vorher gesperrt) |

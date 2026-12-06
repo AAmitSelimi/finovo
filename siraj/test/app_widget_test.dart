@@ -18,6 +18,8 @@ import 'package:siraj/core/storage/prefs.dart';
 import 'package:siraj/features/content/content_models.dart';
 import 'package:siraj/features/content/content_repository.dart';
 import 'package:siraj/features/kids/kids_state.dart';
+import 'package:siraj/features/pro/pro_entitlement.dart';
+import 'package:siraj/features/pro/pro_screen.dart';
 import 'package:siraj/l10n/app_localizations.dart';
 import 'package:siraj/features/quran/data/quran_repository.dart';
 import 'package:siraj/features/quran/domain/quran_models.dart';
@@ -168,6 +170,32 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
         expect(find.text(expected), findsWidgets, reason: 'tab $label');
       }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final pro in [false, true]) {
+    testWidgets('home: logo reads ${pro ? 'SIRAJ Pro' : 'SIRAJ'} and opens Pro; profile has no Pro entry', (tester) async {
+      await pumpApp(tester, {PrefKeys.locale: 'de', PrefKeys.prayerLocation: _location},
+          extra: [isProProvider.overrideWithValue(pro)]);
+      final mark = tester.widget<Text>(find.byKey(const ValueKey('sirajWordmark')));
+      expect(mark.textSpan!.toPlainText(), pro ? 'SIRAJ Pro' : 'SIRAJ');
+
+      await tester.tap(find.text('PROFIL'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Persönlich'), findsWidgets);
+      expect(find.byIcon(Icons.workspace_premium_outlined), findsNothing);
+      expect(find.byIcon(Icons.workspace_premium), findsNothing);
+
+      await tester.tap(find.text('HOME'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.byKey(const ValueKey('homeLogo')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byType(ProScreen), findsOneWidget);
+      expect(find.text('PROFIL'), findsOneWidget, reason: 'Pro opens inside the HOME tab');
       expect(tester.takeException(), isNull);
     });
   }

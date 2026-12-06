@@ -13,6 +13,7 @@ import '../../core/widgets/decor.dart';
 import '../../core/widgets/siraj_art.dart';
 import '../../core/widgets/siraj_logo.dart';
 import '../calendar/hijri.dart';
+import '../pro/pro_entitlement.dart';
 import '../prayer/data/prayer_providers.dart';
 import '../prayer/domain/prayer_models.dart';
 import '../prayer/presentation/prayer_labels.dart';
@@ -107,6 +108,7 @@ class _Header extends ConsumerWidget {
     final l = context.l10n;
     final tt = Theme.of(context).textTheme;
     final name = ref.watch(profileNameProvider);
+    final isPro = ref.watch(isProProvider);
     final lang = context.langCode;
     final width = MediaQuery.sizeOf(context).width.clamp(320.0, 760.0);
 
@@ -224,15 +226,26 @@ class _Header extends ConsumerWidget {
                       child: ConstrainedBox(
                         // Keeps the logo left of the illustrated scene, as in the design references.
                         constraints: BoxConstraints(maxWidth: width - sceneWidth - SirajSpace.page + 8),
-                        child: t.id == SirajThemeId.heritage
-                            ? Padding(
-                                padding: const EdgeInsetsDirectional.only(start: 52),
-                                child: SirajLogo(height: 46, slogan: l.appSlogan, vertical: true),
-                              )
-                            : SirajLogo(height: 58, slogan: l.appSlogan),
+                        // Tapping the logo opens SIRAJ Pro.
+                        child: Semantics(
+                          button: true,
+                          label: l.proTitle,
+                          child: InkWell(
+                            key: const ValueKey('homeLogo'),
+                            borderRadius: BorderRadius.circular(SirajRadius.m),
+                            onTap: () => context.push(Routes.pro),
+                            child: t.id == SirajThemeId.heritage
+                                ? Padding(
+                                    padding: const EdgeInsetsDirectional.only(start: 52),
+                                    child: SirajLogo(height: 46, slogan: l.appSlogan, vertical: true, pro: isPro),
+                                  )
+                                : SirajLogo(height: 58, slogan: l.appSlogan, pro: isPro),
+                          ),
+                        ),
                       ),
                     ),
                   ),
+                  roundButton(isPro ? Icons.workspace_premium : Icons.workspace_premium_outlined, l.proTitle, () => context.push(Routes.pro)),
                   roundButton(Icons.notifications_none_rounded, l.notificationsTitle, () => context.push(Routes.notifications)),
                   roundButton(Icons.settings_outlined, l.settings, () => context.go(Routes.profile)),
                 ],

@@ -96,15 +96,44 @@ class _EmblemPainter extends CustomPainter {
   bool shouldRepaint(_EmblemPainter old) => old.frame != frame || old.dome != dome;
 }
 
-/// Full logo: emblem + "SIRAJ" wordmark + optional slogan.
+/// Full logo: emblem + "SIRAJ" wordmark (+ "Pro" with an active
+/// subscription) + optional slogan.
 class SirajLogo extends StatelessWidget {
-  const SirajLogo({super.key, this.height = 64, this.slogan, this.vertical = false});
+  const SirajLogo({super.key, this.height = 64, this.slogan, this.vertical = false, this.pro = false});
 
   final double height;
   final String? slogan;
 
+  /// Shows "SIRAJ Pro". Only pass true when Pro is really active.
+  final bool pro;
+
   /// Emblem above the word mark, centred (HERITAGE design reference).
   final bool vertical;
+
+  Widget _wordmark(SirajTokens t, double size) {
+    final base = TextStyle(
+      fontFamily: SirajFonts.display,
+      fontSize: size,
+      height: 1.0,
+      letterSpacing: height * 0.03,
+      fontWeight: FontWeight.w700,
+      fontVariations: const [FontVariation('wght', 700)],
+      color: t.textPrimary,
+    );
+    return Text.rich(
+      TextSpan(children: [
+        const TextSpan(text: 'SIRAJ'),
+        if (pro)
+          TextSpan(
+            text: ' Pro',
+            style: base.copyWith(color: t.gold, fontStyle: FontStyle.italic, letterSpacing: 0),
+          ),
+      ]),
+      key: const ValueKey('sirajWordmark'),
+      textDirection: TextDirection.ltr,
+      style: base,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -112,19 +141,7 @@ class SirajLogo extends StatelessWidget {
     if (vertical) {
       return Column(mainAxisSize: MainAxisSize.min, children: [
         SirajEmblem(size: height),
-        Text(
-          'SIRAJ',
-          textDirection: TextDirection.ltr,
-          style: TextStyle(
-            fontFamily: SirajFonts.display,
-            fontSize: height * 0.72,
-            height: 1.0,
-            letterSpacing: height * 0.03,
-            fontWeight: FontWeight.w700,
-            fontVariations: const [FontVariation('wght', 700)],
-            color: t.textPrimary,
-          ),
-        ),
+        _wordmark(t, height * 0.72),
         if (slogan != null)
           Text(slogan!,
               textAlign: TextAlign.center,
@@ -142,19 +159,7 @@ class SirajLogo extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'SIRAJ',
-                textDirection: TextDirection.ltr,
-                style: TextStyle(
-                  fontFamily: SirajFonts.display,
-                  fontSize: height * 0.62,
-                  height: 1.0,
-                  letterSpacing: height * 0.03,
-                  fontWeight: FontWeight.w700,
-                  fontVariations: const [FontVariation('wght', 700)],
-                  color: t.isDark ? t.textPrimary : t.textPrimary,
-                ),
-              ),
+              FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: _wordmark(t, height * 0.62)),
               if (slogan != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
