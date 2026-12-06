@@ -501,11 +501,11 @@ Not built, on purpose: **Verse-Orte** (would need a map service and stores locat
 
 Not testable in this environment: the real headphone button and lock-screen controls (Android media session). The stepwise pause logic and the playlists are unit-tested; the player itself needs a device.
 
-## Gebet animiert lernen (kostenlos)
+## Gebet geführt üben (kostenlos)
 
-- Route `/lernen/gebet-animation`, erreichbar aus der Lektion „Das Gebet Schritt für Schritt“.
-- Auswahl Fajr (2), Dhuhr (4), Asr (4), Maghrib (3), Isha (4) Rakʿas; Rakʿa-Zähler, Schritt-Zähler, Abspielen/Pause, Zurück/Weiter, Von vorne.
-- Animierte, gezeichnete Figur (`PrayerPersonPainter`, flacher Stil), bewusst ohne Fotos/KI-Bilder.
+- Route `/lernen/gebet-gefuehrt`, erreichbar aus der Lektion „Das Gebet Schritt für Schritt“.
+- Auswahl Fajr (2), Dhuhr (4), Asr (4), Maghrib (3), Isha (4) Rakʿas; Rakʿa-Zähler, Schritt-Zähler, Fortschrittsbalken, automatisches Weiterschalten/Pause, Zurück/Weiter, Von vorne.
+- Bewusst ohne Figur, Fotos oder KI-Bilder: nur Schritt-Titel, Fortschritt und geprüfte Texte.
 - Texte ausschließlich aus geprüften Assets: Lektion `salah_steps` (6 Sprachen, Quellen), Duas mit Hadith-Quelle, Al-Fatiha aus dem Quran-Text. Keine neuen religiösen Texte.
 - Tashahhud: Die Erklärung des Propheten ﷺ im Hadith (Bukhari 831) wird nicht rezitiert und ist im Dua-Text als „…“ ausgelassen (Builder-Option `skip`; jedes Teilstück bleibt wörtlich, per Test geprüft).
 - Unterschiede der Rechtsschulen werden aus der Lektion angezeigt; Status „Prüfung durch Gelehrte ausstehend“ bleibt sichtbar.

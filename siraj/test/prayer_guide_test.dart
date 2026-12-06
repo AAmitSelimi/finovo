@@ -12,7 +12,6 @@ import 'package:siraj/core/design/siraj_tokens.dart';
 import 'package:siraj/core/storage/prefs.dart';
 import 'package:siraj/features/content/content_models.dart';
 import 'package:siraj/features/content/content_repository.dart';
-import 'package:siraj/features/learn/prayer_animation.dart';
 import 'package:siraj/features/learn/prayer_guide.dart';
 import 'package:siraj/l10n/app_localizations.dart';
 
@@ -61,11 +60,10 @@ void main() {
       expect(s[i + 1], const GuideStep(GuideKind.fatiha, 3));
     });
 
-    test('every step maps to the verified salah_steps lesson and to a pose', () {
+    test('every step maps to the verified salah_steps lesson', () {
       final lesson = _lib().lesson('salah_steps')!;
       for (final st in guideSteps(4)) {
         expect(st.lessonStep, lessonInRange(lesson.steps.length));
-        expect(skeletonOf(st.pose), isNotNull);
       }
       // The lesson duas the guide shows exist with a hadith reference.
       final lib = _lib();

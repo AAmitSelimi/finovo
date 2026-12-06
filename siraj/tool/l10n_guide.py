@@ -2,8 +2,8 @@
 # Only UI labels; the religious texts come from the verified lesson,
 # dua and Quran assets.
 S6 = {
- 'guideTitle': ['Gebet animiert lernen', 'Learn the prayer, animated', 'تعلّم الصلاة بالرسوم المتحركة', 'Mëso namazin me animacion', 'Impara la preghiera con l’animazione', 'Namazı animasyonla öğren'],
- 'guideShort': ['Jede Bewegung mit Text, Bedeutung und Quelle', 'Every movement with text, meaning and source', 'كل حركة مع النص والمعنى والمصدر', 'Çdo lëvizje me tekst, kuptim dhe burim', 'Ogni movimento con testo, significato e fonte', 'Her hareket metni, anlamı ve kaynağıyla'],
+ 'guideTitle': ['Gebet geführt üben', 'Guided prayer practice', 'تدريب موجَّه على الصلاة', 'Ushtro namazin hap pas hapi', 'Esercitarsi nella preghiera passo per passo', 'Adım adım namaz alıştırması'],
+ 'guideShort': ['Jeder Schritt mit Text, Bedeutung und Quelle', 'Every step with text, meaning and source', 'كل خطوة مع النص والمعنى والمصدر', 'Çdo hap me tekst, kuptim dhe burim', 'Ogni passo con testo, significato e fonte', 'Her adım metni, anlamı ve kaynağıyla'],
  'guideFard': ['Pflichtgebet (Fard) · {n} Rakʿas', 'Obligatory prayer (fard) · {n} rakʿahs', 'الفريضة · {n} ركعات', 'Namazi farz · {n} rekate', 'Preghiera obbligatoria (fard) · {n} rakʿa', 'Farz namaz · {n} rekât'],
  'guideRakah': ['Rakʿa {n} von {total}', 'Rakʿah {n} of {total}', 'الركعة {n} من {total}', 'Rekati {n} nga {total}', 'Rakʿa {n} di {total}', 'Rekât {n} / {total}'],
  'guideStepOf': ['Schritt {n} von {total}', 'Step {n} of {total}', 'الخطوة {n} من {total}', 'Hapi {n} nga {total}', 'Passo {n} di {total}', 'Adım {n} / {total}'],
@@ -15,7 +15,6 @@ S6 = {
  'guidePrev': ['Vorheriger Schritt', 'Previous step', 'الخطوة السابقة', 'Hapi i mëparshëm', 'Passo precedente', 'Önceki adım'],
  'guideNext': ['Nächster Schritt', 'Next step', 'الخطوة التالية', 'Hapi tjetër', 'Passo successivo', 'Sonraki adım'],
  'guideRestart': ['Von vorne', 'Start over', 'من البداية', 'Nga fillimi', 'Ricomincia', 'Baştan başla'],
- 'guideFigureNote': ['Die Figur zeigt den Ablauf von der Seite, zur Qibla (Pfeil) gewandt. Wo sich die Rechtsschulen unterscheiden, etwa bei der Haltung der Hände, steht es unten.', 'The figure shows the sequence from the side, facing the qibla (arrow). Where the schools differ, for example in how the hands are held, see below.', 'يُظهر الشكل ترتيب الصلاة من الجانب متجهًا إلى القبلة (السهم). ما اختلفت فيه المذاهب، كوضع اليدين، مذكور في الأسفل.', 'Figura e tregon radhën nga anash, e kthyer nga kibla (shigjeta). Ku dallojnë medh’hebet, p.sh. te mbajtja e duarve, shih më poshtë.', 'La figura mostra la sequenza di lato, rivolta verso la qibla (freccia). Dove le scuole differiscono, ad esempio nella posizione delle mani, vedi sotto.', 'Figür sırayı yandan, kıbleye (ok) dönük gösterir. Mezheplerin ayrıldığı yerler, örneğin ellerin tutuluşu, aşağıda yazılıdır.'],
  'guidePoseQiyam': ['Stehen (Qiyām)', 'Standing (qiyām)', 'القيام', 'Qëndrimi në këmbë (kijam)', 'In piedi (qiyām)', 'Kıyam'],
  'guidePoseTakbir': ['Eröffnungs-Takbīr', 'Opening takbīr', 'تكبيرة الإحرام', 'Tekbiri hyrës', 'Takbīr d’apertura', 'İftitah tekbiri'],
  'guidePoseFatiha': ['Rezitation', 'Recitation', 'القراءة', 'Leximi', 'Recitazione', 'Kıraat'],

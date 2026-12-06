@@ -8,7 +8,6 @@ import '../../core/widgets/components.dart';
 import '../content/content_models.dart';
 import '../content/content_widgets.dart';
 import 'lesson_screen.dart' show InlineDua;
-import 'prayer_animation.dart';
 
 /// What happens in one step of the guide.
 enum GuideKind { qiyam, takbir, fatiha, surah, ruku, itidal, sujud, jalsa, tashahhud, salawat, taslimRight, taslimLeft }
@@ -19,17 +18,6 @@ class GuideStep {
   const GuideStep(this.kind, this.rakah);
   final GuideKind kind;
   final int rakah;
-
-  PrayerPose get pose => switch (kind) {
-        GuideKind.qiyam || GuideKind.fatiha || GuideKind.surah => PrayerPose.standing,
-        GuideKind.takbir => PrayerPose.takbir,
-        GuideKind.ruku => PrayerPose.ruku,
-        GuideKind.itidal => PrayerPose.itidal,
-        GuideKind.sujud => PrayerPose.sujud,
-        GuideKind.jalsa || GuideKind.tashahhud || GuideKind.salawat => PrayerPose.sitting,
-        GuideKind.taslimRight => PrayerPose.taslimRight,
-        GuideKind.taslimLeft => PrayerPose.taslimLeft,
-      };
 
   /// Index of the matching step in the `salah_steps` lesson.
   int get lessonStep => switch (kind) {
@@ -134,51 +122,22 @@ class PrayerGuideScreen extends StatefulWidget {
   State<PrayerGuideScreen> createState() => _PrayerGuideScreenState();
 }
 
-class _PrayerGuideScreenState extends State<PrayerGuideScreen> with SingleTickerProviderStateMixin {
+class _PrayerGuideScreenState extends State<PrayerGuideScreen> {
   late DailyPrayer _prayer = widget.initial;
   late List<GuideStep> _steps = guideSteps(_prayer.rakat);
   int _index = 0;
   bool _playing = false;
   Timer? _timer;
-  late final AnimationController _move = AnimationController(vsync: this);
-  Skeleton _from = skeletonOf(PrayerPose.standing);
-  List<Skeleton> _path = [skeletonOf(PrayerPose.standing)];
-
-  static const _segment = Duration(milliseconds: 650);
-
-  Skeleton get _current {
-    final t = _move.value;
-    final n = _path.length;
-    final x = (t * n).clamp(0.0, n.toDouble());
-    final i = x.floor().clamp(0, n - 1);
-    final local = Curves.easeInOut.transform((x - i).clamp(0.0, 1.0));
-    final a = i == 0 ? _from : _path[i - 1];
-    return Skeleton.lerp(a, _path[i], x >= n ? 1 : local);
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _move.value = 1;
-  }
 
   @override
   void dispose() {
     _timer?.cancel();
-    _move.dispose();
     super.dispose();
   }
 
   void _goTo(int i) {
     if (i < 0 || i >= _steps.length) return;
-    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    setState(() {
-      _from = _current;
-      _path = movementPath(_steps[_index].pose, _steps[i].pose);
-      _index = i;
-    });
-    _move.duration = reduce ? Duration.zero : _segment * _path.length;
-    _move.forward(from: 0);
+    setState(() => _index = i);
     _schedule();
   }
 
@@ -189,7 +148,7 @@ class _PrayerGuideScreenState extends State<PrayerGuideScreen> with SingleTicker
       setState(() => _playing = false);
       return;
     }
-    _timer = Timer(_segment * _path.length + dwellFor(_steps[_index].kind), () {
+    _timer = Timer(dwellFor(_steps[_index].kind), () {
       if (mounted) _goTo(_index + 1);
     });
   }
@@ -210,9 +169,6 @@ class _PrayerGuideScreenState extends State<PrayerGuideScreen> with SingleTicker
       _steps = guideSteps(p.rakat);
       _playing = false;
       _index = 0;
-      _from = skeletonOf(PrayerPose.standing);
-      _path = [_from];
-      _move.value = 1;
     });
   }
 
@@ -254,21 +210,10 @@ class _PrayerGuideScreenState extends State<PrayerGuideScreen> with SingleTicker
                 const SizedBox(width: SirajSpace.s),
                 Flexible(child: Text(l.guideStepOf(_index + 1, _steps.length), textAlign: TextAlign.end, style: tt.labelMedium)),
               ]),
-              Container(
-                margin: const EdgeInsets.only(top: SirajSpace.s),
-                decoration: BoxDecoration(color: const Color(0xFFF7F3EA), borderRadius: BorderRadius.circular(SirajRadius.s)),
-                child: AspectRatio(
-                  aspectRatio: 1.15,
-                  child: Semantics(
-                    label: guideKindLabel(l, step.kind),
-                    image: true,
-                    child: AnimatedBuilder(
-                      animation: _move,
-                      builder: (_, _) => CustomPaint(painter: PrayerPersonPainter(_current)),
-                    ),
-                  ),
-                ),
-              ),
+              const SizedBox(height: SirajSpace.m),
+              Text(guideKindLabel(l, step.kind), key: const ValueKey('stepHeadline'), textAlign: TextAlign.center, style: tt.headlineSmall),
+              const SizedBox(height: SirajSpace.m),
+              SirajProgressBar(value: (_index + 1) / _steps.length),
               const SizedBox(height: SirajSpace.s),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 IconButton(
@@ -343,8 +288,6 @@ class _PrayerGuideScreenState extends State<PrayerGuideScreen> with SingleTicker
               ],
             ]),
           ),
-          const SizedBox(height: SirajSpace.s),
-          Text(l.guideFigureNote, style: tt.bodySmall?.copyWith(color: t.textSecondary)),
           if (lesson != null && lesson.madhab.isNotEmpty) ...[
             const SizedBox(height: SirajSpace.m),
             SectionHeader(l.madhabDifferences, icon: Icons.balance),

@@ -3785,10 +3785,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get guideTitle => 'Gebet animiert lernen';
+  String get guideTitle => 'Gebet geführt üben';
 
   @override
-  String get guideShort => 'Jede Bewegung mit Text, Bedeutung und Quelle';
+  String get guideShort => 'Jeder Schritt mit Text, Bedeutung und Quelle';
 
   @override
   String guideFard(int n) {
@@ -3828,10 +3828,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideRestart => 'Von vorne';
-
-  @override
-  String get guideFigureNote =>
-      'Die Figur zeigt den Ablauf von der Seite, zur Qibla (Pfeil) gewandt. Wo sich die Rechtsschulen unterscheiden, etwa bei der Haltung der Hände, steht es unten.';
 
   @override
   String get guidePoseQiyam => 'Stehen (Qiyām)';

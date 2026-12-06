@@ -59,7 +59,7 @@ class LessonScreen extends ConsumerWidget {
               key: const ValueKey('openPrayerGuide'),
               onTap: () => context.push(Routes.prayerGuide),
               child: Row(children: [
-                Icon(Icons.play_circle_fill, color: t.primary, size: 40),
+                Icon(Icons.format_list_numbered, color: t.primary, size: 36),
                 const SizedBox(width: SirajSpace.m),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

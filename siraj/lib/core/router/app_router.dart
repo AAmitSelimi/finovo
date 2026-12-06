@@ -99,7 +99,7 @@ abstract final class Routes {
   static const habits = '/profil/habits';
   static String duaCategory(String id) => '/lernen/duas/$id';
   static String lesson(String id) => '/lernen/lesson/$id';
-  static const prayerGuide = '/lernen/gebet-animation';
+  static const prayerGuide = '/lernen/gebet-gefuehrt';
   static const nawawi = '/lernen/nawawi';
   static const prophets = '/lernen/prophets';
   static const ramadan = '/lernen/ramadan';
@@ -264,7 +264,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                     GoRoute(path: ':cat', builder: (_, s) => DuaCategoryScreen(categoryId: s.pathParameters['cat'] ?? 'favorites')),
                   ],
                 ),
-                GoRoute(path: 'gebet-animation', builder: (_, _) => const PrayerGuideScreen()),
+                GoRoute(path: 'gebet-gefuehrt', builder: (_, _) => const PrayerGuideScreen()),
                 GoRoute(path: 'lesson/:id', builder: (_, s) => LessonScreen(lessonId: s.pathParameters['id'] ?? '')),
                 GoRoute(path: 'dua-memo', builder: (_, _) => const DuaMemoScreen()),
                 GoRoute(

@@ -3713,10 +3713,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get guideTitle => 'Namazı animasyonla öğren';
+  String get guideTitle => 'Adım adım namaz alıştırması';
 
   @override
-  String get guideShort => 'Her hareket metni, anlamı ve kaynağıyla';
+  String get guideShort => 'Her adım metni, anlamı ve kaynağıyla';
 
   @override
   String guideFard(int n) {
@@ -3756,10 +3756,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideRestart => 'Baştan başla';
-
-  @override
-  String get guideFigureNote =>
-      'Figür sırayı yandan, kıbleye (ok) dönük gösterir. Mezheplerin ayrıldığı yerler, örneğin ellerin tutuluşu, aşağıda yazılıdır.';
 
   @override
   String get guidePoseQiyam => 'Kıyam';

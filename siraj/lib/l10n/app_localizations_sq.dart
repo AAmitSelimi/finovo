@@ -3761,10 +3761,10 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get guideTitle => 'Mëso namazin me animacion';
+  String get guideTitle => 'Ushtro namazin hap pas hapi';
 
   @override
-  String get guideShort => 'Çdo lëvizje me tekst, kuptim dhe burim';
+  String get guideShort => 'Çdo hap me tekst, kuptim dhe burim';
 
   @override
   String guideFard(int n) {
@@ -3804,10 +3804,6 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get guideRestart => 'Nga fillimi';
-
-  @override
-  String get guideFigureNote =>
-      'Figura e tregon radhën nga anash, e kthyer nga kibla (shigjeta). Ku dallojnë medh’hebet, p.sh. te mbajtja e duarve, shih më poshtë.';
 
   @override
   String get guidePoseQiyam => 'Qëndrimi në këmbë (kijam)';

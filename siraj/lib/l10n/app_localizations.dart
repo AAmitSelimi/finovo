@@ -6421,13 +6421,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideTitle.
   ///
   /// In de, this message translates to:
-  /// **'Gebet animiert lernen'**
+  /// **'Gebet geführt üben'**
   String get guideTitle;
 
   /// No description provided for @guideShort.
   ///
   /// In de, this message translates to:
-  /// **'Jede Bewegung mit Text, Bedeutung und Quelle'**
+  /// **'Jeder Schritt mit Text, Bedeutung und Quelle'**
   String get guideShort;
 
   /// No description provided for @guideFard.
@@ -6495,12 +6495,6 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Von vorne'**
   String get guideRestart;
-
-  /// No description provided for @guideFigureNote.
-  ///
-  /// In de, this message translates to:
-  /// **'Die Figur zeigt den Ablauf von der Seite, zur Qibla (Pfeil) gewandt. Wo sich die Rechtsschulen unterscheiden, etwa bei der Haltung der Hände, steht es unten.'**
-  String get guideFigureNote;
 
   /// No description provided for @guidePoseQiyam.
   ///

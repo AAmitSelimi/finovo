@@ -2259,8 +2259,8 @@
       }
     }
   },
-  "guideTitle": "Gebet animiert lernen",
-  "guideShort": "Jede Bewegung mit Text, Bedeutung und Quelle",
+  "guideTitle": "Gebet geführt üben",
+  "guideShort": "Jeder Schritt mit Text, Bedeutung und Quelle",
   "guideFard": "Pflichtgebet (Fard) · {n} Rakʿas",
   "@guideFard": {
     "placeholders": {
@@ -2299,7 +2299,6 @@
   "guidePrev": "Vorheriger Schritt",
   "guideNext": "Nächster Schritt",
   "guideRestart": "Von vorne",
-  "guideFigureNote": "Die Figur zeigt den Ablauf von der Seite, zur Qibla (Pfeil) gewandt. Wo sich die Rechtsschulen unterscheiden, etwa bei der Haltung der Hände, steht es unten.",
   "guidePoseQiyam": "Stehen (Qiyām)",
   "guidePoseTakbir": "Eröffnungs-Takbīr",
   "guidePoseFatiha": "Rezitation",

@@ -3721,10 +3721,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get guideTitle => 'تعلّم الصلاة بالرسوم المتحركة';
+  String get guideTitle => 'تدريب موجَّه على الصلاة';
 
   @override
-  String get guideShort => 'كل حركة مع النص والمعنى والمصدر';
+  String get guideShort => 'كل خطوة مع النص والمعنى والمصدر';
 
   @override
   String guideFard(int n) {
@@ -3764,10 +3764,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideRestart => 'من البداية';
-
-  @override
-  String get guideFigureNote =>
-      'يُظهر الشكل ترتيب الصلاة من الجانب متجهًا إلى القبلة (السهم). ما اختلفت فيه المذاهب، كوضع اليدين، مذكور في الأسفل.';
 
   @override
   String get guidePoseQiyam => 'القيام';

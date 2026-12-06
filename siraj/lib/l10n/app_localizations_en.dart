@@ -3766,10 +3766,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get guideTitle => 'Learn the prayer, animated';
+  String get guideTitle => 'Guided prayer practice';
 
   @override
-  String get guideShort => 'Every movement with text, meaning and source';
+  String get guideShort => 'Every step with text, meaning and source';
 
   @override
   String guideFard(int n) {
@@ -3809,10 +3809,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideRestart => 'Start over';
-
-  @override
-  String get guideFigureNote =>
-      'The figure shows the sequence from the side, facing the qibla (arrow). Where the schools differ, for example in how the hands are held, see below.';
 
   @override
   String get guidePoseQiyam => 'Standing (qiyām)';
