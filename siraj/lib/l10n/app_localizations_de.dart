@@ -3785,6 +3785,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get privacyPolicy => 'Datenschutzerklärung';
+
+  @override
+  String get privacyPolicyDesc => 'Vollständiger Text im Browser öffnen';
+
+  @override
   String get guideTitle => 'Gebet geführt üben';
 
   @override

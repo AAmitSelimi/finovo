@@ -3766,6 +3766,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacyPolicyDesc => 'Open the full text in the browser';
+
+  @override
   String get guideTitle => 'Guided prayer practice';
 
   @override

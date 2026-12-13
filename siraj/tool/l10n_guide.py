@@ -2,6 +2,8 @@
 # Only UI labels; the religious texts come from the verified lesson,
 # dua and Quran assets.
 S6 = {
+ 'privacyPolicy': ['Datenschutzerklärung', 'Privacy policy', 'سياسة الخصوصية', 'Politika e privatësisë', 'Informativa sulla privacy', 'Gizlilik politikası'],
+ 'privacyPolicyDesc': ['Vollständiger Text im Browser öffnen', 'Open the full text in the browser', 'فتح النص الكامل في المتصفح', 'Hap tekstin e plotë në shfletues', 'Apri il testo completo nel browser', 'Tam metni tarayıcıda aç'],
  'guideTitle': ['Gebet geführt üben', 'Guided prayer practice', 'تدريب موجَّه على الصلاة', 'Ushtro namazin hap pas hapi', 'Esercitarsi nella preghiera passo per passo', 'Adım adım namaz alıştırması'],
  'guideShort': ['Jeder Schritt mit Text, Bedeutung und Quelle', 'Every step with text, meaning and source', 'كل خطوة مع النص والمعنى والمصدر', 'Çdo hap me tekst, kuptim dhe burim', 'Ogni passo con testo, significato e fonte', 'Her adım metni, anlamı ve kaynağıyla'],
  'guideFard': ['Pflichtgebet (Fard) · {n} Rakʿas', 'Obligatory prayer (fard) · {n} rakʿahs', 'الفريضة · {n} ركعات', 'Namazi farz · {n} rekate', 'Preghiera obbligatoria (fard) · {n} rakʿa', 'Farz namaz · {n} rekât'],

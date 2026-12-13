@@ -3761,6 +3761,12 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
+  String get privacyPolicy => 'Politika e privatësisë';
+
+  @override
+  String get privacyPolicyDesc => 'Hap tekstin e plotë në shfletues';
+
+  @override
   String get guideTitle => 'Ushtro namazin hap pas hapi';
 
   @override

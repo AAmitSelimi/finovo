@@ -1052,6 +1052,8 @@
   "coverageAddAll": "Add all {count} to my vocabulary",
   "coverageAll": "All content words are already in your vocabulary.",
   "coverageSource": "Counted from the word analysis of the Quranic Arabic Corpus: {total} words in total, {content} of them content words with a root. Particles are not counted.",
+  "privacyPolicy": "Privacy policy",
+  "privacyPolicyDesc": "Open the full text in the browser",
   "guideTitle": "Guided prayer practice",
   "guideShort": "Every step with text, meaning and source",
   "guideFard": "Obligatory prayer (fard) · {n} rakʿahs",

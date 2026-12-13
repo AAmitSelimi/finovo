@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/design/siraj_tokens.dart';
 import '../../core/l10n/locale_controller.dart';
@@ -31,6 +32,10 @@ import '../study/study_state.dart';
 import '../study/tafsir.dart';
 import '../ramadan/ramadan_state.dart';
 import '../content/learn_state.dart';
+
+/// Public privacy policy (GitHub Pages, built by tool/build_privacy_pages.py).
+Uri privacyPolicyUri(String languageCode) => Uri.parse(
+    'https://aamitselimi.github.io/finovo/siraj/${languageCode == 'de' ? 'datenschutz' : 'privacy'}.html');
 
 /// GDPR: what is stored, export (Art. 20) and deletion (Art. 17).
 class PrivacyScreen extends ConsumerWidget {
@@ -150,6 +155,15 @@ class PrivacyScreen extends ConsumerWidget {
         SirajCard(
           padding: EdgeInsets.zero,
           child: Column(children: [
+            ListTile(
+              key: const ValueKey('privacyPolicyLink'),
+              leading: const Icon(Icons.policy_outlined),
+              title: Text(l.privacyPolicy),
+              subtitle: Text(l.privacyPolicyDesc),
+              trailing: const Icon(Icons.open_in_new, size: 18),
+              onTap: () => launchUrl(privacyPolicyUri(Localizations.localeOf(context).languageCode),
+                  mode: LaunchMode.externalApplication),
+            ),
             ListTile(
               leading: const Icon(Icons.download_outlined),
               title: Text(l.exportData),

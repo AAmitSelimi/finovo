@@ -1052,6 +1052,8 @@
   "coverageAddAll": "{count} kelimenin hepsini ekle",
   "coverageAll": "Tüm içerik kelimeleri zaten kelime hazinende.",
   "coverageSource": "Quranic Arabic Corpus kelime analizine göre sayıldı: toplam {total} kelime, bunların {content} tanesi köklü içerik kelimesi. Edatlar sayılmaz.",
+  "privacyPolicy": "Gizlilik politikası",
+  "privacyPolicyDesc": "Tam metni tarayıcıda aç",
   "guideTitle": "Adım adım namaz alıştırması",
   "guideShort": "Her adım metni, anlamı ve kaynağıyla",
   "guideFard": "Farz namaz · {n} rekât",

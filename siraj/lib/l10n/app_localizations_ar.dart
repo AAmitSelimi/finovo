@@ -3721,6 +3721,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get privacyPolicyDesc => 'فتح النص الكامل في المتصفح';
+
+  @override
   String get guideTitle => 'تدريب موجَّه على الصلاة';
 
   @override

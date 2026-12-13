@@ -2259,6 +2259,8 @@
       }
     }
   },
+  "privacyPolicy": "Datenschutzerklärung",
+  "privacyPolicyDesc": "Vollständiger Text im Browser öffnen",
   "guideTitle": "Gebet geführt üben",
   "guideShort": "Jeder Schritt mit Text, Bedeutung und Quelle",
   "guideFard": "Pflichtgebet (Fard) · {n} Rakʿas",

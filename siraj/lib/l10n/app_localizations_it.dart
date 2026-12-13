@@ -3781,6 +3781,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get privacyPolicy => 'Informativa sulla privacy';
+
+  @override
+  String get privacyPolicyDesc => 'Apri il testo completo nel browser';
+
+  @override
   String get guideTitle => 'Esercitarsi nella preghiera passo per passo';
 
   @override

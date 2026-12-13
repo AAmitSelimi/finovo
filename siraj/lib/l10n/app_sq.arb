@@ -1052,6 +1052,8 @@
   "coverageAddAll": "Shtoji të {count} në fjalor",
   "coverageAll": "Të gjitha fjalët e përmbajtjes janë tashmë në fjalorin tënd.",
   "coverageSource": "Numëruar sipas analizës së fjalëve të Quranic Arabic Corpus: {total} fjalë gjithsej, prej tyre {content} fjalë përmbajtjeje me rrënjë. Pjesëzat nuk numërohen.",
+  "privacyPolicy": "Politika e privatësisë",
+  "privacyPolicyDesc": "Hap tekstin e plotë në shfletues",
   "guideTitle": "Ushtro namazin hap pas hapi",
   "guideShort": "Çdo hap me tekst, kuptim dhe burim",
   "guideFard": "Namazi farz · {n} rekate",

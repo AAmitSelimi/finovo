@@ -3713,6 +3713,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get privacyPolicy => 'Gizlilik politikası';
+
+  @override
+  String get privacyPolicyDesc => 'Tam metni tarayıcıda aç';
+
+  @override
   String get guideTitle => 'Adım adım namaz alıştırması';
 
   @override

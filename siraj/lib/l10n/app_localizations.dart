@@ -6418,6 +6418,18 @@ abstract class AppLocalizations {
   /// **'Gezählt nach der Wortanalyse des Quranic Arabic Corpus: {total} Wörter insgesamt, davon {content} Inhaltswörter mit Wurzel. Partikeln werden nicht mitgezählt.'**
   String coverageSource(int total, int content);
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In de, this message translates to:
+  /// **'Datenschutzerklärung'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicyDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollständiger Text im Browser öffnen'**
+  String get privacyPolicyDesc;
+
   /// No description provided for @guideTitle.
   ///
   /// In de, this message translates to:

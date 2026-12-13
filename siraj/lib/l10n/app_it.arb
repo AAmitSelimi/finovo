@@ -1052,6 +1052,8 @@
   "coverageAddAll": "Aggiungi tutte le {count} al vocabolario",
   "coverageAll": "Tutte le parole di contenuto sono già nel tuo vocabolario.",
   "coverageSource": "Contate secondo l’analisi del Quranic Arabic Corpus: {total} parole in totale, di cui {content} parole di contenuto con radice. Le particelle non sono contate.",
+  "privacyPolicy": "Informativa sulla privacy",
+  "privacyPolicyDesc": "Apri il testo completo nel browser",
   "guideTitle": "Esercitarsi nella preghiera passo per passo",
   "guideShort": "Ogni passo con testo, significato e fonte",
   "guideFard": "Preghiera obbligatoria (fard) · {n} rakʿa",
