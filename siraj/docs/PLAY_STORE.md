@@ -6,7 +6,7 @@ Alles, was für den Eintrag im Play Store gebraucht wird, liegt in `store/`. Abo
 
 | Punkt | Stand |
 |---|---|
-| App-ID `app.siraj.siraj`, Version `1.0.0+1` (pubspec.yaml) | fertig |
+| App-ID `app.siraaj.quran`, Version `1.0.0+1` (pubspec.yaml) | fertig |
 | Release-Build mit Upload-Schlüssel (CI baut `SIRAJ-aab`) | **offen** – GitHub-Secrets für den Upload-Schlüssel fehlen noch (Abschnitt 3) |
 | Store-Texte DE + EN (`store/listing_de.txt`, `store/listing_en.txt`) | fertig, Längen geprüft (Titel ≤ 30, Kurz ≤ 80, Lang ≤ 4000 Zeichen) |
 | Icon 512×512 (`store/icon-512.png`) | fertig |

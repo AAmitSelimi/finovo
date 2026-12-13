@@ -17,7 +17,7 @@ await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}')`);
 let passed = 0;
 const ok = (n) => { passed++; console.log('  ✓', n); };
 const hash = (u) => createHash('sha256').update(u).digest('hex');
-const PKG = 'app.siraj.siraj';
+const PKG = 'app.siraaj.quran';
 const day = 864e5;
 
 // ---- fake Google: OAuth token endpoint + Play Developer API

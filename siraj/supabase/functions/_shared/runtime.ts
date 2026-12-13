@@ -3,7 +3,7 @@
 //   GOOGLE_PLAY_SERVICE_ACCOUNT  JSON key of the service account that has
 //                                access to the app in Play Console
 //   ENTITLEMENT_SIGNING_KEY      base64 PKCS#8 Ed25519 private key
-//   PLAY_PACKAGE_NAME            default app.siraj.siraj
+//   PLAY_PACKAGE_NAME            default app.siraaj.quran
 //   PLAY_PRODUCT_IDS             default siraj_pro (comma separated)
 //   RTDN_PUSH_AUDIENCE           audience configured on the Pub/Sub push subscription
 //   RTDN_PUSH_SERVICE_ACCOUNT    service account e-mail of that push subscription
@@ -25,7 +25,7 @@ export async function depsFromEnv(opts: { rtdn?: boolean } = {}): Promise<Deps> 
   });
   const sa = JSON.parse(env('GOOGLE_PLAY_SERVICE_ACCOUNT')) as ServiceAccount;
   const deps: Deps = {
-    packageName: env('PLAY_PACKAGE_NAME', 'app.siraj.siraj'),
+    packageName: env('PLAY_PACKAGE_NAME', 'app.siraaj.quran'),
     products: env('PLAY_PRODUCT_IDS', 'siraj_pro').split(',').map((s) => s.trim()).filter(Boolean),
     play: playApi(googleTokenSource(sa, fetch), fetch),
     rpc: async (fn, args) => {

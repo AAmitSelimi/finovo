@@ -92,7 +92,7 @@ keytool -genkey -v -keystore upload.jks -keyalg RSA -keysize 2048 -validity 1000
 
 ### 3.3 Play Console
 
-1. App mit Paketname **`app.siraj.siraj`** anlegen und das **Zahlungsprofil** (Händlerkonto) verknüpfen.
+1. App mit Paketname **`app.siraaj.quran`** anlegen und das **Zahlungsprofil** (Händlerkonto) verknüpfen.
 2. Unter **Testen → Interner Test** ein mit dem Upload-Schlüssel signiertes AAB hochladen. Erst wenn ein Build mit der Billing-Berechtigung vorliegt, lassen sich Abos anlegen; das Billing-Plugin bringt diese Berechtigung automatisch mit.
 3. Unter **Monetarisieren → Produkte → Abos** ein Abo anlegen:
    - **Produkt-ID:** `siraj_pro` (muss exakt so lauten)
@@ -134,7 +134,7 @@ supabase db push                       # spielt die Migration 20261205000000_pla
 supabase secrets set \
   GOOGLE_PLAY_SERVICE_ACCOUNT="$(cat play-verifier.json)" \
   ENTITLEMENT_SIGNING_KEY=<aus 3.1> \
-  PLAY_PACKAGE_NAME=app.siraj.siraj \
+  PLAY_PACKAGE_NAME=app.siraaj.quran \
   PLAY_PRODUCT_IDS=siraj_pro \
   RTDN_PUSH_AUDIENCE=https://<PROJEKT>.supabase.co/functions/v1/play-rtdn \
   RTDN_PUSH_SERVICE_ACCOUNT=rtdn-push@<projekt>.iam.gserviceaccount.com

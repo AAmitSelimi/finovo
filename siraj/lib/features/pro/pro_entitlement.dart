@@ -24,7 +24,7 @@ import '../account/account_service.dart';
 /// the paid period). Editing the cache invalidates the signature.
 abstract final class ProConfig {
   static const productId = 'siraj_pro';
-  static const packageName = 'app.siraj.siraj';
+  static const packageName = 'app.siraaj.quran';
   static const publicKey = String.fromEnvironment('ENTITLEMENT_PUBLIC_KEY');
 
   /// obfuscatedAccountId given to Google Play: sha256 of the Supabase user

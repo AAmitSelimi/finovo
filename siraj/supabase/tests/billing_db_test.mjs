@@ -19,7 +19,7 @@ const asService = async (sql, params) => {
   try { return await db.query(sql, params); } finally { await db.exec('reset role'); }
 };
 const record = async (p) => (await asService('select play_record_subscription($1::jsonb) r', [JSON.stringify({
-  package_name: 'app.siraj.siraj', product_id: 'siraj_pro', base_plan_id: 'monthly', ...p,
+  package_name: 'app.siraaj.quran', product_id: 'siraj_pro', base_plan_id: 'monthly', ...p,
 })])).rows[0].r;
 const ent = async (uid) => (await as(uid, 'select my_entitlement() e')).rows[0].e;
 
