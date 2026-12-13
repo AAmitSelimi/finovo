@@ -31,7 +31,10 @@ Future<void> _font(String family, String f) async {
   await l.load();
 }
 
-/// (file name, route, Pro on, extra setup after navigation)
+/// App theme per shot; must match THEMES in tool/build_store_assets.py.
+const _themes = ['natural', 'night', 'heritage', 'natural', 'night', 'heritage', 'natural', 'night'];
+
+/// (file name, route, Pro on)
 final _shots = <(String, String, bool)>[
   ('1_home', Routes.home, false),
   ('2_quran', Routes.surah(1), false),
@@ -53,7 +56,7 @@ void main() {
   });
 
   for (final lang in ['de', 'en']) {
-    for (final (name, route, pro) in _shots) {
+    for (final (i, (name, route, pro)) in _shots.indexed) {
       testWidgets('store $lang $name', (tester) async {
         if (dir == null) return;
         await tester.runAsync(() async {
@@ -64,7 +67,8 @@ void main() {
           await _font('NotoNaskhArabic', 'assets/fonts/NotoNaskhArabic-Variable.ttf');
           await _font('MaterialIcons', '/opt/flutter-sdk/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
         });
-        SharedPreferences.setMockInitialValues({PrefKeys.locale: lang, PrefKeys.prayerLocation: _location});
+        SharedPreferences.setMockInitialValues(
+            {PrefKeys.locale: lang, PrefKeys.prayerLocation: _location, PrefKeys.theme: _themes[i]});
         final prefs = await SharedPreferences.getInstance();
         tester.view.physicalSize = const Size(412 * 2.625, 800 * 2.625);
         tester.view.devicePixelRatio = 2.625;

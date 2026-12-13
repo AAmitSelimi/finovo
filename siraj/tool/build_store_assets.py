@@ -26,6 +26,14 @@ GREEN = (24, 66, 40)
 GREEN_DARK = (14, 40, 24)
 GOLD = (214, 170, 92)
 CREAM = (247, 243, 234)
+# Background (top, bottom) per app theme; the app theme of each shot is in
+# THEMES and must match _themes in test/store_screenshots_test.dart.
+BACKGROUNDS = {
+    'natural': (GREEN, GREEN_DARK),
+    'night': ((40, 36, 98), (14, 16, 48)),
+    'heritage': ((150, 80, 52), (88, 42, 24)),
+}
+THEMES = ['natural', 'night', 'heritage', 'natural', 'night', 'heritage', 'natural', 'night']
 
 CAPTIONS = {
     'de': [
@@ -74,9 +82,9 @@ def wrap(draw, text, fnt, width):
     return lines
 
 
-def background(w, h):
-    bg = Image.new('RGB', (w, h), GREEN)
-    top, bottom = GREEN, GREEN_DARK
+def background(w, h, theme='natural'):
+    top, bottom = BACKGROUNDS[theme]
+    bg = Image.new('RGB', (w, h), top)
     px = bg.load()
     for y in range(h):
         t = y / (h - 1)
@@ -86,9 +94,9 @@ def background(w, h):
     return bg
 
 
-def phone_shot(raw: Path, title: str, sub: str, out: Path):
+def phone_shot(raw: Path, title: str, sub: str, out: Path, theme='natural'):
     W, H = 1080, 1920
-    img = background(W, H)
+    img = background(W, H, theme)
     d = ImageDraw.Draw(img)
     ft = font('CormorantGaramond-Variable.ttf', 84, b'Bold')
     fs = font('NunitoSans-Variable.ttf', 40, b'Regular')
@@ -151,7 +159,7 @@ def main():
         if len(shots) != len(caps):
             raise SystemExit(f'{lang}: expected {len(caps)} screenshots, found {len(shots)}')
         for i, (p, (title, sub)) in enumerate(zip(shots, caps), start=1):
-            phone_shot(p, title, sub, OUT / 'phone' / lang / f'{i}.png')
+            phone_shot(p, title, sub, OUT / 'phone' / lang / f'{i}.png', THEMES[i - 1])
         feature_graphic(lang, OUT / f'feature-graphic-{lang}.png')
     print('wrote', OUT)
 
