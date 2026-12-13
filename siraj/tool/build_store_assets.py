@@ -37,7 +37,7 @@ THEMES = ['natural', 'night', 'heritage', 'natural', 'night', 'heritage', 'natur
 
 CAPTIONS = {
     'de': [
-        ('Dein Tag auf einen Blick', 'Nächstes Gebet, alle Gebetszeiten und die Ayat des Tages'),
+        ('Dein Tag auf einen Blick', 'In drei Designs: Natural, Nacht und Heritage'),
         ('Der ganze Quran', 'Uthmani-Text mit Übersetzung, Umschrift und Rezitation'),
         ('Gebetszeiten für deinen Ort', 'Auf dem Gerät berechnet – auch ohne Internet'),
         ('Beten lernen, Schritt für Schritt', 'Von Fajr bis Isha – jeder Schritt mit Text und Quelle'),
@@ -47,7 +47,7 @@ CAPTIONS = {
         ('SIRAJ Pro – optional', 'Zusätzliche Hifz-Werkzeuge im Abo. Alles andere bleibt kostenlos'),
     ],
     'en': [
-        ('Your day at a glance', 'Next prayer, all prayer times and the verse of the day'),
+        ('Your day at a glance', 'In three designs: Natural, Night and Heritage'),
         ('The complete Quran', 'Uthmani text with translation, transliteration and recitation'),
         ('Prayer times for your place', 'Calculated on your device – works offline'),
         ('Learn to pray, step by step', 'From Fajr to Isha – every step with text and source'),
@@ -110,16 +110,32 @@ def phone_shot(raw: Path, title: str, sub: str, out: Path, theme='natural'):
         d.text((W // 2, y), line, font=fs, fill=(220, 230, 222), anchor='ma')
         y += 52
     top = max(y + 40, 400)
+    if isinstance(raw, (list, tuple)):
+        # Three designs side by side: left and right lower, centre in front.
+        left, centre, right = raw
+        h = 1320  # ~607 px wide each; the sides show their outer halves
+        y0 = top + 40
+        for p, cx in ((left, 300), (right, W - 300)):
+            framed(img, p, cx, y0 + 110, h - 160)
+        framed(img, centre, W // 2, y0, h)
+    else:
+        framed(img, raw, W // 2, top, H - top - 60, max_w=W - 120)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, optimize=True)
+
+
+def framed(img, raw, cx, top, avail_h, max_w=None):
+    """Pastes a screenshot centred at cx with phone frame and shadow."""
+    W, H = img.size
     shot = Image.open(raw).convert('RGB')
-    avail_h = H - top - 60
     scale = avail_h / shot.height
     sw, sh = round(shot.width * scale), avail_h
-    if sw > W - 120:
-        sw = W - 120
+    if max_w and sw > max_w:
+        sw = max_w
         sh = round(shot.height * sw / shot.width)
     shot = shot.resize((sw, sh), Image.LANCZOS)
-    x = (W - sw) // 2
-    r = 46
+    x = cx - sw // 2
+    r = max(24, round(46 * sw / 960))
     mask = Image.new('L', (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, sh - 1), radius=r, fill=255)
     shadow = Image.new('L', (W, H), 0)
@@ -129,8 +145,6 @@ def phone_shot(raw: Path, title: str, sub: str, out: Path, theme='natural'):
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((x - 10, top - 10, x + sw + 10, top + sh + 10), radius=r + 10, fill=(18, 22, 20))
     img.paste(shot, (x, top), mask)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out, optimize=True)
 
 
 def feature_graphic(lang: str, out: Path):
@@ -155,9 +169,10 @@ def main():
     play_icon = icon_tool.on_canvas(icon_tool.load(), 512, 1.0, icon_tool.BG).convert('RGB')
     play_icon.save(OUT / 'icon-512.png', optimize=True)
     for lang, caps in CAPTIONS.items():
-        shots = sorted(raw.glob(f'{lang}_*.png'))
+        shots = sorted(raw.glob(f'{lang}_[0-9]_*.png'))
         if len(shots) != len(caps):
             raise SystemExit(f'{lang}: expected {len(caps)} screenshots, found {len(shots)}')
+        shots[0] = (raw / f'{lang}_x_home_night.png', shots[0], raw / f'{lang}_x_home_heritage.png')
         for i, (p, (title, sub)) in enumerate(zip(shots, caps), start=1):
             phone_shot(p, title, sub, OUT / 'phone' / lang / f'{i}.png', THEMES[i - 1])
         feature_graphic(lang, OUT / f'feature-graphic-{lang}.png')

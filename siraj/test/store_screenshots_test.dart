@@ -56,7 +56,13 @@ void main() {
   });
 
   for (final lang in ['de', 'en']) {
-    for (final (i, (name, route, pro)) in _shots.indexed) {
+    // Shot 1 shows the home screen in all three designs: two extra renders.
+    final all = [
+      for (final (i, (name, route, pro)) in _shots.indexed) (name, route, pro, _themes[i]),
+      ('x_home_night', Routes.home, false, 'night'),
+      ('x_home_heritage', Routes.home, false, 'heritage'),
+    ];
+    for (final (name, route, pro, theme) in all) {
       testWidgets('store $lang $name', (tester) async {
         if (dir == null) return;
         await tester.runAsync(() async {
@@ -68,7 +74,7 @@ void main() {
           await _font('MaterialIcons', '/opt/flutter-sdk/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
         });
         SharedPreferences.setMockInitialValues(
-            {PrefKeys.locale: lang, PrefKeys.prayerLocation: _location, PrefKeys.theme: _themes[i]});
+            {PrefKeys.locale: lang, PrefKeys.prayerLocation: _location, PrefKeys.theme: theme});
         final prefs = await SharedPreferences.getInstance();
         tester.view.physicalSize = const Size(412 * 2.625, 800 * 2.625);
         tester.view.devicePixelRatio = 2.625;
