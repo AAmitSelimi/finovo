@@ -1,8 +1,6 @@
 # Privacy Policy â€“ SIRAJ
 
-> DRAFT. Fill in everything in [square brackets] before publishing, ideally have it checked by a professional. The statements below describe what the app does according to its source code (as of December 2026).
-
-**Controller:** [Name], [Address], [E-mail]
+**Controller:** {name}, {address}, {email}
 
 ## 1. Principle
 SIRAJ works without an account. Name, settings, location, reading progress, bookmarks, favourites, tasbih statistics, hifz data, journal, habits, debts, sadaqah and your own voice recordings are stored **only on your device**. There is **no tracking, no analytics and no advertising**.
@@ -17,7 +15,7 @@ In the audio studio you can record your own recitation. Recordings stay on your 
 Recitations are loaded from **everyayah.com** when you play them. For technical reasons this server receives your IP address. No other data is sent.
 
 ## 5. Optional account and sync
-If you create an account, we process via our provider **Supabase** ([server location / region]):
+If you create an account, we process via our provider **Supabase** (server location: {region}):
 - e-mail address and password (stored only as a hash)
 - bookmarks, favourites, reading progress, tasbih history, preferences and prayer settings (with place name and rounded coordinates)
 
@@ -36,6 +34,6 @@ Access, rectification, erasure, restriction, portability and objection (Art. 15â
 Kids mode stores learning progress only on the device, is protected by a parent PIN and transmits no data.
 
 ## 10. Contact
-[E-mail]
+{email}
 
-Last updated: [date]
+Last updated: {date_en}

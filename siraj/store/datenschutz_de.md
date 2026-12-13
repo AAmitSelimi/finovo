@@ -1,8 +1,6 @@
 # Datenschutzerklärung – SIRAJ
 
-> ENTWURF. Vor der Veröffentlichung ausfüllen: alle Stellen in [eckigen Klammern]. Lass den Text am besten von einer Fachperson prüfen. Die Angaben unten beschreiben, was die App laut Quellcode tut (Stand: Dezember 2026).
-
-**Verantwortlich:** [Name], [Anschrift], [E-Mail-Adresse]
+**Verantwortlich:** {name}, {address}, {email}
 
 ## 1. Grundsatz
 SIRAJ funktioniert ohne Konto. Name, Einstellungen, Standort, Lesefortschritt, Lesezeichen, Favoriten, Tasbih-Statistik, Hifz-Daten, Tagebuch, Gewohnheiten, Schulden, Sadaqa und eigene Sprachaufnahmen werden **nur auf deinem Gerät** gespeichert. Es gibt **kein Tracking, keine Analyse-Dienste und keine Werbung**.
@@ -17,7 +15,7 @@ Im Audio-Studio kannst du deine eigene Rezitation aufnehmen. Die Aufnahmen bleib
 Die Rezitationen werden beim Abspielen von **everyayah.com** geladen. Dabei erhält dieser Server technisch bedingt deine IP-Adresse. Es werden keine weiteren Daten übertragen.
 
 ## 5. Optionales Konto und Synchronisierung
-Wenn du ein Konto erstellst, verarbeiten wir über unseren Anbieter **Supabase** ([Serverstandort / Region eintragen]):
+Wenn du ein Konto erstellst, verarbeiten wir über unseren Anbieter **Supabase** (Serverstandort: {region}):
 - E-Mail-Adresse und Passwort (nur als Hash gespeichert)
 - Lesezeichen, Favoriten, Lesefortschritt, Tasbih-Verlauf, Einstellungen und Gebetseinstellungen (mit Ortsname und gerundeten Koordinaten)
 
@@ -36,6 +34,6 @@ Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Wid
 Der Kindermodus speichert den Lernfortschritt nur auf dem Gerät und ist durch eine Eltern-PIN geschützt. Er überträgt keine Daten.
 
 ## 10. Kontakt
-[E-Mail-Adresse]
+{email}
 
-Stand: [Datum]
+Stand: {date_de}

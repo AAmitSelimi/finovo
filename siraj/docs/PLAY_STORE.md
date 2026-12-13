@@ -12,7 +12,7 @@ Alles, was für den Eintrag im Play Store gebraucht wird, liegt in `store/`. Abo
 | Icon 512×512 (`store/icon-512.png`) | fertig |
 | Feature-Grafik 1024×500 (`store/feature-graphic-de.png`, `-en.png`) | fertig |
 | 8 Smartphone-Screenshots je Sprache, 1080×1920 (`store/phone/de`, `store/phone/en`) | fertig, echte App-Bildschirme |
-| Datenschutzerklärung (`store/datenschutz_de.md`, `store/privacy_policy_en.md`) | **Entwurf** – Name/Adresse/E-Mail/Supabase-Region eintragen und unter einer öffentlichen URL veröffentlichen |
+| Datenschutzerklärung (`store/datenschutz_de.md`, `store/privacy_policy_en.md`) | Text fertig. **Offen:** Angaben in `store/privacy_info.json` (Name, Anschrift, E-Mail, Supabase-Region), dann `python3 tool/build_privacy_pages.py` → Webseiten in `docs/siraj/` (für GitHub Pages) |
 | Datensicherheit, Altersfreigabe, Zielgruppe, Berechtigungen | Antworten unten – in der Play Console eintragen |
 
 ## 2. Screenshots neu erzeugen
