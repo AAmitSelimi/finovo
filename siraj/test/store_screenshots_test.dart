@@ -31,19 +31,17 @@ Future<void> _font(String family, String f) async {
   await l.load();
 }
 
-/// App theme per shot; must match THEMES in tool/build_store_assets.py.
-const _themes = ['natural', 'night', 'heritage', 'natural', 'night', 'heritage', 'natural', 'night'];
-
-/// (file name, route, Pro on)
-final _shots = <(String, String, bool)>[
-  ('1_home', Routes.home, false),
-  ('2_quran', Routes.surah(1), false),
-  ('3_prayer', Routes.prayer, false),
-  ('4_guide', Routes.prayerGuide, false),
-  ('5_duas', Routes.duaCategory('prayer'), false),
-  ('6_tafsir', Routes.tafsir(2, 255), false),
-  ('7_privacy', Routes.privacy, false),
-  ('8_pro', Routes.pro, true),
+/// (file name, route, Pro on, app theme). Order and themes must match
+/// CAPTIONS and THEMES in tool/build_store_assets.py.
+final _shots = <(String, String, bool, String)>[
+  ('1_home', Routes.home, false, 'natural'),
+  ('2_home_night', Routes.home, false, 'night'),
+  ('3_home_heritage', Routes.home, false, 'heritage'),
+  ('4_quran', Routes.surah(1), false, 'night'),
+  ('5_prayer', Routes.prayer, false, 'heritage'),
+  ('6_guide', Routes.prayerGuide, false, 'natural'),
+  ('7_duas', Routes.duaCategory('prayer'), false, 'night'),
+  ('8_pro', Routes.pro, true, 'heritage'),
 ];
 
 void main() {
@@ -56,13 +54,7 @@ void main() {
   });
 
   for (final lang in ['de', 'en']) {
-    // Shot 1 shows the home screen in all three designs: two extra renders.
-    final all = [
-      for (final (i, (name, route, pro)) in _shots.indexed) (name, route, pro, _themes[i]),
-      ('x_home_night', Routes.home, false, 'night'),
-      ('x_home_heritage', Routes.home, false, 'heritage'),
-    ];
-    for (final (name, route, pro, theme) in all) {
+    for (final (name, route, pro, theme) in _shots) {
       testWidgets('store $lang $name', (tester) async {
         if (dir == null) return;
         await tester.runAsync(() async {
@@ -100,7 +92,7 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(seconds: 1));
         }
-        if (name == '4_guide') {
+        if (name == '6_guide') {
           final s = guideSteps(2);
           for (var i = 0; i < s.indexOf(const GuideStep(GuideKind.ruku, 1)); i++) {
             await tester.tap(find.byKey(const ValueKey('next')));

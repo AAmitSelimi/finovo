@@ -22,16 +22,16 @@ python3 tool/build_store_assets.py /tmp/store_raw
 ```
 Die Screenshots werden aus der echten App gerendert (Mönchengladbach als Beispielort, 3. Dezember, kein Name, keine erfundenen Nutzerdaten). Die Überschriften stehen in `tool/build_store_assets.py` (`CAPTIONS`).
 
-| Nr. | Bildschirm | Überschrift (DE) |
+| Nr. | Bildschirm (App-Design) | Überschrift (DE) |
 |---|---|---|
-| 1 | Startseite | Dein Tag auf einen Blick |
-| 2 | Quran (Al-Fatiha) | Der ganze Quran |
-| 3 | Gebetszeiten | Gebetszeiten für deinen Ort |
-| 4 | Gebet geführt üben (Rukūʿ) | Beten lernen, Schritt für Schritt |
-| 5 | Duas (Gebet) | Duas & Dhikr mit Quelle |
-| 6 | Tafsir (2:255) | Tafsir nebeneinander lesen |
-| 7 | Datenschutz & Daten | Deine Daten bleiben bei dir |
-| 8 | SIRAJ Pro – Funktionsmenü | SIRAJ Pro – optional |
+| 1 | Startseite (Natural) | Dein Tag auf einen Blick |
+| 2 | Startseite (Nacht) | Design „Nacht“ |
+| 3 | Startseite (Heritage) | Design „Heritage“ |
+| 4 | Quran, Al-Fatiha (Nacht) | Der ganze Quran |
+| 5 | Gebetszeiten (Heritage) | Gebetszeiten für deinen Ort |
+| 6 | Gebet geführt üben, Rukūʿ (Natural) | Beten lernen, Schritt für Schritt |
+| 7 | Duas zum Gebet (Nacht) | Duas & Dhikr mit Quelle |
+| 8 | SIRAJ Pro – Funktionsmenü (Heritage) | SIRAJ Pro – optional |
 
 Bild 8 ist klar als optionales Abo beschriftet („Alles andere bleibt kostenlos“), wie Google es für kostenpflichtige Inhalte verlangt.
 

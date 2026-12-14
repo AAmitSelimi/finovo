@@ -27,33 +27,33 @@ GREEN_DARK = (14, 40, 24)
 GOLD = (214, 170, 92)
 CREAM = (247, 243, 234)
 # Background (top, bottom) per app theme; the app theme of each shot is in
-# THEMES and must match _themes in test/store_screenshots_test.dart.
+# THEMES and must match _shots in test/store_screenshots_test.dart.
 BACKGROUNDS = {
     'natural': (GREEN, GREEN_DARK),
     'night': ((40, 36, 98), (14, 16, 48)),
     'heritage': ((150, 80, 52), (88, 42, 24)),
 }
-THEMES = ['natural', 'night', 'heritage', 'natural', 'night', 'heritage', 'natural', 'night']
+THEMES = ['natural', 'night', 'heritage', 'night', 'heritage', 'natural', 'night', 'heritage']
 
 CAPTIONS = {
     'de': [
-        ('Dein Tag auf einen Blick', 'In drei Designs: Natural, Nacht und Heritage'),
+        ('Dein Tag auf einen Blick', 'Nächstes Gebet, alle Gebetszeiten und die Ayat des Tages'),
+        ('Design „Nacht“', 'Nachtblau, Lavendel und Silber – angenehm zum Lesen bei Nacht'),
+        ('Design „Heritage“', 'Sand, Olivgrün, Erdbraun und mattes Gold – traditionell'),
         ('Der ganze Quran', 'Uthmani-Text mit Übersetzung, Umschrift und Rezitation'),
         ('Gebetszeiten für deinen Ort', 'Auf dem Gerät berechnet – auch ohne Internet'),
         ('Beten lernen, Schritt für Schritt', 'Von Fajr bis Isha – jeder Schritt mit Text und Quelle'),
         ('Duas & Dhikr mit Quelle', 'Arabisch, Umschrift und Bedeutung – mit Hadith-Angabe'),
-        ('Tafsir nebeneinander lesen', 'Anerkannte Tafsir-Ausgaben zu jedem Vers'),
-        ('Deine Daten bleiben bei dir', 'Kein Tracking, keine Werbung. Export und Löschen jederzeit'),
         ('SIRAJ Pro – optional', 'Zusätzliche Hifz-Werkzeuge im Abo. Alles andere bleibt kostenlos'),
     ],
     'en': [
-        ('Your day at a glance', 'In three designs: Natural, Night and Heritage'),
+        ('Your day at a glance', 'Next prayer, all prayer times and the verse of the day'),
+        ('Night design', 'Navy, lavender and silver – comfortable for reading at night'),
+        ('Heritage design', 'Sand, olive green, earth brown and muted gold – traditional'),
         ('The complete Quran', 'Uthmani text with translation, transliteration and recitation'),
         ('Prayer times for your place', 'Calculated on your device – works offline'),
         ('Learn to pray, step by step', 'From Fajr to Isha – every step with text and source'),
         ('Duas & dhikr with sources', 'Arabic, transliteration and meaning – with hadith reference'),
-        ('Read tafsir side by side', 'Recognised tafsir editions for every verse'),
-        ('Your data stays with you', 'No tracking, no ads. Export or delete at any time'),
         ('SIRAJ Pro – optional', 'Extra hifz tools by subscription. Everything else stays free'),
     ],
 }
@@ -172,7 +172,6 @@ def main():
         shots = sorted(raw.glob(f'{lang}_[0-9]_*.png'))
         if len(shots) != len(caps):
             raise SystemExit(f'{lang}: expected {len(caps)} screenshots, found {len(shots)}')
-        shots[0] = (raw / f'{lang}_x_home_night.png', shots[0], raw / f'{lang}_x_home_heritage.png')
         for i, (p, (title, sub)) in enumerate(zip(shots, caps), start=1):
             phone_shot(p, title, sub, OUT / 'phone' / lang / f'{i}.png', THEMES[i - 1])
         feature_graphic(lang, OUT / f'feature-graphic-{lang}.png')
