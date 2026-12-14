@@ -6,7 +6,7 @@ Inputs: raw app screenshots rendered from the real app by
 Run:    python3 tool/build_store_assets.py <dir>
 
 Outputs (store/):
-  icon-512.png                      Play Store icon, 512x512, no transparency
+  icon-512.png                      Play Store icon, 512x512, 32-bit PNG, opaque
   feature-graphic.png               1024x500
   phone/<lang>/<n>.png              1080x1920 screenshots with caption
 The captions are in CAPTIONS below; they only describe what the screen shows.
@@ -166,7 +166,8 @@ def feature_graphic(lang: str, out: Path):
 def main():
     raw = Path(sys.argv[1])
     OUT.mkdir(exist_ok=True)
-    play_icon = icon_tool.on_canvas(icon_tool.load(), 512, 1.0, icon_tool.BG).convert('RGB')
+    # Play requires a 32-bit PNG (RGBA); the icon stays fully opaque.
+    play_icon = icon_tool.on_canvas(icon_tool.load(), 512, 1.0, icon_tool.BG).convert('RGBA')
     play_icon.save(OUT / 'icon-512.png', optimize=True)
     for lang, caps in CAPTIONS.items():
         shots = sorted(raw.glob(f'{lang}_[0-9]_*.png'))
