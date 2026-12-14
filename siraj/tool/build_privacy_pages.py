@@ -54,12 +54,14 @@ def main():
         sys.exit('privacy_info.json: fehlende Angaben: ' + ', '.join(missing))
     OUT.mkdir(parents=True, exist_ok=True)
     pages = [('de', 'store/datenschutz_de.md', 'datenschutz.html', 'Datenschutzerklärung – SIRAJ', '<a href="privacy.html">English</a>'),
-             ('en', 'store/privacy_policy_en.md', 'privacy.html', 'Privacy Policy – SIRAJ', '<a href="datenschutz.html">Deutsch</a>')]
+             ('en', 'store/privacy_policy_en.md', 'privacy.html', 'Privacy Policy – SIRAJ', '<a href="datenschutz.html">Deutsch</a>'),
+             ('de', 'store/konto_loeschen_de.md', 'konto-loeschen.html', 'Konto löschen – SIRAJ', '<a href="delete-account.html">English</a>'),
+             ('en', 'store/account_deletion_en.md', 'delete-account.html', 'Delete account – SIRAJ', '<a href="konto-loeschen.html">Deutsch</a>')]
     for lang, src, dst, title, nav in pages:
         md = (ROOT / src).read_text().format(**info)
         (OUT / dst).write_text(PAGE.format(lang=lang, title=title, nav=nav, body=md_to_html(md)))
     (OUT / 'index.html').write_text(PAGE.format(lang='de', title='SIRAJ', nav='',
-        body='<h1>SIRAJ</h1><ul><li><a href="datenschutz.html">Datenschutzerklärung</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul>'))
+        body='<h1>SIRAJ</h1><ul><li><a href="datenschutz.html">Datenschutzerklärung</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="konto-loeschen.html">Konto löschen</a></li><li><a href="delete-account.html">Delete account</a></li></ul>'))
     print('geschrieben:', ', '.join(str(p.relative_to(ROOT.parent)) for p in sorted(OUT.iterdir())))
 
 if __name__ == '__main__':
